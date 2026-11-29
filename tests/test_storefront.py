@@ -104,7 +104,7 @@ class Shelf(unittest.TestCase):
         cards = self.files["index.html"].split('id="all-list"', 1)[1].split('<li class="tile ')[1:]
         self.assertEqual(len(cards), 33)
         for c in cards:
-            self.assertEqual(c.count('class="tile__art"'), 1)
+            self.assertEqual(c.count('class="tile__top"'), 1)
             self.assertEqual(c.count('class="tile__pitch"'), 1)
             self.assertEqual(c.count('class="tile__need"'), 1)
             self.assertLessEqual(c.count('class="chip '), 3)

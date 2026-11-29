@@ -300,10 +300,9 @@ def tile(p, depth, data=True):
         attrs = (f' data-id="{esc(p["id"])}" data-kind="{esc(p["kind"])}" data-name="{esc(p["name"].lower())}" data-mem="{"" if mem is None else mem}" data-sb="{esc(p["needs_sb"].get("first_full") or "")}"'
                  f' data-works="{esc("|".join(works_with(p)))}" data-search="{esc(search_text(p))}" data-media="{" ".join(p["media"])}" data-testmem="{"" if p.get("test_mem") is None else p["test_mem"]}" data-date="{esc(p["latest_date"])}"')
     return f'''<li class="tile kind-{KINDS[p["kind"]][0]}"{attrs}>
-      <div class="tile__art">{plate(p, depth)}</div>
+      <div class="tile__top">{plate(p, depth, 56)}<div class="tile__id"><p class="tile__kind">{esc(p["kind"])}</p>
+        <h3 class="tile__name"><a href="{rel(depth)}plugins/{esc(p["id"])}.html">{esc(p["name"])}</a></h3></div></div>
       <div class="tile__body">
-        <h3 class="tile__name"><a href="{rel(depth)}plugins/{esc(p["id"])}.html">{esc(p["name"])}</a></h3>
-        <p class="tile__kind">{esc(p["kind"])}</p>
         <p class="tile__pitch">{esc(pitch_of(p))}</p>
         {media_chips(p, icons=False)}
         <p class="tile__need"><span class="sb-need">{esc(sb)}</span></p>
