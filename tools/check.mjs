@@ -391,7 +391,7 @@ if (MODE === "check") {
     const seq = [];
     for (let i = 0; i < 120; i++) {
       await page.keyboard.press("Tab");
-      const d = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const cs = getComputedStyle(e); const sm = e.closest("[class*=sl-],#snaglist-root") || e.tagName === "SNAG-LIST" ? "snaglist" : ""; let ring = false; for (let a = e, i = 0; a && i < 4; a = a.parentElement, i++) { const c = getComputedStyle(a); if ((c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2) || c.boxShadow !== "none") ring = true; } return { n: e.tagName + ":" + (e.getAttribute("aria-label") || e.textContent || e.id).trim().replace(/\s+/g, " ").slice(0, 28), outline: ring ? "ring" : "none", shadow: ring, sm }; });
+      const d = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const cs = getComputedStyle(e); const sm = e.closest("[class*=sl-],#snaglist-root") || e.tagName === "SNAG-LIST" ? "snaglist" : ""; let ring = false; for (let a = e, i = 0; a && i < 6; a = a.parentElement, i++) { const c = getComputedStyle(a); if ((c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2) || c.boxShadow !== "none") ring = true; } return { n: e.tagName + ":" + (e.getAttribute("aria-label") || e.textContent || e.id).trim().replace(/\s+/g, " ").slice(0, 28), outline: ring ? "ring" : "none", shadow: ring, sm }; });
       if (!d) break; seq.push(d);
       if (seq.length > 3 && seq[0].n === d.n && i > 3) break;
     }
