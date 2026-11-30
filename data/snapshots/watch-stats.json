@@ -1,14 +1,14 @@
 {
  "id": "watch-stats",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/watch-stats/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:23Z",
- "sha256": "7679a64c4f01927b5fe447f87d0c9a7735adada1f4eddac80da6caaf5012827a",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/watch-stats/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:18Z",
+ "sha256": "d0c12cd50d3070f0cdbbc7761c297093293ad3719d2e67473d9f2651938eddca",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "watch-stats",
   "name": "Watch statistics",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "What was watched, by whom and when, and the top titles, from Jellyfin's Playback Reporting, with no second database.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -25,7 +25,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:e17269dd1e48c8f41902e091ece24207cdf5330b0930347d4a32158d43822c15",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -42,13 +42,25 @@
   },
   "versions": [
    {
+    "version": "1.1.5",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
     "version": "1.1.4",
     "date": "2026-11-19",
     "groups": [
      [
       "Changed",
       [
-       "Reaches Starboard on any network: with Starboard 0.23.0 or later it calls Starboard through a socket in its own folder, so it works on its own closed network too. An older Starboard works as before."
+       "Reaches Starboard on any network: with Starboard 0.23.0 or later it calls Starboard through a socket in its own folder. So it works on its own closed network too. An older Starboard works as before."
       ]
      ]
     ]
@@ -61,7 +73,7 @@
       "Changed",
       [
        "Clearer words: Read the figures again now is now Check now, as on the other plug-ins.",
-       "Logo description: where its logo stands on its own, a screen reader says \"Watch statistics logo\", the plug-in's name, instead of a description of the symbol."
+       "Logo description: a screen reader says \"Watch statistics logo\", the plug-in's name, instead of a description of the symbol."
       ]
      ]
     ]
@@ -85,7 +97,7 @@
      [
       "Changed",
       [
-       "Lighter at rest: it wakes about once a minute while nothing asks it anything, not twice a second, and writes nothing to its folder when a run goes well.",
+       "Lighter at rest: it wakes about once a minute while nothing asks it anything, not twice a second. It writes nothing to its folder when a run goes well.",
        "Starts faster: its image comes with Python's modules already compiled, so a start takes about a quarter of the processor time."
       ]
      ]

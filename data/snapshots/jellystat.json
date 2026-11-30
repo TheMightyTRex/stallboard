@@ -1,14 +1,14 @@
 {
  "id": "jellystat",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/jellystat/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "34610a826e6ab6c017f3935eaac2d2450d67586da0f6fba6831182f5ff1a41d5",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/jellystat/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "22af78ebc7f8d06910e1eda95a7f04127df0afd921b024aa500744b3f27d540d",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "jellystat",
   "name": "Jellystat",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Jellystat, the full watch statistics app for Jellyfin, with its own PostgreSQL database, kept apart from the main install. Opens on its own web page.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-jellystat@sha256:3b03e15a99c7c07e8d15ac2e88d9174ac537d0ca61df6a9b0c8bd5dca7c60586",
+    "image": "ghcr.io/themightytrex/starboard-plugin-jellystat@sha256:12c464ea7307033073f8e99868865bf6dbc68b01cfd7e7dbe52e637f7dde340c",
     "port": 8080,
     "network": "default",
     "start": "always",
@@ -70,6 +70,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.5",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.4",
     "date": "2026-11-17",

@@ -1,15 +1,15 @@
 {
  "id": "library-cleanup",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/library-cleanup/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "a0ee1c0e35aa09f0b6237183ddd6450368be409fbf4552ba70273a5e9f8ea327",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/library-cleanup/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "05709f403672e19c6d9343b431c9b46e296f52e747867458d1bf8b79f2afa6c9",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "library-cleanup",
   "name": "Library clean-up",
-  "version": "1.0.3",
-  "description": "Moves films and series everyone has watched, or nobody has watched for a long time, to the holding folder, so your disks do not fill up. It never deletes, and each can be put back.",
+  "version": "1.0.5",
+  "description": "Moves films and series to the holding folder when everyone has watched them, or nobody has for a long time. This stops your disks filling up. It never deletes, and each can be put back.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/library-cleanup",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-library-cleanup@sha256:2914e3b907f7efe71bf109e28c8926443f5d600f9bcaa73d98bcb5605370f67a",
+    "image": "ghcr.io/themightytrex/starboard-plugin-library-cleanup@sha256:af34a463bd0fd8620b8dfdeded5bf39f240ec9419a809be31ebe2cd7db0c7db2",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -43,6 +43,30 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.5",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.0.4",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.3",
     "date": "2026-11-17",
@@ -90,7 +114,7 @@
       [
        "Rules: films watched by everyone, last watched more than 90 days ago; series that ended with every episode watched; films and series nobody has watched for 12 months. Each a setting, for the libraries you choose.",
        "Always kept: favourites, anything someone is part way through, films in a collection, and anything tagged keep.",
-       "Preview lists what would move and the space it frees. Nothing moves until you activate Move items each day.",
+       "Preview lists what would move and the space it frees. Nothing moves until you turn on Move items each day.",
        "Never deletes: it moves each item to media/.holding, keeping its folders, and Put back returns it.",
        "Reelix and Jellyfin are told: Reelix stops following what moves, so it is not downloaded again, and follows it again when it is put back."
       ]

@@ -70,7 +70,8 @@ class Committed(unittest.TestCase):
         for lid, l in listings.items():
             self.assertEqual(l["reviewed"]["by"], "TheMightyTRexUK")
             self.assertTrue(l["own"])
-            self.assertEqual(l["reviewed"]["at"], l["listed_at"])
+            self.assertGreaterEqual(l["reviewed"]["at"], l["listed_at"])  # a new version is read again on a later day
+            self.assertLessEqual(dt.date.fromisoformat(l["reviewed"]["at"]), dt.date.today())
             self.assertLessEqual(dt.date.fromisoformat(l["listed_at"]), dt.date.today())
             self.assertTrue(l["help"].startswith("https://themightytrex.github.io/starboard-plugins/help/plugins/" + lid + "/"))
             snap = mf.load_snapshot(ROOT / "data" / "snapshots" / f"{lid}.json")

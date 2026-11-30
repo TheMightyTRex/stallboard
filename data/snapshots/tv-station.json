@@ -1,24 +1,25 @@
 {
  "id": "tv-station",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/tv-station/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "58e93880aca06f276f9879984dfa0ae9f7ff46c508217dda6bbf8bfd3d7d4ea9",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/tv-station/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:18Z",
+ "sha256": "f5450f5079bab5612db9027c20a38e32c176d1f3f52d714fe9efd6b767b9d612",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "tv-station",
   "name": "Create your own TV channel",
-  "version": "0.8.0",
-  "description": "Your own TV channels in Jellyfin's Live TV, made from your films and series, with your own broadcast pack: on-screen logo, idents, transitions, Coming up next cards and promos.",
+  "version": "0.21.0",
+  "description": "Your own TV channels in Jellyfin's Live TV, made from your films and series. Add your own branding with an corner logo, short title clips, transitions, Coming up next cards and coming-up trailers.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/tv-station",
   "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
-  "starboard_api": ">=1.15 <2.0",
+  "starboard_api": ">=1.25 <2.0",
   "permissions": [
    "jellyfin:key",
    "network:lan",
-   "network:port"
+   "network:port",
+   "handoff:receive"
   ],
   "needs": [
    "jellyfin"
@@ -26,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:e28963c0c088954fc078ce275ada907e989e073195fe1ca29e6ce7cd037e72f5",
+    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:ba24d37b2448da6883a7ff76b2dc40b8a0094b26c407b625b3213af5c4d47137",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -42,6 +43,235 @@
    }
   },
   "versions": [
+   {
+    "version": "0.21.0",
+    "date": "2026-11-30",
+    "groups": [
+     [
+      "Added",
+      [
+       "Packs ready to use: a pack another plug-in left in the shared tv-pack folder is listed on Branding, with where its files came from. Turn it on to check it like an upload and use it for the station. It needs Starboard 0.41.0 or later (plug-in API 1.25)."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.20.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Added",
+      [
+       "Shows at set times in What plays when: say what plays at what time, such as Harbour lights at 19:00 on weekdays, on a page of the plug-in's own. It is for a computer screen.",
+       "The times are read from the week grid, so a grid you made before shows as times and nothing is lost."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "The week grid is under More: plan every slot on a grid."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.18.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Branding starts with one choice: Plain, Example TV or My own branding. The file format of your own branding has not changed.",
+       "The upload and the template are under My own branding. Your upload stays while you try another, so you can go back to it.",
+       "The logo in the corner says where it is and gives a frame to preview. The corner, size and clock stay in Logo, title bars and trailers."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.17.1",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Station shows the choices most people make first: Station name, Language, Picture quality, Channels playing at once and Stop a channel when nobody is watching, then the rest, each saying you can leave it as it is.",
+       "Plainer labels and hints: Picture quality has Lighter (720p) and Sharper (1080p), and the Language hint is three short sentences less.",
+       "Every setting keeps its key and value."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.17.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "A channel page has four cards: Name and number, What it shows, What plays between programmes and What plays when.",
+       "More holds the rest: the break settings one by one, the next 24 hours, the corner logo and branding, animation, the waiting screen and what it has played. About 20 rows show, down from 76.",
+       "Plan the week for me is on What plays when."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.16.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Added",
+      [
+       "Station style in What plays between programmes, with three styles: Quiet, Classic TV and Busy.",
+       "Style on each channel's Breaks card says in words what the channel does, such as Uses the station style: Classic TV, and lets it use the station style, one of its own, or its own settings."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "The old break rows are under More about breaks on each channel's Breaks card.",
+       "Nothing changes until you choose a style. A channel saved before styles keeps every value it has."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.15.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "The settings have fewer tabs: Channels, What plays between programmes, What plays when, Branding, Station, and Logo, title bars and trailers, then Actions.",
+       "Streaming is part of Station. Guide is inside What plays when. Break layouts and File lists are inside What plays between programmes. Animation is inside Branding.",
+       "Every setting keeps its key and its saved value."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.14.1",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Added",
+      [
+       "Use the example files on an empty page, which adds ready-made branding with short title clips, a logo with music and a Coming up next card."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "What plays between programmes (it was Idents, clips and music) lists short title clips, clips, music, the waiting screen, then the more things, in that order.",
+       "The group called Add is gone: each group has its own add row and a one-sentence hint.",
+       "The hint on every upload says what to upload and no longer warns that names are not used."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.14.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plain words for the television terms: Short title clips (idents), Coming-up trailers (promos), Waiting screen (holding slide), Branding (broadcast pack), Title bars (straps), Corner logo and Public messages.",
+       "A one-time explainer on each page says what a new word means, with the old word, and does not come back after you dismiss it.",
+       "Nothing you saved changes: every setting keeps its key and every channel plays as before."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.13.3",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Added",
+      [
+       "Lottie animations in Import a kit: a Lottie file (JSON, up to 1 MB) can be a short title clip or a bumper. It is checked first (no expressions, links, pictures or text), its colours become your two colours, and your channel's name is drawn over it."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.13.2",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.13.1",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Added",
+      [
+       "Make a style here: choose Clean, Evening, Retro, Bold or Plain, enter your channel's name and two colours, and add a logo if you have one. The plug-in draws 4 short title clips, 2 bumpers, the card and trailer backgrounds and the logo on your own server.",
+       "A picture first: a picture of a title clip, the Coming up next card and a bumper is drawn before any video. Nothing is made while anyone is watching a channel, with one FFmpeg thread at the lowest priority.",
+       "Readable words: a colour that would make the words hard to read is made a little darker or lighter until they reach 7 to 1. A still choice holds every clip still.",
+       "The licence is written into the pack: what the styles draw is free to use under the MIT licence."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.13.0",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Added",
+      [
+       "Choose a style for my channel: a page, for a computer, that turns files you made in Canva, Figma, Descript or another tool into your branding. Add videos, pictures and sounds, or a zip, say what each is, say where each came from, and the plug-in makes the pack.",
+       "A still picture becomes a short title clip, 5 seconds that fade in and out, made on your server with one FFmpeg thread at the lowest priority and never while anyone is watching.",
+       "LICENCE.txt and kit.json are written into the branding, with where each file came from.",
+       "A warning for fast flashing on every clip made, added or imported. It says when a clip flashes more than 3 times in one second, and never stops you using it."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.9.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed.",
+       "The copy of the design system's styles is current, with every theme and the latest components."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.9.0",
+    "date": "2026-11-25",
+    "groups": [
+     [
+      "Added",
+      [
+       "Fit for Adverts: in a break grid, Adverts can be set to Fit, which adds as many whole adverts as the break has room for. Nothing is cut short, and the holding countdown makes up the rest of the time.",
+       "Break length for each column: Automatic, or 2 to 30 minutes. A column whose items need more time says so in words, and the programme still starts on time.",
+       "File lists: one page for every ident, promo clip, advert and PSA, with search, sorting, filters, paging, and several files added to a channel or taken off it together.",
+       "PSA: a new kind of item for the break grids, with its own files, checked when added."
+      ]
+     ],
+     [
+      "Fixed",
+      [
+       "The holding countdown and Back soon count what comes after them: a bumper, promo or ident after them no longer makes the clock reach 0:00 early."
+      ]
+     ]
+    ]
+   },
    {
     "version": "0.8.0",
     "date": "2026-11-23",
@@ -63,7 +293,7 @@
      [
       "Added",
       [
-       "Audio description on promos (not active unless you activate it): a voice says each promo's words, so a blind viewer hears what is coming, on which channel, and when. It is made on your server, in the station's language. Nothing is sent anywhere."
+       "Audio description on promos (not active unless you turn it on): a voice says each promo's words, so a blind viewer hears what is coming, on which channel, and when. It is made on your server, in the station's language. Nothing is sent anywhere."
       ]
      ]
     ]
@@ -102,246 +332,6 @@
       "Changed",
       [
        "Busy buttons on the schedule grid show a turning ring while Starboard works, such as Suggest a week, the same as the rest of Starboard."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.5",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Leave out 3D films (Yes unless changed): a film Jellyfin or its file name says is 3D is left out of channels, and each film is checked once in quiet hours for two pictures side by side or one over the other."
-      ]
-     ],
-     [
-      "Fixed",
-      [
-       "Reading the channels again updates each programme's details, such as which sound track it plays, its title and its picture, even when the programmes are the same. The schedule does not change."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.4",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Fixed",
-      [
-       "A programme with a subtitle file beside it showed only the channel's name card: the plug-in asked for the subtitle in place of the sound. It now picks the sound among the file's own sound tracks."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.3",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Fixed",
-      [
-       "Pack logo check: a busy plug-in no longer refuses a logo as having no transparent parts; it tries again, then says to upload the pack again in a minute."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.2",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "The station's logo on promos: promos made with a channel's own pack, or a plain design, show the station pack's logo, small, in a corner. To leave it out, deactivate Show the station's logo on promos."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.1",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Fixed",
-      [
-       "Promos follow a new pack: when a channel's broadcast pack changes, its promos made with the old pack stop showing and are made again in the next quiet hour."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.0",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Promos and clips in each break: up to 2, 3, 4 or 6, each once, on a channel's Breaks card. The holding slide fills the rest.",
-       "Extra videos: upload as many as you like for the station or one channel. One plays at random after the promos in each break."
-      ]
-     ],
-     [
-      "Changed",
-      [
-       "Breaks: between programmes a bumper, promos, an extra video, the holding slide, then the ident. Inside a programme a bumper, promos, an extra video, the holding slide with Back soon, then a bumper."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.4.0",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Bumpers: a broadcast pack may have short, silent bumpers in bumpers/. One opens and one closes every break.",
-       "Breaks inside programmes: where a programme fades to black for its adverts (found in quiet hours), a bumper, trailers or promos and a bumper play. Up to 1, 2 or 3 minutes, taken from the break after it."
-      ]
-     ],
-     [
-      "Changed",
-      [
-       "A break's order: a bumper, trailers and promos, the holding slide or cards, a bumper, then one ident with its music immediately before the next programme."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.3.2",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Create initial schedule on a channel's What it shows card: a week from the channel's own series and films, in the hours you give, ready to change in the schedule grid and save.",
-       "This channel's line-up in Suggest a schedule: every series and film the channel shows, watched or not."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.3.1",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Changed",
-      [
-       "Preview a frame of a Coming up next card or a promo is taken 1.5 seconds into the pack's background video, so a background that opens with a movement, such as bands sweeping off, shows as it rests."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.3.0",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Animation on and off: the cards, straps, on-screen logo, clock, label and holding slide words can fade, slide in from the left, right or bottom, wipe or grow, and go off the same ways, quick, normal or slow. Choose on the Animation page or a channel's Animation card, with a preview of each.",
-       "A broadcast pack can choose its animation in pack.json, under animation. A choice in the settings comes first.",
-       "Each channel remembers what it has played to someone watching: From the next episode not watched counts an episode it played, 70% or more of it, as watched, as well as what Jellyfin says. Jellyfin's watched marks are never changed.",
-       "Played on this channel: a new card on each channel lists the last few programmes it played, with a way to forget them.",
-       "Promos with the programme's sound: each clip plays with its own sound, and the music goes down to 20% under it (10%, 20%, 30% or 50% in Music under the programme's sound).",
-       "Promo length from 10 to 60 seconds, and Clips in each promo, about one every 5 seconds unless you choose 2 to 6.",
-       "Background loops for promos: upload several videos or pictures for the station or one channel; each promo chooses one at random with the pack's."
-      ]
-     ],
-     [
-      "Changed",
-      [
-       "From the next episode not watched finds the first episode, in the channel's order, that is not watched, where before it took the first not played in Jellyfin's order."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.2.1",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Choose the hours a suggestion fills: Suggest a schedule asks for the hours to fill on weekdays and at the weekend, such as 18:00 to 23:00, and fills them one programme after another, leaving out one that would run past the end. The hours are remembered for each channel."
-      ]
-     ],
-     [
-      "Changed",
-      [
-       "Longer holding slides: a holding slide's video may be up to 120 seconds and 90 MB. Starboard 0.24.1 or later takes files that big; an older Starboard stops at 60 MB."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.2.0",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Added",
-      [
-       "Choose from your library: with Starboard 0.24.0 and later, a slide-out lists every series, film, collection, playlist, genre and decade in Jellyfin, with search; tick several and add them to a channel at once. Those on the channel already show as added.",
-       "A holding slide: upload a picture or a short video, with Back soon or a countdown to the next programme and its name. It loops at the end of each break, after the promos, until the next programme starts, so the channel never shows black.",
-       "Music for promos: upload MP3, M4A, OGG or FLAC music for the station or for one channel, list it and remove it. Promos use it with, or in place of, the pack's music, and a channel with music but no pack promo gets plain promos on its colour.",
-       "Jellyfin's guide: the Guide page says when Jellyfin last read the guide and how many programmes it had, and Refresh Jellyfin's guide in Actions asks it to read it again.",
-       "Suggest a schedule asks what to make it from: Watch history, General watch history, All TV, All films or TV and Films, and remembers the choice for each channel.",
-       "Logos show on their rows: a channel's logo and the station pack's on-screen logo show as a small picture once uploaded."
-      ]
-     ],
-     [
-      "Changed",
-      [
-       "Channels in cards: with Starboard 0.24.0 and later, each channel is a card in the list, and an opened channel has a card each for its name and number, what it shows, its breaks, its on-screen logo and branding, its holding slide and promos, and its programmes for today and tomorrow.",
-       "Changes save in place: with Starboard 0.24.0 and later, a change answers with that channel only, so the page keeps the open channel, where you were and focus, and says what was saved, such as Corner: Bottom left.",
-       "Renaming the station renames its tuner in Jellyfin's Live TV."
-      ]
-     ],
-     [
-      "Fixed",
-      [
-       "The schedule grid opens: with Starboard 0.24.0 and later, Open the schedule grid uses the address you opened Starboard with, so it opens from any address that reaches the server. With no channels, the grid page says what to do."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.1.1",
-    "date": "2026-11-19",
-    "groups": [
-     [
-      "Changed",
-      [
-       "Its address for Jellyfin fills in by itself: with Starboard 0.23.0 and later, Starboard gives it its address on your home network, so Jellyfin's Live TV works without opening its page first."
-      ]
-     ],
-     [
-      "Fixed",
-      [
-       "Channel names and numbers are accepted: with Starboard 0.23.0 and later, Add a channel, Rename and Change number take plain text, not only web addresses."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.1.0",
-    "date": "2026-11-17",
-    "groups": [
-     [
-      "Added",
-      [
-       "Your own channels: name the station and each channel, with its number, logo and colour, and fill it from series, films, collections, playlists, genres or decades, in order or shuffled, with episodes of a series in a row.",
-       "Schedule grid: place films and series at set times on a week's grid, by dragging or with buttons and the keyboard; copy a day; stripe a series across weekdays; choose where a series starts; suggest a week from watch history.",
-       "In Jellyfin's Live TV, first: numbered from 1 in your order, with a 7-day guide of titles, episode names, synopses, pictures and New or Repeat. Tuning in joins part way through, as on television.",
-       "Breaks: idents, Jellyfin's trailers, your own clips, and Coming up next and Later cards with the programme's picture, title, date and time and a short synopsis.",
-       "Broadcast pack: your own branding from a zip made from the template: the on-screen logo, the logo with its music, idents in a random order, transitions, and Coming up next and promo backgrounds. Every file is checked first. Or try the example pack.",
-       "Promos: made in quiet hours from short clips of a programme coming up, a music bed from the pack and its day and time from the schedule, kept and replaced as the settings say, and shown on your other channels too.",
-       "Downloads: the template, with pack.json, its schema and a README, and placement guides for the Coming up next card, the promo and the on-screen logo.",
-       "On-screen logo: the channel's logo or name in a corner you choose, with its size, opacity, a clock, a New, Repeat or Live label and a backing plate, for the station or each channel, with a preview.",
-       "Light: nothing runs until someone chooses a channel, viewers of a channel share one stream, and it stops 30 seconds after the last one leaves."
       ]
      ]
     ]

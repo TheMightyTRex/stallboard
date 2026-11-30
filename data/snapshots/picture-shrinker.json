@@ -1,14 +1,14 @@
 {
  "id": "picture-shrinker",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/picture-shrinker/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "e6b637e5f24368363c15c5d34d75a4dfe41f9e14eed353ccedf04ce081f7142e",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/picture-shrinker/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "bc8e4ccdb080c995c452349f0a66c26e75ec912c9f2f62f06c64543d999b8cbc",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "picture-shrinker",
   "name": "Picture shrinker",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "description": "Shrinks the posters and photos of people Jellyfin keeps, so they take less space. You choose: keep a backup of each original, or shrink without a backup.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-picture-shrinker@sha256:888d9ef01191127d9f589cfb5c3b813e98582625bc180f146e38caa8064b87e0",
+    "image": "ghcr.io/themightytrex/starboard-plugin-picture-shrinker@sha256:aec654578cb99b6aabd564c1e1642b230859d300d0b48e12c71fc0100bdbe041",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -42,6 +42,30 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.4",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.2.3",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.2.2",
     "date": "2026-11-17",
@@ -85,7 +109,7 @@
       [
        "Choose the backup: Original pictures asks whether to keep a backup copy of each original or just shrink, once it is added and again after this update. Nothing is shrunk until you choose; a backup you already have is kept.",
        "Start again in its actions, for the pictures it shrinks or for every picture: deletes the backup and the records, and has Jellyfin download the pictures again at full size. A picture Jellyfin cannot download again is put back after a day.",
-       "Every picture type: posters, photos of people, backdrops, thumbnails, logos, banners, disc art and clear art, each with its own size and all activated, with Shrink all picture types for all in one setting. Backdrops asked for by Lentzeris (issue #2)."
+       "Every picture type: posters, photos of people, backdrops, thumbnails, logos, banners, disc art and clear art, each with its own size and all turned on, with Shrink all picture types for all in one setting. Backdrops asked for by Lentzeris (issue #2)."
       ]
      ],
      [
@@ -123,7 +147,7 @@
      [
       "Added",
       [
-       "Backup first: each original is copied to the plug-in's own folder before its first shrink, and a picture whose original cannot be backed up is not shrunk. Activated by default.",
+       "Backup first: each original is copied to the plug-in's own folder before its first shrink, and a picture whose original cannot be backed up is not shrunk. Turned on by default.",
        "Restore original pictures and Delete backup in its actions; Space saved shows the pictures now, the backup and the space saved.",
        "Quality, posters and photos of people are settings, as in the Jellyfin version.",
        "Stays idle when Jellyfin's own Picture shrinker is installed, so the two never shrink the same pictures. To see that, it reads Jellyfin's list of plug-ins with Jellyfin's key."
@@ -148,7 +172,7 @@
        "Shrinks Jellyfin's pictures: posters to 900 pixels tall and photos of cast and crew to 400 pixels wide, both settings. Smaller pictures are left alone.",
        "Checked before it replaces: each picture is written beside the original, opened again and checked, and swapped in only when it is smaller.",
        "When you choose: every day, week or month at a time, with Shrink now, at the lowest priority.",
-       "New pictures in quiet hours: deactivated unless you activate it.",
+       "New pictures in quiet hours: turned off unless you turn it on.",
        "Space saved: on its page and on a dashboard card."
       ]
      ]
