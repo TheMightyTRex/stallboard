@@ -51,8 +51,8 @@ class Clean(unittest.TestCase):
 class Words(unittest.TestCase):
     def test_one_line(self):
         meas = rs.measured_totals(rs.clean(F))
-        self.assertEqual(rs.short_line(meas, None), "About 24 MB of memory at rest")
-        self.assertEqual(rs.short_line(None, {"memory_mib": 117, "cpu_percent": 0.2}), "Maker says about 117 MB of memory at rest")
+        self.assertEqual(rs.short_line(meas, None), "About 24 MB of memory")
+        self.assertEqual(rs.short_line(None, {"memory_mib": 117, "cpu_percent": 0.2}), "Maker says about 117 MB of memory")
         self.assertEqual(rs.short_line(None, None), "Memory use not measured yet")
         self.assertEqual(rs.rest_memory(meas, {"memory_mib": 9, "cpu_percent": 0}), (24.5, "measured"))
         self.assertEqual(rs.rest_memory(None, None), (None, None))

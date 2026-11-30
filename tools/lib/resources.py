@@ -88,9 +88,9 @@ def declared(manifest):
 def short_line(measured, maker):
     """The one line for a card or a row."""
     if measured and measured.get("memory") is not None:
-        return f"About {fmt(measured['memory'])} MB of memory at rest"
+        return f"About {fmt(measured['memory'])} MB of memory"
     if maker:
-        return f"Maker says about {fmt(maker['memory_mib'])} MB of memory at rest"
+        return f"Maker says about {fmt(maker['memory_mib'])} MB of memory"
     return "Memory use not measured yet"
 
 

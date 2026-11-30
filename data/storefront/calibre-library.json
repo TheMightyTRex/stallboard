@@ -1,0 +1,28 @@
+{
+ "summary": "Makes a Calibre library from the books in your books folder, so Calibre-Web has something to open.",
+ "does": [
+  "Calibre-Web opens a Calibre library, which is a folder with a file called metadata.db in it. A folder of book files is not one. This plug-in reads your books folder and copies each book into a new library in a folder beside it, called books-library, using Calibre's own tool.",
+  "It says what it will do before it starts: how many books, how much room and about how long. Your own books are never changed, moved or deleted. It is safe to run again, and only new books are added."
+ ],
+ "for": "For people who keep books as files, such as Author/Title.epub, and want Calibre-Web or Calibre to list them.",
+ "needs": "Nothing else. It copies your books, so the library needs room for a second copy; it tells you how much first. Starboard needs plug-in API 1.14 or later.",
+ "shows": "There is no dashboard card. It has its own page, which shows progress in words and lists any file it could not read, with the reason. It has no way out to your home network or the internet.",
+ "tags": [
+  "books",
+  "calibre",
+  "ebooks",
+  "library",
+  "calibre-web"
+ ],
+ "unclear": [],
+ "sources": [
+  "calibre-library/README.md",
+  "calibre-library/starboard-plugin.json"
+ ],
+ "media_servers": [
+  "jellyfin",
+  "plex",
+  "emby"
+ ],
+ "media_servers_basis": "none"
+}

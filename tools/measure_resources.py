@@ -5,8 +5,8 @@ Run it on the server (it needs the docker command, and only READS: docker ps, do
     python3 tools/measure_resources.py [--samples 6] [--gap 4] [--out data/resources] [--ids extra-id ...]
 Then open a pull request with the files. Each file says when it was measured and how. Only containers named
 plugin-<id>-<container> for a plug-in id in listings/ (or given with --ids) are written.
-Memory at rest is the MEDIAN of the samples; the most seen is the largest. Run it when the plug-ins are quiet, so
-"at rest" means rest; a plug-in that was not running is not written, so it stays "Not measured yet"."""
+Memory use is the MEDIAN of the samples; the most seen is the largest. Run it when the plug-ins are quiet, so the
+figure is for a quiet plug-in; a plug-in that was not running is not written, so it stays "Not measured yet"."""
 import argparse
 import datetime as dt
 import json
