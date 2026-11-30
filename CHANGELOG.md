@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Plug-in cards now end in a footer band with the version and, where measured, the memory use. The Needs Starboard line is gone from the card and shows in the footer only when the chosen Starboard version is too old. The logo has no border, the category and name line up with the top of the logo, and the corners are 6px site wide.
 - Plug-in cards no longer have a tall coloured band. A colour edge, the logo and the name share the top, and each kind of text (category, name, one line, media servers, Starboard needed, memory) starts at the same height on every card. Corners across the whole site now match Starboard's: 6px on cards, buttons, chips, inputs and panels, with no pill shapes.
 - A new category, AI assistants (DASH-626), with the bot icon from the design system: "Ask an assistant about your server, or let an AI tool manage Starboard, with your own model or key." It is a choice for a listing's `kind`. No plug-in is listed in it yet, so, like every empty category, it has no page, no card on the categories index and no place in the rail until the first listing. Its tile colours pass the contrast check.
 - The two-column layout of the home and category pages is now `.store-layout`, so it no longer clashes with the design system's `.shelf` (a row of Discover covers).

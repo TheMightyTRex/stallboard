@@ -57,6 +57,7 @@
         const need = li.dataset.sb;
         const tooOld = mine && need && cmp(mine, need) < 0;
         chip.textContent = tooOld ? "Needs a newer Starboard: " + chip.dataset.plain.replace(/^Needs Starboard /, "") : chip.dataset.plain;
+        chip.hidden = !tooOld;
         if (tooOld) chip.setAttribute("data-tone", "danger"); else chip.removeAttribute("data-tone");
       });
     };

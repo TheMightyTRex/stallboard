@@ -106,7 +106,7 @@ class Shelf(unittest.TestCase):
         for c in cards:
             self.assertEqual(c.count('class="tile__top"'), 1)
             self.assertEqual(c.count('class="tile__pitch"'), 1)
-            self.assertEqual(c.count('class="tile__need"'), 1)
+            self.assertEqual(c.count('class="tile__foot"'), 1)
             self.assertLessEqual(c.count('class="chip '), 3)
 
     def test_a_plugin_without_a_logo_gets_a_lettered_tile_not_a_broken_picture(self):

@@ -295,6 +295,8 @@ def tile(p, depth, data=True):
     (the media servers). The name is the one link and covers the card, so a card is one tab stop and one big target."""
     sb, _ = sb_need_text(p)
     mem = p["mem_value"]
+    measured = (p.get("measured_totals") or {}).get("memory")
+    foot_mem = f"Memory use: {rs.fmt(measured)} MB" if measured is not None else ""
     attrs = ""
     if data:
         attrs = (f' data-id="{esc(p["id"])}" data-kind="{esc(p["kind"])}" data-name="{esc(p["name"].lower())}" data-mem="{"" if mem is None else mem}" data-sb="{esc(p["needs_sb"].get("first_full") or "")}"'
@@ -305,9 +307,8 @@ def tile(p, depth, data=True):
       <div class="tile__body">
         <p class="tile__pitch">{esc(pitch_of(p))}</p>
         {media_chips(p, icons=False)}
-        <p class="tile__need"><span class="sb-need">{esc(sb)}</span></p>
-        <p class="tile__use">{esc(p["mem_line"])}</p>
-      </div></li>'''
+      </div>
+      <div class="tile__foot"><span>Version {esc(p["manifest"]["version"])}</span><span>{foot_mem}</span><span class="sb-need" hidden>{esc(sb)}</span></div></li>'''
 
 
 # ------------------------------------------------------------------ the shelf: home and category pages
