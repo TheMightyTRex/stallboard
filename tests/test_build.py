@@ -14,7 +14,7 @@ from helpers import ROOT
 import build
 import manifest as mf
 
-TODAY = dt.date(2026, 11, 23)
+TODAY = dt.date(2026, 11, 30)
 STARBOARD = pathlib.Path(os.environ.get("STARBOARD_SRC", "/nonexistent-set-STARBOARD_SRC"))
 PLUGINS_CATALOGUE = pathlib.Path(os.environ.get("STARBOARD_PLUGINS_CATALOGUE", "/nonexistent"))
 

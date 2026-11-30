@@ -1,15 +1,18 @@
 {
- "release": "v0.29.0",
+ "release": "v0.41.0",
  "source": "https://github.com/TheMightyTRex/starboard",
  "sha256": {
-  "LICENSE": "4be48a756d8be0e5f01ad1d4985ed622dae6571e62640c90c6c56959664eb229",
   "__init__.py": "26c344dad3fae50ecd4027cccce7694a30056ab2f02fc6d861484124a8a488b9",
-  "api_v1.py": "c06fdf84b87f03f8c14f75544af31ae98056b4b2094396826c400c163c0086b9",
-  "app_logs.py": "da195ca3bb9583a0ff49fdb2edca9f260c9ef7dddfeea03a1f6f7428ad6f64b5",
-  "logs.py": "c28c4cf3a117a98ebeaa9276d5e0207e67e30be58100192a10d6af041a01ea01",
-  "plugin_logo.py": "6f31eb9c2016fcd63238be9de6bafb59cdb8fdc8ffc78a3c6e42523bff00eb7b",
+  "plugins.py": "9827e3e5551b1c6ebb6769c69e11414d837c792a5e90f23fc055f84eec711c8f",
+  "app_logs.py": "897a8ccf1fff2dd2cd1e54314e7ffb3d22e01321cd69a3939ff95743f599441d",
   "plugin_styles.py": "505017e9ac8b4758443d5565aaf816491ac69ca97d3d8b344e17f3257171e848",
   "plugin_update.py": "974d7348396211c1a43d70d2ba33bbd1ccc9fa99c236146e2cacec7328f53c01",
-  "plugins.py": "dc6bdc21d778baac14107bc6d578fff4de731029d88ae02f6c0fc62d3d7633a0"
+  "plugin_logo.py": "2c3ca776c871b526edb8f350c2f01d4ba511f9fd99187c043efd784a9d3810f3",
+  "api_v1.py": "cdae61fbd18abc6d1657f75466d729dddd2988f591a6e8dc75c9d430c639100f",
+  "logs.py": "01100f46c2671a8afb7d21f2be3d9658d1edc43d8c16f973bb3f64fda4b78f49",
+  "deprecations.py": "66b1dd6cf147945b8689ee551e3de6218af442e0081c2f2b53a83ba64268ff07",
+  "plugin_capabilities.py": "0d2d82d617c68030d15f9131aed15e449d580926f0d641def6a73ac05dc80d74",
+  "plugin_first_sign_in.py": "c8029fd36ac9df44663af002700d868db4eda54d3a6c76de1565d357c43df159",
+  "LICENSE": "4be48a756d8be0e5f01ad1d4985ed622dae6571e62640c90c6c56959664eb229"
  }
 }

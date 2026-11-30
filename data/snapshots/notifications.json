@@ -1,14 +1,14 @@
 {
  "id": "notifications",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/notifications/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "16be72013de8ddf37a1313d02c9be79e9c439c68f398ab1ac8f61c4812a1cc88",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/notifications/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "d797092799abcd0d4f08e0a49305a9d3165dd997f96951fbbbaa6732389c42d6",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "notifications",
   "name": "Notifications",
-  "version": "1.3.0",
+  "version": "1.4.2",
   "description": "Sends Starboard's events to email, Telegram, Discord, Signal, Pushover, ntfy or a webhook, in plain words, and a weekly New this week.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:e17269dd1e48c8f41902e091ece24207cdf5330b0930347d4a32158d43822c15",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -43,19 +43,55 @@
   },
   "versions": [
    {
+    "version": "1.4.2",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.4.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.4.0",
+    "date": "2026-11-25",
+    "groups": [
+     [
+      "Added",
+      [
+       "Quiet hours: choose the hours when it should not wake you. Alerts that are not urgent wait, and one summary goes when the hours end. An app that stops answering, a full disk and a disk change still go at once. Turned off until you turn it on."
+      ]
+     ]
+    ]
+   },
+   {
     "version": "1.3.0",
     "date": "2026-11-22",
     "groups": [
      [
       "Added",
       [
-       "New this week, by email: a weekly email of what was added to Jellyfin: films, episodes, albums and books, with titles and years only and no pictures. You choose the day and the hour, and it can go by email alone or by every way you activated."
+       "New this week, by email: a weekly email of what was added to Jellyfin: films, episodes, albums and books. It has titles and years only, and no pictures. You choose the day and the hour, and it can go by email alone or by every way you turned on."
       ]
      ],
      [
       "Changed",
       [
-       "Deactivated at first: New this week is now deactivated until you activate it under What to send. Send New this week on is replaced by When to send New this week, one setting for the day and the hour."
+       "Turned off at first: New this week is now turned off until you turn it on under What to send. Send New this week on is replaced by When to send New this week, one setting for the day and the hour."
       ]
      ]
     ]
@@ -79,7 +115,7 @@
      [
       "Changed",
       [
-       "Reaches Starboard on any network: with Starboard 0.23.0 or later it calls Starboard through a socket in its own folder, so it works on its own closed network too. An older Starboard works as before."
+       "Reaches Starboard on any network: with Starboard 0.23.0 or later it calls Starboard through a socket in its own folder. So it works on its own closed network too. An older Starboard works as before."
       ]
      ]
     ]
@@ -91,8 +127,8 @@
      [
       "Changed",
       [
-       "Clearer words: each channel's switch says what to enter before you activate it, the band says Not sent, and a message about an event it does not know says \"Starboard has an alert. Open Starboard for the details.\"",
-       "Logo description: where its logo stands on its own, a screen reader says \"Notifications logo\", the plug-in's name, instead of a description of the symbol."
+       "Clearer words: each channel's switch says what to enter before you turn it on, the band says Not sent, and a message about an event it does not know says \"Starboard has an alert. Open Starboard for the details.\"",
+       "Logo description: a screen reader says \"Notifications logo\", the plug-in's name, instead of a description of the symbol."
       ]
      ]
     ]
@@ -116,7 +152,7 @@
      [
       "Changed",
       [
-       "Lighter at rest: it wakes about once a minute while nothing asks it anything, not twice a second, and writes nothing to its folder when a run goes well.",
+       "Lighter at rest: it wakes about once a minute while nothing asks it anything, not twice a second. It writes nothing to its folder when a run goes well.",
        "Starts faster: its image comes with Python's modules already compiled, so a start takes about a quarter of the processor time."
       ]
      ]

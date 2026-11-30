@@ -1,14 +1,14 @@
 {
  "id": "home-assistant",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/home-assistant/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "05dda0bcc322ba2a2de545c98a4f046c6652c07f656651258bd7f937b49cd961",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/home-assistant/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "69a1a3ec0d5497aceb45dbe5c715da83a5079e57169f20ecd702cb987396a962",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "home-assistant",
   "name": "Home Assistant",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Your house in one sentence on the dashboard: the things you choose from Home Assistant.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:e17269dd1e48c8f41902e091ece24207cdf5330b0930347d4a32158d43822c15",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -39,13 +39,25 @@
   },
   "versions": [
    {
+    "version": "1.1.5",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
     "version": "1.1.4",
     "date": "2026-11-19",
     "groups": [
      [
       "Changed",
       [
-       "Reaches Starboard on any network: with Starboard 0.23.0 or later it calls Starboard through a socket in its own folder, so it works on its own closed network too. An older Starboard works as before."
+       "Reaches Starboard on any network: with Starboard 0.23.0 or later it calls Starboard through a socket in its own folder. So it works on its own closed network too. An older Starboard works as before."
       ]
      ]
     ]
@@ -58,7 +70,7 @@
       "Changed",
       [
        "Clearer words: Warn when any is says the card gives a warning, not what colour it turns.",
-       "Logo description: where its logo stands on its own, a screen reader says \"Home Assistant logo\", the plug-in's name, instead of a description of the symbol."
+       "Logo description: a screen reader says \"Home Assistant logo\", the plug-in's name, instead of a description of the symbol."
       ]
      ]
     ]
@@ -82,7 +94,7 @@
      [
       "Changed",
       [
-       "Lighter at rest: it wakes about once a minute while nothing asks it anything, not twice a second, and writes nothing to its folder when a run goes well.",
+       "Lighter at rest: it wakes about once a minute while nothing asks it anything, not twice a second. It writes nothing to its folder when a run goes well.",
        "Starts faster: its image comes with Python's modules already compiled, so a start takes about a quarter of the processor time."
       ]
      ]

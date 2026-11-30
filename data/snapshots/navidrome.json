@@ -1,14 +1,14 @@
 {
  "id": "navidrome",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/navidrome/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "b54dbf8d6cea0ac612a0d52d67845eb919921da4a86923621ded12b82bea9de9",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/navidrome/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "a7896065c030966fcf1baa9081311cc49dbc3e87b604e5778151e7d3b3e7b178",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "navidrome",
   "name": "Navidrome",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Navidrome, a music server for Subsonic apps on phones and in the car. It reads your music folder and never changes it.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -39,6 +39,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.2",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.1",
     "date": "2026-11-17",

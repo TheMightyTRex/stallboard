@@ -1,14 +1,14 @@
 {
  "id": "checkrr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/checkrr/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "e813f774e3b059d0d98f8fd1ce5469fd7f5825fe8f0b110d6ba036c72d91ffac",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/checkrr/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "a5528d0795b81dc12711e1b81c7aeeb567f943b81104b9b403c9ddda371dac11",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "checkrr",
   "name": "Checkrr",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Checkrr checks your films and series for damaged files each Sunday night and lists them. It only reports: it never deletes, moves or replaces a file, and reads your media read only.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -53,6 +53,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.0",
     "date": "2026-11-17",

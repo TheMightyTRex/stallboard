@@ -16,7 +16,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "lib"))
 import safefetch  # noqa: E402
 
-FILES = ["__init__", "plugins", "app_logs", "plugin_styles", "plugin_update", "plugin_logo", "api_v1", "logs"]
+FILES = ["__init__", "plugins", "app_logs", "plugin_styles", "plugin_update", "plugin_logo", "api_v1", "logs", "deprecations", "plugin_capabilities", "plugin_first_sign_in"]
 BASE = "https://raw.githubusercontent.com/TheMightyTRex/starboard/"
 OUT = HERE.parent / "vendor" / "starboard"
 

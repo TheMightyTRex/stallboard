@@ -1,14 +1,14 @@
 {
  "id": "themearr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/themearr/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "34da987e6d12ca7fcd23b1da37dba54b837f4707d184ae7c6b896b881e8b0d71",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/themearr/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:18Z",
+ "sha256": "151611835ad7772028fb487d91a15bd4a469bbdb0f3fb5052fec4eec93d8ec06",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "themearr",
   "name": "Themearr",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Themearr puts a theme tune, theme.mp3, in the folder of each film Reelix has, and Jellyfin plays it on the film's page. It needs a RapidAPI key to fetch the tunes.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -57,6 +57,30 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.2",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.0.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.0",
     "date": "2026-11-17",

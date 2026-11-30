@@ -13,7 +13,7 @@ import re
 from . import app_logs
 
 MANIFEST_VERSION = 1
-API_VERSION = "1.17.0"  # 1.17 (20 November 2026): the sparkline card, one small line a series with the latest, lowest and highest value in words, for a plug-in such as Advanced dashboard's response times; the permission alerts:send, so a plug-in may raise and clear alerts with POST /api/v1/plugin/alerts, sent once until cleared through the same channel, events and log as Starboard's own  # 1.16 (19 November 2026): custom pages may answer for one menu (partial), open a slide-out to choose several (picker, browse, pick), draw cards (layout cards, hints) and show a picture on a row (image), told by X-Starboard-Can; the disk.changed event, sent when the pool helper finishes a job (issue #187); a plug-in is activated when installed; plain text add boxes; STARBOARD_HOME_ADDRESS for a published lan container  # 1.15 (15 November 2026): containers built from a zip (build, DASH-414), Jellyfin libraries (jellyfin_libraries, DASH-430), and the permission library:holding with the media:holding volume, so a plug-in such as Library clean-up can move films and series into the holding folder inside the media folder (media/.holding/<plug-in id>) and put them back, never deleting, with restore on a custom screen item drawn as Put back (DASH-406); and titles on a card, a title for each card size, each short enough for one line in that size (DASH-443); the list of what it added is in docs/help/developers/api-changelog.md  # 1.14 (14 November 2026, owner: "allow a card to set its refresh time with 10s being the quickest time"): a card may say how often the dashboard asks it, refresh_seconds from 10 to 3600, in the manifest and, to change it from a setting, in its answer; Starboard never asks a card more often than every 10 seconds, and the catalogue may mark an entry recommended; a small logo (logo: file and alt, DASH-428), cards drawn with a grey band holding the logo, the name, a status chip and when it last updated (status, status_label and updated in the answer); a job on a schedule from its settings (a schedule setting: every day, week or month at a time, DASH-432); the permission jellyfin:metadata with the jellyfin-metadata volume (DASH-432); update tools (DASH-424): an update object with a before and an after step Starboard calls with time limits, a health wait after which a version that does not answer is rolled back by itself, and settings migrations (rename, remove, new defaults) kept for Roll back, and What is new shown before an update from the new version's changes  # 1.13 (13 November 2026, DASH-411): app plug-ins, a whole app such as Jellystat with its database: publish on the lan network with network:port (Starboard chooses a free port on the home network, host_port is the one it tries first), tmpfs, data mounted at a path (data:/path, data/<folder>:/path), env values from {secret:name} and {jellyfin:url} or {jellyfin:key}, resources pids, and adopt, which copies an app you already have into the plug-in  # 1.12 (13 November 2026, DASH-410): a container may run as the media folder's owner (user "media") to add files in the media folders it mounts, which Starboard makes for it; a custom screen's item may have a link (opened in a new tab) and its own words for its state (state_label), and its add box may take only a file (file_only)  # 1.11 (13 November 2026, DASH-401 and DASH-402): four more events (request.available, download.failed, disk.nearly_full, update.available) for a notifications plug-in, and readonly on a custom screen with folds, so a table of figures has no tick boxes or Activate buttons  # 1.10 (13 November 2026, DASH-393): optional changes, the plug-in's own changelog by version (Added, Changed, Fixed and the rest), shown as What is new on its State after an update or a Roll back; older plug-ins without it still work  # 1.9 (13 November 2026): a container on the vpn network may set publish, so its port goes on Gluetun for the home network  # 1.8 (13 November 2026, DASH-359): a custom screen may fold its items into sections with a table each (layout folds, columns, filters, cells), select several (bulk_ids), add a guide to an item (attach, detach), show notices with progress; a card may be a guide  # 1.7 (13 November 2026, DASH-361): a custom screen may have sub menus, items and bulk switches placed in them  # 1.6 (12 November 2026, owner): permissions reelix:key and usenet:servers, handed over as run/reelix.json and run/usenet.json  # 1.5 (12 November 2026, DASH-307): settings may have a group, each its own section; a choice may be {value, label}  # 1.4 (12 November 2026, DASH-330): required settings and setup_required, notices, events, jobs, card refresh_minutes  # 1.3 (12 November 2026): a folder setting is a folder inside the media folders the plug-in mounts, chosen with the location picker  # 1.2 (12 November 2026): styles may also set card, button, border, tab, header, side menu and chip styles  # 1.1 (11 November 2026): styles may set more colours, heading font and weight, focus width
+API_VERSION = "1.26.0"  # 1.26 (28 November 2026, owner, the TV channel settings redesign): the one shared wizard, a sentence with selects, media cards with a preview played only when pressed, rows shown by Show more settings, a preview pane and the desktop notice on a plug-in page (type wizard and sentence, layout media, more_switch, more, preview, desktop_only; X-Starboard-Can names them). 1.24 (27 November 2026, DASH-572): the permission power:hold, so a plug-in such as UPS and power may hold Starboard's heavy automatic jobs and downloads while on battery with POST /api/v1/plugin/hold (it ends by itself after 10 minutes unless renewed), and the time setting type, one time of day such as 22:00. 1.22 (27 November 2026, DASH-603): starboard_tested and capabilities (named optional parts, GET /api/v1/ lists them). 1.21 (27 November 2026, DASH-589): needs_plugins, the plug-ins a plug-in needs, and switch, the setting that turns a plug-in on and off; switching off or turning off a plug-in asks first and turns off the plug-ins that need it. 1.20 (26 November 2026, DASH-590): first_sign_in, a password Starboard made for an app plug-in and shows once on its page, so the app does not start with a default one everybody knows. 1.19 (25 November 2026, DASH-567): requires, the system a plug-in needs, as a tag ("Jellyfin only", "Plex or Emby", "Needs Reelix") shown on the Catalogue, the plug-in page, Manage and Ready to update; older manifests get it from the permissions they ask for (plugin_systems.py). 1.18 was left to DASH-572 and became 1.24, the next additive version  # 1.17 (20 November 2026): the sparkline card, one small line a series with the latest, lowest and highest value in words, for a plug-in such as Advanced dashboard's response times; the permission alerts:send, so a plug-in may raise and clear alerts with POST /api/v1/plugin/alerts, sent once until cleared through the same channel, events and log as Starboard's own  # 1.16 (19 November 2026): custom pages may answer for one menu (partial), open a slide-out to choose several (picker, browse, pick), draw cards (layout cards, hints) and show a picture on a row (image), told by X-Starboard-Can; the disk.changed event, sent when the pool helper finishes a job (issue #187); a plug-in is turned on when installed; plain text add boxes; STARBOARD_HOME_ADDRESS for a published lan container  # 1.15 (15 November 2026): containers built from a zip (build, DASH-414), Jellyfin libraries (jellyfin_libraries, DASH-430), and the permission library:holding with the media:holding volume, so a plug-in such as Library clean-up can move films and series into the holding folder inside the media folder (media/.holding/<plug-in id>) and put them back, never deleting, with restore on a custom screen item drawn as Put back (DASH-406); and titles on a card, a title for each card size, each short enough for one line in that size (DASH-443); the list of what it added is in docs/help/developers/api-changelog.md  # 1.14 (14 November 2026, owner: "allow a card to set its refresh time with 10s being the quickest time"): a card may say how often the dashboard asks it, refresh_seconds from 10 to 3600, in the manifest and, to change it from a setting, in its answer; Starboard never asks a card more often than every 10 seconds, and the catalogue may mark an entry recommended; a small logo (logo: file and alt, DASH-428), cards drawn with a grey band holding the logo, the name, a status chip and when it last updated (status, status_label and updated in the answer); a job on a schedule from its settings (a schedule setting: every day, week or month at a time, DASH-432); the permission jellyfin:metadata with the jellyfin-metadata volume (DASH-432); update tools (DASH-424): an update object with a before and an after step Starboard calls with time limits, a health wait after which a version that does not answer is rolled back by itself, and settings migrations (rename, remove, new defaults) kept for Roll back, and What is new shown before an update from the new version's changes  # 1.13 (13 November 2026, DASH-411): app plug-ins, a whole app such as Jellystat with its database: publish on the lan network with network:port (Starboard chooses a free port on the home network, host_port is the one it tries first), tmpfs, data mounted at a path (data:/path, data/<folder>:/path), env values from {secret:name} and {jellyfin:url} or {jellyfin:key}, resources pids, and adopt, which copies an app you already have into the plug-in  # 1.12 (13 November 2026, DASH-410): a container may run as the media folder's owner (user "media") to add files in the media folders it mounts, which Starboard makes for it; a custom screen's item may have a link (opened in a new tab) and its own words for its state (state_label), and its add box may take only a file (file_only)  # 1.11 (13 November 2026, DASH-401 and DASH-402): four more events (request.available, download.failed, disk.nearly_full, update.available) for a notifications plug-in, and readonly on a custom screen with folds, so a table of figures has no tick boxes or Turn on buttons  # 1.10 (13 November 2026, DASH-393): optional changes, the plug-in's own changelog by version (Added, Changed, Fixed and the rest), shown as What is new on its State after an update or a Roll back; older plug-ins without it still work  # 1.9 (13 November 2026): a container on the vpn network may set publish, so its port goes on Gluetun for the home network  # 1.8 (13 November 2026, DASH-359): a custom screen may fold its items into sections with a table each (layout folds, columns, filters, cells), select several (bulk_ids), add a guide to an item (attach, detach), show notices with progress; a card may be a guide  # 1.7 (13 November 2026, DASH-361): a custom screen may have sub menus, items and bulk switches placed in them  # 1.6 (12 November 2026, owner): permissions reelix:key and usenet:servers, handed over as run/reelix.json and run/usenet.json  # 1.5 (12 November 2026, DASH-307): settings may have a group, each its own section; a choice may be {value, label}  # 1.4 (12 November 2026, DASH-330): required settings and setup_required, notices, events, jobs, card refresh_minutes  # 1.3 (12 November 2026): a folder setting is a folder inside the media folders the plug-in mounts, chosen with the location picker  # 1.2 (12 November 2026): styles may also set card, button, border, tab, header, side menu and chip styles  # 1.1 (11 November 2026): styles may set more colours, heading font and weight, focus width  # 1.23 (27 November 2026, DASH-585 and DASH-604): replaces_or_adds, one line saying what the plug-in replaces or adds to, shown on the Catalogue card, the install warning, the plug-in page and Manage; and icon, one icon from Starboard's set for the plug-in's tab in Settings, Plug-ins, checked against the set. 1.22 (27 November 2026, DASH-603): starboard_tested and capabilities (named optional parts, GET /api/v1/ lists them). 1.21 (27 November 2026, DASH-589): needs_plugins, the plug-ins a plug-in needs, and switch, the setting that turns a plug-in on and off; switching off or turning off a plug-in asks first and turns off the plug-ins that need it. 1.20 (26 November 2026, DASH-590): first_sign_in, a password Starboard made for an app plug-in and shows once on its page, so the app does not start with a default one everybody knows. 1.19 (25 November 2026, DASH-567): requires, the system a plug-in needs, as a tag ("Jellyfin only", "Plex or Emby", "Needs Reelix") shown on the Catalogue, the plug-in page, Manage and Ready to update; older manifests get it from the permissions they ask for (plugin_systems.py). 1.18 is left to DASH-572  # 1.17 (20 November 2026): the sparkline card, one small line a series with the latest, lowest and highest value in words, for a plug-in such as Advanced dashboard's response times; the permission alerts:send, so a plug-in may raise and clear alerts with POST /api/v1/plugin/alerts, sent once until cleared through the same channel, events and log as Starboard's own  # 1.16 (19 November 2026): custom pages may answer for one menu (partial), open a slide-out to choose several (picker, browse, pick), draw cards (layout cards, hints) and show a picture on a row (image), told by X-Starboard-Can; the disk.changed event, sent when the pool helper finishes a job (issue #187); a plug-in is turned on when installed; plain text add boxes; STARBOARD_HOME_ADDRESS for a published lan container  # 1.15 (15 November 2026): containers built from a zip (build, DASH-414), Jellyfin libraries (jellyfin_libraries, DASH-430), and the permission library:holding with the media:holding volume, so a plug-in such as Library clean-up can move films and series into the holding folder inside the media folder (media/.holding/<plug-in id>) and put them back, never deleting, with restore on a custom screen item drawn as Put back (DASH-406); and titles on a card, a title for each card size, each short enough for one line in that size (DASH-443); the list of what it added is in docs/help/developers/api-changelog.md  # 1.14 (14 November 2026, owner: "allow a card to set its refresh time with 10s being the quickest time"): a card may say how often the dashboard asks it, refresh_seconds from 10 to 3600, in the manifest and, to change it from a setting, in its answer; Starboard never asks a card more often than every 10 seconds, and the catalogue may mark an entry recommended; a small logo (logo: file and alt, DASH-428), cards drawn with a grey band holding the logo, the name, a status chip and when it last updated (status, status_label and updated in the answer); a job on a schedule from its settings (a schedule setting: every day, week or month at a time, DASH-432); the permission jellyfin:metadata with the jellyfin-metadata volume (DASH-432); update tools (DASH-424): an update object with a before and an after step Starboard calls with time limits, a health wait after which a version that does not answer is rolled back by itself, and settings migrations (rename, remove, new defaults) kept for Roll back, and What is new shown before an update from the new version's changes  # 1.13 (13 November 2026, DASH-411): app plug-ins, a whole app such as Jellystat with its database: publish on the lan network with network:port (Starboard chooses a free port on the home network, host_port is the one it tries first), tmpfs, data mounted at a path (data:/path, data/<folder>:/path), env values from {secret:name} and {jellyfin:url} or {jellyfin:key}, resources pids, and adopt, which copies an app you already have into the plug-in  # 1.12 (13 November 2026, DASH-410): a container may run as the media folder's owner (user "media") to add files in the media folders it mounts, which Starboard makes for it; a custom screen's item may have a link (opened in a new tab) and its own words for its state (state_label), and its add box may take only a file (file_only)  # 1.11 (13 November 2026, DASH-401 and DASH-402): four more events (request.available, download.failed, disk.nearly_full, update.available) for a notifications plug-in, and readonly on a custom screen with folds, so a table of figures has no tick boxes or Turn on buttons  # 1.10 (13 November 2026, DASH-393): optional changes, the plug-in's own changelog by version (Added, Changed, Fixed and the rest), shown as What is new on its State after an update or a Roll back; older plug-ins without it still work  # 1.9 (13 November 2026): a container on the vpn network may set publish, so its port goes on Gluetun for the home network  # 1.8 (13 November 2026, DASH-359): a custom screen may fold its items into sections with a table each (layout folds, columns, filters, cells), select several (bulk_ids), add a guide to an item (attach, detach), show notices with progress; a card may be a guide  # 1.7 (13 November 2026, DASH-361): a custom screen may have sub menus, items and bulk switches placed in them  # 1.6 (12 November 2026, owner): permissions reelix:key and usenet:servers, handed over as run/reelix.json and run/usenet.json  # 1.5 (12 November 2026, DASH-307): settings may have a group, each its own section; a choice may be {value, label}  # 1.4 (12 November 2026, DASH-330): required settings and setup_required, notices, events, jobs, card refresh_minutes  # 1.3 (12 November 2026): a folder setting is a folder inside the media folders the plug-in mounts, chosen with the location picker  # 1.2 (12 November 2026): styles may also set card, button, border, tab, header, side menu and chip styles  # 1.1 (11 November 2026): styles may set more colours, heading font and weight, focus width 1.25 (28 November 2026, DASH-620): the permission fetch and the manifest field fetch, a list of up to 12 named sites Starboard fetches from for the plug-in (POST /api/v1/plugin/fetch: https only, no redirects to other sites, no home network addresses, size and time limits, one fetch at a time, a record on the plug-in's page under What it fetched); and the permissions handoff:send and handoff:receive with the volumes handoff/<kind>:send and handoff/<kind>:receive, one shared folder a plug-in drops files in for another to use. 1.24 (27 November 2026, DASH-572): the permission power:hold, so a plug-in such as UPS and power may hold Starboard's heavy automatic jobs and downloads while on battery with POST /api/v1/plugin/hold (it ends by itself after 10 minutes unless renewed), and the time setting type, one time of day such as 22:00. 1.22 (27 November 2026, DASH-603): starboard_tested and capabilities (named optional parts, GET /api/v1/ lists them). 1.21 (27 November 2026, DASH-589): needs_plugins, the plug-ins a plug-in needs, and switch, the setting that turns a plug-in on and off; switching off or turning off a plug-in asks first and turns off the plug-ins that need it. 1.20 (26 November 2026, DASH-590): first_sign_in, a password Starboard made for an app plug-in and shows once on its page, so the app does not start with a default one everybody knows. 1.19 (25 November 2026, DASH-567): requires, the system a plug-in needs, as a tag ("Jellyfin only", "Plex or Emby", "Needs Reelix") shown on the Catalogue, the plug-in page, Manage and Ready to update; older manifests get it from the permissions they ask for (plugin_systems.py). 1.18 was left to DASH-572 and became 1.24, the next additive version  # 1.17 (20 November 2026): the sparkline card, one small line a series with the latest, lowest and highest value in words, for a plug-in such as Advanced dashboard's response times; the permission alerts:send, so a plug-in may raise and clear alerts with POST /api/v1/plugin/alerts, sent once until cleared through the same channel, events and log as Starboard's own  # 1.16 (19 November 2026): custom pages may answer for one menu (partial), open a slide-out to choose several (picker, browse, pick), draw cards (layout cards, hints) and show a picture on a row (image), told by X-Starboard-Can; the disk.changed event, sent when the pool helper finishes a job (issue #187); a plug-in is turned on when installed; plain text add boxes; STARBOARD_HOME_ADDRESS for a published lan container  # 1.15 (15 November 2026): containers built from a zip (build, DASH-414), Jellyfin libraries (jellyfin_libraries, DASH-430), and the permission library:holding with the media:holding volume, so a plug-in such as Library clean-up can move films and series into the holding folder inside the media folder (media/.holding/<plug-in id>) and put them back, never deleting, with restore on a custom screen item drawn as Put back (DASH-406); and titles on a card, a title for each card size, each short enough for one line in that size (DASH-443); the list of what it added is in docs/help/developers/api-changelog.md  # 1.14 (14 November 2026, owner: "allow a card to set its refresh time with 10s being the quickest time"): a card may say how often the dashboard asks it, refresh_seconds from 10 to 3600, in the manifest and, to change it from a setting, in its answer; Starboard never asks a card more often than every 10 seconds, and the catalogue may mark an entry recommended; a small logo (logo: file and alt, DASH-428), cards drawn with a grey band holding the logo, the name, a status chip and when it last updated (status, status_label and updated in the answer); a job on a schedule from its settings (a schedule setting: every day, week or month at a time, DASH-432); the permission jellyfin:metadata with the jellyfin-metadata volume (DASH-432); update tools (DASH-424): an update object with a before and an after step Starboard calls with time limits, a health wait after which a version that does not answer is rolled back by itself, and settings migrations (rename, remove, new defaults) kept for Roll back, and What is new shown before an update from the new version's changes  # 1.13 (13 November 2026, DASH-411): app plug-ins, a whole app such as Jellystat with its database: publish on the lan network with network:port (Starboard chooses a free port on the home network, host_port is the one it tries first), tmpfs, data mounted at a path (data:/path, data/<folder>:/path), env values from {secret:name} and {jellyfin:url} or {jellyfin:key}, resources pids, and adopt, which copies an app you already have into the plug-in  # 1.12 (13 November 2026, DASH-410): a container may run as the media folder's owner (user "media") to add files in the media folders it mounts, which Starboard makes for it; a custom screen's item may have a link (opened in a new tab) and its own words for its state (state_label), and its add box may take only a file (file_only)  # 1.11 (13 November 2026, DASH-401 and DASH-402): four more events (request.available, download.failed, disk.nearly_full, update.available) for a notifications plug-in, and readonly on a custom screen with folds, so a table of figures has no tick boxes or Turn on buttons  # 1.10 (13 November 2026, DASH-393): optional changes, the plug-in's own changelog by version (Added, Changed, Fixed and the rest), shown as What is new on its State after an update or a Roll back; older plug-ins without it still work  # 1.9 (13 November 2026): a container on the vpn network may set publish, so its port goes on Gluetun for the home network  # 1.8 (13 November 2026, DASH-359): a custom screen may fold its items into sections with a table each (layout folds, columns, filters, cells), select several (bulk_ids), add a guide to an item (attach, detach), show notices with progress; a card may be a guide  # 1.7 (13 November 2026, DASH-361): a custom screen may have sub menus, items and bulk switches placed in them  # 1.6 (12 November 2026, owner): permissions reelix:key and usenet:servers, handed over as run/reelix.json and run/usenet.json  # 1.5 (12 November 2026, DASH-307): settings may have a group, each its own section; a choice may be {value, label}  # 1.4 (12 November 2026, DASH-330): required settings and setup_required, notices, events, jobs, card refresh_minutes  # 1.3 (12 November 2026): a folder setting is a folder inside the media folders the plug-in mounts, chosen with the location picker  # 1.2 (12 November 2026): styles may also set card, button, border, tab, header, side menu and chip styles  # 1.1 (11 November 2026): styles may set more colours, heading font and weight, focus width  # 1.23 (27 November 2026, DASH-585 and DASH-604): replaces_or_adds, one line saying what the plug-in replaces or adds to, shown on the Catalogue card, the install warning, the plug-in page and Manage; and icon, one icon from Starboard's set for the plug-in's tab in Settings, Plug-ins, checked against the set. 1.22 (27 November 2026, DASH-603): starboard_tested and capabilities (named optional parts, GET /api/v1/ lists them). 1.21 (27 November 2026, DASH-589): needs_plugins, the plug-ins a plug-in needs, and switch, the setting that turns a plug-in on and off; switching off or turning off a plug-in asks first and turns off the plug-ins that need it. 1.20 (26 November 2026, DASH-590): first_sign_in, a password Starboard made for an app plug-in and shows once on its page, so the app does not start with a default one everybody knows. 1.19 (25 November 2026, DASH-567): requires, the system a plug-in needs, as a tag ("Jellyfin only", "Plex or Emby", "Needs Reelix") shown on the Catalogue, the plug-in page, Manage and Ready to update; older manifests get it from the permissions they ask for (plugin_systems.py). 1.18 is left to DASH-572  # 1.17 (20 November 2026): the sparkline card, one small line a series with the latest, lowest and highest value in words, for a plug-in such as Advanced dashboard's response times; the permission alerts:send, so a plug-in may raise and clear alerts with POST /api/v1/plugin/alerts, sent once until cleared through the same channel, events and log as Starboard's own  # 1.16 (19 November 2026): custom pages may answer for one menu (partial), open a slide-out to choose several (picker, browse, pick), draw cards (layout cards, hints) and show a picture on a row (image), told by X-Starboard-Can; the disk.changed event, sent when the pool helper finishes a job (issue #187); a plug-in is turned on when installed; plain text add boxes; STARBOARD_HOME_ADDRESS for a published lan container  # 1.15 (15 November 2026): containers built from a zip (build, DASH-414), Jellyfin libraries (jellyfin_libraries, DASH-430), and the permission library:holding with the media:holding volume, so a plug-in such as Library clean-up can move films and series into the holding folder inside the media folder (media/.holding/<plug-in id>) and put them back, never deleting, with restore on a custom screen item drawn as Put back (DASH-406); and titles on a card, a title for each card size, each short enough for one line in that size (DASH-443); the list of what it added is in docs/help/developers/api-changelog.md  # 1.14 (14 November 2026, owner: "allow a card to set its refresh time with 10s being the quickest time"): a card may say how often the dashboard asks it, refresh_seconds from 10 to 3600, in the manifest and, to change it from a setting, in its answer; Starboard never asks a card more often than every 10 seconds, and the catalogue may mark an entry recommended; a small logo (logo: file and alt, DASH-428), cards drawn with a grey band holding the logo, the name, a status chip and when it last updated (status, status_label and updated in the answer); a job on a schedule from its settings (a schedule setting: every day, week or month at a time, DASH-432); the permission jellyfin:metadata with the jellyfin-metadata volume (DASH-432); update tools (DASH-424): an update object with a before and an after step Starboard calls with time limits, a health wait after which a version that does not answer is rolled back by itself, and settings migrations (rename, remove, new defaults) kept for Roll back, and What is new shown before an update from the new version's changes  # 1.13 (13 November 2026, DASH-411): app plug-ins, a whole app such as Jellystat with its database: publish on the lan network with network:port (Starboard chooses a free port on the home network, host_port is the one it tries first), tmpfs, data mounted at a path (data:/path, data/<folder>:/path), env values from {secret:name} and {jellyfin:url} or {jellyfin:key}, resources pids, and adopt, which copies an app you already have into the plug-in  # 1.12 (13 November 2026, DASH-410): a container may run as the media folder's owner (user "media") to add files in the media folders it mounts, which Starboard makes for it; a custom screen's item may have a link (opened in a new tab) and its own words for its state (state_label), and its add box may take only a file (file_only)  # 1.11 (13 November 2026, DASH-401 and DASH-402): four more events (request.available, download.failed, disk.nearly_full, update.available) for a notifications plug-in, and readonly on a custom screen with folds, so a table of figures has no tick boxes or Turn on buttons  # 1.10 (13 November 2026, DASH-393): optional changes, the plug-in's own changelog by version (Added, Changed, Fixed and the rest), shown as What is new on its State after an update or a Roll back; older plug-ins without it still work  # 1.9 (13 November 2026): a container on the vpn network may set publish, so its port goes on Gluetun for the home network  # 1.8 (13 November 2026, DASH-359): a custom screen may fold its items into sections with a table each (layout folds, columns, filters, cells), select several (bulk_ids), add a guide to an item (attach, detach), show notices with progress; a card may be a guide  # 1.7 (13 November 2026, DASH-361): a custom screen may have sub menus, items and bulk switches placed in them  # 1.6 (12 November 2026, owner): permissions reelix:key and usenet:servers, handed over as run/reelix.json and run/usenet.json  # 1.5 (12 November 2026, DASH-307): settings may have a group, each its own section; a choice may be {value, label}  # 1.4 (12 November 2026, DASH-330): required settings and setup_required, notices, events, jobs, card refresh_minutes  # 1.3 (12 November 2026): a folder setting is a folder inside the media folders the plug-in mounts, chosen with the location picker  # 1.2 (12 November 2026): styles may also set card, button, border, tab, header, side menu and chip styles  # 1.1 (11 November 2026): styles may set more colours, heading font and weight, focus width
 ID = r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$"
 SEMVER = r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$"
 DIGEST_IMAGE = r"^[a-z0-9.-]+(:\d+)?(/[a-z0-9._-]+)+@sha256:[0-9a-f]{64}$"
@@ -42,9 +42,18 @@ PERMISSIONS = {
     "library:holding": ("Move films and series from your library into the holding folder in your media folder, and put them back", "high", None),
     # API 1.17: raise and clear alerts with POST /api/v1/plugin/alerts, the one write a plug-in's read-only key may do
     "alerts:send": ("Send alerts through Starboard, to where it sends its own (ntfy, Gotify, a webhook, and plug-ins that pass them on)", "low", None),
+    # API 1.25 (DASH-620): fetch from the sites named in the manifest's fetch list, through Starboard; and a shared hand-off folder
+    "fetch": ("Fetch from the sites named in its list, through Starboard, and nowhere else", "medium", None),
+    "handoff:send": ("Put files in a shared hand-off folder, for another plug-in to use", "low", None),
+    "handoff:receive": ("Read and remove the files another plug-in put in a shared hand-off folder", "low", None),
+    # API 1.24 (DASH-572): hold Starboard's heavy automatic jobs and downloads while on battery, with POST /api/v1/plugin/hold
+    "power:hold": ("Ask Starboard to hold its heavy jobs and downloads, for example while the computer runs on battery", "low", None),
+    # DASH-565: the media server slot. A plug-in that fills it answers for Starboard's dashboard panel, Library, Activity
+    # and System. Only plug-ins that ship inside Starboard may ask for it so far (third-party ones: a later step).
+    "slot:media-server": ("Be Starboard's media server: answer for the dashboard panel, Library, Activity and System, using the address and key kept in Settings, Apps", "high", None),
 }
 NETWORKS = {"default": None, "lan": "network:lan", "vpn": "network:vpn"}
-SETTING_TYPES = ("text", "number", "switch", "choice", "address", "secret", "folder", "list", "custom", "schedule")  # schedule: API 1.14
+SETTING_TYPES = ("text", "number", "switch", "choice", "address", "secret", "folder", "list", "custom", "schedule", "time")  # schedule: API 1.14; time: API 1.24
 CARD_TYPES = ("stat", "list", "status", "guide", "sparkline")  # guide: what is on now (API 1.8, DASH-359); sparkline: API 1.17
 CARD_FORMATS = ("number", "bytes", "percent", "duration", "date")
 DEFAULT_MEMORY, DEFAULT_CPUS, CEILING_MEMORY, CEILING_CPUS = 128, 0.25, 512, 1.0
@@ -54,11 +63,51 @@ APP_CEILING_MEMORY, APP_CEILING_CPUS = 2048, 4.0
 
 TOP = {"manifest_version", "id", "name", "version", "description", "author", "licence", "homepage", "support_url",
        "starboard_api", "containers", "permissions", "resources", "settings", "cards", "health", "actions", "needs", "styles",
-       "setup_required", "notices", "events", "jobs", "changes", "adopt", "logo", "update", "jellyfin_libraries"}
+       "setup_required", "notices", "events", "jobs", "changes", "adopt", "logo", "update", "jellyfin_libraries", "requires", "first_sign_in", "needs_plugins", "switch", "starboard_tested", "capabilities", "replaces_or_adds", "icon", "fetch"}
 REQUIRED = TOP - {"resources", "settings", "cards", "health", "actions", "needs", "styles", "containers",
-                  "setup_required", "notices", "events", "jobs", "changes", "adopt", "logo", "update", "jellyfin_libraries"}
+                  "setup_required", "notices", "events", "jobs", "changes", "adopt", "logo", "update", "jellyfin_libraries", "requires", "first_sign_in", "needs_plugins", "switch", "starboard_tested", "capabilities", "replaces_or_adds", "icon", "fetch"}
 CONTAINER = {"name", "image", "port", "network", "volumes", "env", "start", "idle_stop_minutes", "user", "command", "publish",
              "host_port", "tmpfs", "entrypoint", "files", "build"}
+# API 1.23 (DASH-585): one plain line on what a plug-in replaces or adds to ("Adds to Jellyfin: ...", "Replaces Starboard's
+# own ...", "Stands alone"), shown before install and on the plug-in's page.
+NOTE_MAX = 140
+
+
+def note_problems(value, name="replaces_or_adds"):
+    """What is wrong with a one-line note, in words; [] when it is fine."""
+    if not isinstance(value, str) or not 0 < len(value.strip()) <= NOTE_MAX:
+        return [f"{name} must be one line of text, up to {NOTE_MAX} characters"]
+    if re.search(r"[\r\n<>`]", value):
+        return [f"{name} must be plain text on one line, with no tags or back quotes"]
+    return []
+
+
+def clean_note(value):
+    """A note as the catalogue shows it: the text when it passes note_problems, else ''."""
+    return value.strip() if isinstance(value, str) and not note_problems(value) else ""
+
+
+# API 1.23 (DASH-604): the icon names Starboard's set has (web/icons/sprite.svg), read once the first time one is checked.
+_icon_names = None
+
+
+def icon_names():
+    global _icon_names
+    if _icon_names is None:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", "icons", "sprite.svg")
+        try:
+            with open(path, encoding="utf-8") as f:
+                _icon_names = frozenset(re.findall(r'<symbol[^>]* id="i-([a-z0-9-]+)"', f.read()))
+        except OSError:
+            _icon_names = frozenset()
+    return _icon_names
+
+
+def clean_icon(value):
+    """The icon name when it is in Starboard's set, else '' (the menu then draws the puzzle piece)."""
+    return value if isinstance(value, str) and value in icon_names() else ""
+
+
 # API 1.15 (DASH-414): a container whose image Starboard builds from the Dockerfile in the plug-in's zip file, for a
 # private plug-in with no registry. Its image is always local/<id>:<version>, so one plug-in can never name another's.
 # Only a plug-in installed or updated from a zip may have one (plugin_zip.py); from an address it is refused.
@@ -72,7 +121,7 @@ def builds(manifest):
 
 
 # API 1.15 (DASH-430): Jellyfin libraries a plug-in fills, such as On demand's films and series. Starboard adds them
-# to Jellyfin with real-time monitoring deactivated unless the plug-in needs it (Jellyfin watching a folder costs one
+# to Jellyfin with real-time monitoring turned off unless the plug-in needs it (Jellyfin watching a folder costs one
 # of the computer's folder watches for every folder in it), and keeps that choice on every start and update.
 JELLYFIN_LIBRARY = {"name", "type", "folder", "realtime_monitor"}
 LIBRARY_TYPES = {"movies": "movies", "tvshows": "tvshows", "music": "music", "books": "books", "homevideos": "homevideos",
@@ -96,6 +145,10 @@ def _unknown_hole(text):
 # ("image": "starboard") with a command, and Live TV may use the Live TV folder the installer gave ("iptv").
 BUILTIN_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins")
 BUILTIN_VOLUMES = {"iptv"}
+# API 1.25 (DASH-620): a shared hand-off folder for one kind of thing, such as tv-pack. One plug-in sends files, another
+# receives and removes them. Starboard makes the folder and nothing else reaches it.
+HANDOFF = r"^handoff/([a-z][a-z0-9-]{1,29}):(send|receive)$"
+HANDOFF_PERMISSION = {"send": "handoff:send", "receive": "handoff:receive"}
 SETTING = {"key", "label", "type", "hint", "default", "min", "max", "unit", "choices", "restart", "item", "required", "group"}
 # A card's own refresh time (API 1.14, owner 14 November 2026): 10 seconds is the quickest, an hour the slowest.
 REFRESH_MIN, REFRESH_MAX = 10, 3600
@@ -163,7 +216,6 @@ JELLYFIN_METADATA = ("jellyfin-metadata", "jellyfin-metadata:ro")
 # folder must stay inside one mount to be a rename (a move between two mounts is a copy, then a delete), so the
 # holding folder is inside the media folder: media/.holding/<plug-in id>/, keeping the folders each item was in.
 MEDIA_HOLDING = "media:holding"
-HOLDING_FOLDER = ".holding"
 ACTION = {"id", "label", "path", "confirm"}
 # API 1.10 (DASH-393): the plug-in's changelog in the manifest, in Keep a Changelog's types, so Starboard can say what
 # is new after an update without fetching anything. Kept short: 20 versions, 20 lines a type, 300 characters a line.
@@ -206,6 +258,10 @@ def check(manifest, dev=False, builtin=False):
     for key, limit in (("name", 40), ("description", 200), ("author", 60)):
         if key in m and not (isinstance(m[key], str) and 0 < len(m[key].strip()) <= limit):
             out.append(f"{key} must be text of up to {limit} characters")
+    if "replaces_or_adds" in m:
+        out += note_problems(m["replaces_or_adds"])
+    if "icon" in m and not clean_icon(m["icon"]):
+        out.append("icon must be the name of one icon in Starboard's set, such as bell or tv (see the plug-in manifest reference)")
     for key in ("homepage", "support_url"):
         if key in m and not (isinstance(m[key], str) and re.match(r"^https://\S+$", m[key])):
             out.append(f"{key} must be an https address")
@@ -218,8 +274,21 @@ def check(manifest, dev=False, builtin=False):
     if not isinstance(perms, list) or any(p not in PERMISSIONS for p in perms):
         out.append("permissions must be a list from: " + ", ".join(PERMISSIONS))
         perms = []
+    if "fetch" in m or "fetch" in perms:  # API 1.25 (DASH-620): the sites Starboard fetches from for the plug-in
+        from . import plugin_fetch
+        if "fetch" not in perms:
+            out.append("fetch (the sites it may fetch from) needs the permission fetch, so people are told before adding")
+        elif "fetch" not in m:
+            out.append("The permission fetch needs a fetch list of the sites, such as [\"api.openverse.org\"]")
+        if "fetch" in m:
+            out += plugin_fetch.hosts_problems(m["fetch"])
     containers = m.get("containers", [])
-    least = 0 if m.get("styles") else 1  # a plug-in with only styles runs nothing (DASH-284)
+    # DASH-565: a media server that comes with Starboard runs inside it, so it has no container; for now only those may ask
+    # for the slot (third-party media server plug-ins, with containers, are a later step)
+    slot = "slot:media-server" in perms
+    if slot and not builtin:
+        out.append("Only a plug-in that comes with Starboard can be the media server for now")
+    least = 0 if (m.get("styles") or (slot and builtin)) else 1  # only styles, or a built-in media server, runs nothing (DASH-284, DASH-565)
     if not (isinstance(containers, list) and least <= len(containers) <= 4):
         out.append("containers must list one to four containers" + (" (none for a plug-in with only styles)" if not least else ""))
         containers = []
@@ -310,10 +379,14 @@ def check(manifest, dev=False, builtin=False):
             elif v == MEDIA_HOLDING:  # API 1.15 (DASH-406)
                 if "library:holding" not in perms:
                     out.append(f"{where}: {v} needs the permission library:holding")
+            elif isinstance(v, str) and re.match(HANDOFF, v):  # API 1.25 (DASH-620)
+                way = re.match(HANDOFF, v).group(2)
+                if HANDOFF_PERMISSION[way] not in perms:
+                    out.append(f"{where}: {v} needs the permission {HANDOFF_PERMISSION[way]}")
             elif isinstance(v, str) and re.match(r"^media/[A-Za-z0-9._-]{1,60}:ro$", v):
                 pass  # API 1.13: one media folder, read only: less than media/<one folder>, so no permission
             elif v != "data" and not re.match(r"^media/[A-Za-z0-9._-]{1,60}$", str(v)):
-                out.append(f"{where}: volumes may be data, data:/path, data/<folder>:/path, media:ro, media:holding or media/<one folder>, not {v}")
+                out.append(f"{where}: volumes may be data, data:/path, data/<folder>:/path, media:ro, media:holding, handoff/<kind>:send, handoff/<kind>:receive or media/<one folder>, not {v}")
         env = c.get("env") or {}
         if not isinstance(env, dict) or any(not re.match(r"^[A-Za-z][A-Za-z0-9_]{0,60}$", str(k)) or not isinstance(v, (str, int, bool)) for k, v in env.items()):
             out.append(f"{where}: env must map names (letters, numbers and _, such as TZ or serverIP since API 1.13) to plain values")
@@ -352,6 +425,8 @@ def check(manifest, dev=False, builtin=False):
                     isinstance(c, str) or (isinstance(c, dict) and set(c) <= {"value", "label"} and isinstance(c.get("value"), str)
                                            and isinstance(c.get("label"), str) and 0 < len(c["label"]) <= 60) for c in raw):
                 out.append(f"{where}: choices must be a list of values, or of {{value, label}} with a label of up to 60 characters")
+        if s.get("type") == "time" and "default" in s and not (isinstance(s["default"], str) and re.match(TIME, s["default"])):  # API 1.24
+            out.append(f"settings[{i}]: default needs a time such as 22:00")
         if s.get("type") == "schedule" and "default" in s and schedule_problem(s["default"]):  # API 1.14
             out.append(f"settings[{i}]: default {schedule_problem(s['default'])}")
         if s.get("type") == "folder" and not media_mounts(m):  # API 1.3, owner's choice A (12 November 2026)
@@ -458,6 +533,25 @@ def check(manifest, dev=False, builtin=False):
         out += plugin_logo.check_entry(m["logo"])
     if m.get("needs") is not None and not (isinstance(m["needs"], list) and all(re.match(r"^[a-z0-9-]{2,30}$", str(n)) for n in m["needs"])):
         out.append("needs must list app names such as jellyfin")
+    if "needs_plugins" in m and not (isinstance(m["needs_plugins"], list) and len(m["needs_plugins"]) <= 10
+                                     and all(isinstance(n, str) and re.match(ID, n) for n in m["needs_plugins"])):
+        out.append("needs_plugins must list up to 10 plug-in ids, such as single-sign-on (API 1.21)")
+    elif m.get("id") in (m.get("needs_plugins") or []):
+        out.append("needs_plugins cannot list the plug-in itself")
+    if "switch" in m and not any(isinstance(x, dict) and x.get("key") == m["switch"] and x.get("type") == "switch" for x in m.get("settings") or []):
+        out.append("switch must be the key of one of the plug-in's own switch settings (API 1.21)")
+    if "requires" in m:  # API 1.19 (DASH-567): the system it needs, as a tag
+        from . import plugin_systems
+        out += plugin_systems.problems(m["requires"])
+    if "starboard_tested" in m and not (isinstance(m["starboard_tested"], str) and re.match(r"^\d{1,3}\.\d{1,3}$", m["starboard_tested"])):
+        out.append("starboard_tested must be the newest plug-in API version you tested with, such as 1.21 (API 1.22)")
+    if "capabilities" in m:  # API 1.22 (DASH-603): named optional parts, needed or used if there
+        from . import plugin_capabilities
+        out += plugin_capabilities.problems(m["capabilities"])
+    if "first_sign_in" in m:  # API 1.20 (DASH-590): a password made for the app and shown once
+        from . import plugin_first_sign_in
+        out += plugin_first_sign_in.problems(m["first_sign_in"], set(secret_names(m)),
+                                             {c.get("name") for c in containers if isinstance(c, dict)})
     return out
 
 
@@ -512,12 +606,17 @@ SEES = {"apps:read": "Your apps and whether they answer", "downloads:read": "Wha
         "media:read": "Your library: films, series, music and books", "system:read": "Processor, memory and disk use",
         "jellyfin:key": "Everything in Jellyfin: your library, the people who use it and what each one watched",
         "reelix:key": "Everything in Reelix: what you follow, your download sites and its search",
-        "usenet:servers": "Your news server's address, user name and password (the Usenet account you pay for)"}
-CHANGES = {"jellyfin:key": "Anything in Jellyfin: it gets Jellyfin's API key, which can change users, libraries and settings",
+        "usenet:servers": "Your news server's address, user name and password (the Usenet account you pay for)",
+        "slot:media-server": "What your media server shows: its libraries, who is watching and what was added"}
+CHANGES = {"slot:media-server": "Which media server Starboard shows on the dashboard, in Library and in Activity",
+           "jellyfin:key": "Anything in Jellyfin: it gets Jellyfin's API key, which can change users, libraries and settings",
            "reelix:key": "Anything in Reelix: it gets Reelix's API key, which can add, search for and remove what you follow",
            "usenet:servers": "It can download from your news server with your account, using some of its connections",
            "appearance:styles": "Starboard's appearance, through styles in Display (checked for accessibility first)",
            "alerts:send": "Alerts: it can send alerts through Starboard, to where Starboard sends its own",  # API 1.17
+           # API 1.24 (DASH-572)
+           "power:hold": "Heavy jobs: it can ask Starboard to hold its background jobs, scheduled backups and downloads, for example "
+                         "while on battery. A hold ends by itself after at most 30 minutes unless it is renewed",
            # API 1.14 (DASH-432)
            "jellyfin:metadata": "Jellyfin's metadata folder: the posters, photos and details Jellyfin saved. It can change, "
                                 "replace and remove them, and Jellyfin shows what it leaves there",
@@ -526,7 +625,7 @@ CHANGES = {"jellyfin:key": "Anything in Jellyfin: it gets Jellyfin's API key, wh
                               "(media/.holding) and put them back. It is given the whole folder to read and change, "
                               "so add only a plug-in you trust; what it moves leaves Jellyfin until it is put back"}
 REACHES = {"network:lan": "Other computers on your home network, and the internet",
-           "network:port": "Its own web page is opened on your home network: anyone on your home network can open it, "
+           "network:port": "Its own web page is open on your home network. Anyone on your home network can open it, "
                            "at this computer's address and a port Starboard chooses",
            "network:vpn": "The internet, through your VPN connection"}
 NEVER = ("Docker itself, devices such as disks and graphics cards, other apps' folders and settings, or your Starboard "
@@ -564,6 +663,15 @@ def install_warning(manifest):
         change.append(f"Only if you choose it: a copy of the {a.get('name', 'app')} you already have, put in its own folder "
                       "(your app's own folders are read, never changed)")
     reach = [REACHES[p] for p in perms if p in REACHES]
+    if "fetch" in perms and isinstance(manifest.get("fetch"), list):  # API 1.25 (DASH-620): the sites, named
+        reach.append("Only these sites, fetched for it by Starboard (it sends the words it searches for and any key you give it): "
+                     + ", ".join(str(h) for h in manifest["fetch"][:12]) + ". It has no other way out, and Starboard keeps a record of every fetch on its page")
+    for v in sorted(vols):  # API 1.25 (DASH-620)
+        hm = re.match(HANDOFF, v) if isinstance(v, str) else None
+        if hm and hm.group(2) == "send":
+            change.append(f"The shared hand-off folder {hm.group(1)}: it can put files there for another plug-in to use")
+        elif hm:
+            see.append(f"What other plug-ins put in the shared hand-off folder {hm.group(1)}, which it may also remove once used")
     if containers and not reach:
         reach.append("Only Starboard: it has no way out to your network or the internet")
     res = manifest.get("resources") or {}
@@ -648,10 +756,10 @@ def library_words(manifest):
     words = (f"Jellyfin: Starboard adds {'the library' if len(libs) == 1 else f'{len(libs)} libraries'} "
              + " and ".join(x["name"] for x in libs) + ", for folders it fills in your media folder. ")
     if off:
-        words += ("Real-time monitoring is deactivated for " + " and ".join(off) + ", as the plug-in refreshes "
+        words += ("Real-time monitoring is off for " + " and ".join(off) + ", as the plug-in refreshes "
                   + ("it" if len(off) == 1 else "them") + " itself. ")
     if on:
-        words += "Real-time monitoring is activated for " + " and ".join(on) + ". "
+        words += "Real-time monitoring is on for " + " and ".join(on) + ". "
     return words + "They stay in Jellyfin if you remove the plug-in"
 
 
@@ -780,6 +888,8 @@ def compose(manifest, plugin_dir, media_dir, host=None, media_user=None, extra=N
                 vols.append(f"{media_dir}:/media:ro")
             elif v == MEDIA_HOLDING:  # API 1.15 (DASH-406): read and write, only with library:holding (check() made sure)
                 vols.append(f"{media_dir}:/media")
+            elif re.match(HANDOFF, v):  # API 1.25 (DASH-620): the shared folder for one kind, made by Starboard in data/handoff
+                vols.append(f"{os.path.dirname(os.path.dirname(plugin_dir))}/handoff/{re.match(HANDOFF, v).group(1)}:/handoff/{re.match(HANDOFF, v).group(1)}")
             elif v == "iptv":
                 if not host.get("iptv"):
                     raise ValueError("The installer gave Starboard no Live TV folder (./install.sh asks)")
@@ -881,11 +991,29 @@ def write_schema(path):
         "properties": {
             "manifest_version": {"const": 1}, "id": {"type": "string", "pattern": ID}, "name": {"type": "string", "maxLength": 40},
             "version": {"type": "string", "pattern": SEMVER}, "description": {"type": "string", "maxLength": 200},
+            "replaces_or_adds": {"type": "string", "minLength": 1, "maxLength": NOTE_MAX, "pattern": "^[^<>`\\r\\n]+$"},
+            "icon": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+            # API 1.25 (DASH-620): the sites Starboard fetches from for the plug-in, with the permission fetch
+            "fetch": {"type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": True,
+                      "items": {"type": "string", "pattern": r"^(?=.{4,100}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$"}},
             "author": {"type": "string", "maxLength": 60}, "licence": {"type": "string", "pattern": SPDX},
             "homepage": {"type": "string", "pattern": "^https://"}, "support_url": {"type": "string", "pattern": "^https://"},
             "starboard_api": {"type": "string"}, "health": {"type": "string", "pattern": "^/"},
             "permissions": {"type": "array", "items": {"enum": sorted(PERMISSIONS)}, "uniqueItems": True},
             "needs": {"type": "array", "items": {"type": "string"}},
+            # API 1.19 (DASH-567): the system it needs: "jellyfin", "jellyfin only", "plex or emby", "reelix"
+            "needs_plugins": {"type": "array", "maxItems": 10, "items": {"type": "string"}},
+            "switch": {"type": "string"},
+            "requires": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": r"^[a-z][a-z0-9-]{1,29}( or [a-z][a-z0-9-]{1,29}){0,5}( only)?$"}},
+            # API 1.22 (DASH-603): the newest plug-in API version it was tested with, and optional parts it needs or uses by name
+            "starboard_tested": {"type": "string", "pattern": r"^\d{1,3}\.\d{1,3}$"},
+            "capabilities": {"type": "object", "additionalProperties": False,
+                             "properties": {"needs": {"type": "array", "maxItems": 12, "items": {"type": "string", "pattern": r"^[a-z][a-z0-9-]{1,39}$"}},
+                                            "uses": {"type": "array", "maxItems": 12, "items": {"type": "string", "pattern": r"^[a-z][a-z0-9-]{1,39}$"}}}},
+            # API 1.20 (DASH-590): a password Starboard made for the app, shown once on the plug-in's page
+            "first_sign_in": {"type": "object", "additionalProperties": False, "required": ["user", "secret", "ready_file"],
+                              "properties": {"user": {"type": "string", "maxLength": 40}, "secret": {"type": "string", "pattern": r"^[a-z][a-z0-9_]{0,29}$"},
+                                             "ready_file": {"type": "string", "pattern": r"^[a-z0-9][a-z0-9-]{0,20}/[A-Za-z0-9][A-Za-z0-9._-]{0,60}$"}}},
             "styles": {"type": "array", "minItems": 1, "maxItems": 32, "items": {
                 "type": "object", "additionalProperties": False, "required": ["id", "name", "light", "dark"],
                 "properties": {"id": {"type": "string"}, "name": {"type": "string", "maxLength": 30}, "description": {"type": "string", "maxLength": 120},

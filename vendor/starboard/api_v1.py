@@ -11,7 +11,7 @@ Rules from starboard/DEVELOPER-BEST-PRACTICE-2026-11-09.md (A1 to A19, AS1 to AS
   address), roll a plug-in back and (1.5.0, DASH-454) install every waiting update as one batch, each with the
   same backup, health check and way back as the pages. The second, since API 1.4.0 (DASH-451): a manage key with
   the logs scope, also never given unless ticked, may change the log limits (days and size) and delete all logs, as
-  Settings, General, Logs and feedback does. The third, since API 1.8.0 (plug-in API 1.17): a plug-in's own key,
+  Settings, General, Backup/Logs does. The third, since API 1.8.0 (plug-in API 1.17): a plug-in's own key,
   which only reads, may raise and clear alerts with POST /api/v1/plugin/alerts, while the plug-in is active and its
   approved permissions include alerts:send; any other key gets 404 (AS6), and a plug-in may raise 30 new alerts an
   hour at most. They go out once until cleared, through the same channel, events and log as Starboard's own;
@@ -25,7 +25,7 @@ Rules from starboard/DEVELOPER-BEST-PRACTICE-2026-11-09.md (A1 to A19, AS1 to AS
   line for every write; long work answers 202.
 - Events (A15): one Server-Sent Events stream, /api/v1/events, CloudEvents-shaped, with Last-Event-ID resume from a
   ring of the last 200; at most 8 streams at once, each closed after an hour.
-- AI assistants (DASH-464, API 1.7.0): POST /api/v1/mcp speaks MCP with a read key, off until the owner activates it
+- AI assistants (DASH-464, API 1.7.0): POST /api/v1/mcp speaks MCP with a read key, off until the owner turns it on
   in Settings, Security, API keys; its tools read through the routes here (starboard/mcp.py).
 - Described in starboard/openapi.json, served at /api/v1/openapi.json; a test fails when a route and the
   description differ (A4, AS17).
@@ -44,7 +44,9 @@ import time
 import urllib.parse
 import uuid
 
-API_VERSION = "1.8.0"  # 1.8.0 (20 November 2026, plug-in API 1.17): POST /plugin/alerts, alerts from a plug-in with alerts:send, answered only to its own key. 1.7.0 (19 November 2026, DASH-464): /mcp, read-only tools for AI assistants, off until activated. 1.6.0 (16 November 2026, DASH-452): /backup/copies and its test. 1.5.0: Install all updates (DASH-454). 1.4.0 (16 November 2026, DASH-451): /logs/limits and /logs/delete. 1.3.0 (15 November 2026, DASH-434): /downloads/issues. 1.2.0 (DASH-424): updates
+from . import deprecations, plugin_capabilities
+
+API_VERSION = "1.14.0"  # 1.14.0 (28 November 2026, DASH-655): three more read-only MCP tools (read_logs, list_apps_and_updates, explain_error), every MCP answer masked and marked untrusted, new audit lines (key_used, mcp_error, mcp_refused, mcp_turned_on and mcp_turned_off, and more in mcp_call and key_created); no route changed. 1.13.0 (28 November 2026, DASH-620, plug-in API 1.25): POST /plugin/fetch, a fetch from a named site for a plug-in with fetch, answered only to its own key. 1.12.0 (27 November 2026, DASH-572, plug-in API 1.24): POST /plugin/hold, a hold on heavy work from a plug-in with power:hold, answered only to its own key; /download-hours says what is held. 1.11.0 (26 November 2026, DASH-603): capabilities in GET /, the names of the optional plug-in parts this Starboard has. 1.10.0 (26 November 2026, DASH-603): deprecations in GET /, Deprecation and Sunset headers on a route that is going, 410 gone once removed. 1.9.0 (26 November 2026): several backup places in /backup/copies (destinations, safe, settings_zip), the test for each, and POST /backup/settings-copy. 1.8.0 (20 November 2026, plug-in API 1.17): POST /plugin/alerts, alerts from a plug-in with alerts:send, answered only to its own key. 1.7.0 (19 November 2026, DASH-464): /mcp, read-only tools for AI assistants, off until turned on. 1.6.0 (16 November 2026, DASH-452): /backup/copies and its test. 1.5.0: Install all updates (DASH-454). 1.4.0 (16 November 2026, DASH-451): /logs/limits and /logs/delete. 1.3.0 (15 November 2026, DASH-434): /downloads/issues. 1.2.0 (DASH-424): updates
 KEYS_FILE = "api-keys.json"
 RIGHTS = ("read", "manage")  # manage: read, and the everyday actions (DASH-274). "admin" stays with the pages
 SCOPES = ("apps", "downloads", "media", "system", "library", "requests")
@@ -74,6 +76,10 @@ class RateLimited(Exception):
     def __init__(self, message, wait):
         super().__init__(message)
         self.wait = wait
+
+
+class Upstream(Exception):
+    """A site a plug-in asked Starboard to fetch from did not answer as needed (API 1.13.0): 502 fetch_failed."""
 
 
 class Conflict(Exception):
@@ -128,8 +134,10 @@ def list_keys(data_dir):
     return [public(k) for k in _load(data_dir)]
 
 
-def create_key(data_dir, name, right="read", scopes=None, expires_days=90):
-    """Makes a key; returns (the key, shown this once, and its public details)."""
+def create_key(data_dir, name, right="read", scopes=None, expires_days=90, socket_only=False, slide=False, via=""):
+    """Makes a key; returns (the key, shown this once, and its public details). The key itself is never stored: only its
+    SHA-256 hash, which is enough because the key is 256 random bits, so it cannot be guessed or looked up in a table.
+    via: where it was made (the page or the Connect an AI tool wizard), for the audit log."""
     name = re.sub(r"\s+", " ", str(name or "")).strip()[:60]
     if not name:
         raise ValueError("Name the key after what will use it, such as Home Assistant or an AI assistant")
@@ -154,9 +162,13 @@ def create_key(data_dir, name, right="read", scopes=None, expires_days=90):
         expires = _iso(now + dt.timedelta(days=days))
     item = {"id": kid, "name": name, "right": right, "scopes": scopes, "hash": _digest(key),
             "created_at": _iso(now), "expires_at": expires, "last_used_at": None}
+    if socket_only:  # a plug-in's key that works only on that plug-in's Unix socket (DASH-603)
+        item["socket_only"] = True
+    if slide and expires:  # a plug-in's key: the end date moves on while it is used, so a running plug-in never expires
+        item["slide_days"] = int(expires_days)
     keys.append(item)
     _save(data_dir, keys)
-    audit(data_dir, "key_created", key_id=kid, name=name, right=right)
+    audit(data_dir, "key_created", key_id=kid, name=name, right=right, scopes=scopes, expires_at=expires, via=via or "page")
     return key, public(item)
 
 
@@ -166,7 +178,7 @@ def revoke_key(data_dir, kid):
     if len(left) == len(keys):
         return False
     _save(data_dir, left)
-    audit(data_dir, "key_revoked", key_id=kid)
+    audit(data_dir, "key_revoked", key_id=kid, name=next((k.get("name", "") for k in keys if k["id"] == kid), ""))
     return True
 
 
@@ -194,7 +206,16 @@ def note_use(data_dir, k):
     keys = _load(data_dir)
     for item in keys:
         if item["id"] == k["id"]:
+            before = item.get("last_used_at")
             item["last_used_at"] = _iso(_now())
+            # key_used (DASH-655): the first use, and then one line after each quiet spell of 6 hours, so the audit log says
+            # when a key started and stopped being used without a line for every request. A plug-in's own key is not listed.
+            if not str(item.get("name", "")).startswith("Plug-in: ") and (not before or before < _iso(_now() - dt.timedelta(hours=6))):
+                audit(data_dir, "key_used", key_id=item["id"], name=item.get("name", ""), first=not before)
+            if item.get("slide_days") and item.get("expires_at"):
+                moved = _iso(_now() + dt.timedelta(days=int(item["slide_days"])))
+                if moved > item["expires_at"]:
+                    item["expires_at"] = moved
     _save(data_dir, keys)
 
 
@@ -412,12 +433,21 @@ def _reelix(h):
     return reelix
 
 
+def _media_server(data):
+    """The media server in use, for a plug-in that works with more than one (added in 1.11.0, DASH-566): id (jellyfin, plex, emby or
+    "" for none), name and the capabilities it offers, from the settings alone; nothing is asked of the server."""
+    from . import mediaserver
+    one = mediaserver.active(data)
+    return {"id": one.id if one else "", "name": one.name if one else "", "capabilities": list(one.capabilities) if one else []}
+
+
 def routes():
     from . import activity, containers, library, services, stack, sysinfo
 
     def root(h, m, q):
         return {"api_version": API_VERSION, "starboard_version": h.app.version,
-                "links": {"openapi": "/api/v1/openapi.json", "me": "/api/v1/me", "apps": "/api/v1/apps", "events": "/api/v1/events", "mcp": "/api/v1/mcp"}}
+                "links": {"openapi": "/api/v1/openapi.json", "me": "/api/v1/me", "apps": "/api/v1/apps", "events": "/api/v1/events", "mcp": "/api/v1/mcp"},
+                "deprecations": deprecations.public(), "capabilities": plugin_capabilities.names(), "media_server": _media_server(h.app.config.data)}
 
     def me(h, m, q):
         return public(h.api_key)
@@ -633,7 +663,11 @@ def routes():
     def backup_copies_get(h, m, q):  # DASH-452 (API 1.6.0): where copies go, the last copy and the last Test connection
         from . import backup_copies
         p = backup_copies.public(h.app.data_dir)
-        return scrub({k: p.get(k) for k in ("kind", "where", "where_words", "service", "keep", "status", "tested")})
+        places = [{k: d.get(k) for k in ("id", "title", "kind", "kind_words", "enabled", "every", "where", "where_words", "service", "keep", "keep_settings",
+                                          "status", "tested", "state_word", "shape")} for d in p.get("destinations") or []]
+        from . import settings_zip
+        return scrub({**{k: p.get(k) for k in ("kind", "where", "where_words", "service", "keep", "status", "tested")},
+                      "destinations": places, "safe": p.get("safe"), "settings_zip": settings_zip.overview(h.app.data_dir)})
 
     def extras(h, m, q):
         rows = [{k: r.get(k) for k in ("key", "title", "what", "enabled", "started", "finished", "state", "summary", "needs")}
@@ -683,6 +717,9 @@ def routes():
 # active and was approved alerts:send". Any other key gets 404 (AS6), as for a scope it does not have.
 
 PLUGIN_ONLY = "plugin"
+PLUGIN_HOLD = "plugin-hold"  # API 1.12.0 (DASH-572): the same, for a plug-in approved power:hold
+PLUGIN_FETCH = "plugin-fetch"  # API 1.13.0 (DASH-620): the same, for a plug-in approved fetch
+PLUGIN_PERMISSION = {PLUGIN_ONLY: "alerts:send", PLUGIN_HOLD: "power:hold", PLUGIN_FETCH: "fetch"}
 ALERT_KEY = re.compile(r"^[A-Za-z0-9._:-]{1,80}$")
 ALERT_LEVELS = ("problem", "warning", "info")
 ALERTS_AN_HOUR = 30
@@ -847,11 +884,12 @@ def actions():
         return 202, {"accepted": True, "run": update_runs.public(run), "status": f"/api/v1/updates/runs/{run['id']}"}
 
     def log_limits_set(h, m, q, b):
-        """Changes the log limits (DASH-451): keep_days and max_mb, from the same choices as the page."""
+        """Changes the log limits (DASH-451) and what is shown (DASH-534): keep_days, max_mb, show_lines and alerts_only,
+        from the same choices as the page."""
         from .config import ConfigError
-        wanted = {k: b[k] for k in ("keep_days", "max_mb") if k in b}
+        wanted = {k: b[k] for k in ("keep_days", "max_mb", "show_lines", "alerts_only") if k in b}
         if not wanted:
-            raise ValueError("Send keep_days, max_mb or both")
+            raise ValueError("Send keep_days, max_mb, show_lines or alerts_only")
         try:
             h.app.config.update_general({"logs": wanted})
         except ConfigError as e:
@@ -887,14 +925,33 @@ def actions():
     def copies_test(h, m, q, b):
         """Test connection (DASH-452, API 1.6.0): as the page's button; at most 2 minutes."""
         from . import backup_copies
-        if backup_copies.settings(h.app.data_dir)["kind"] == "off":
+        places = [d for d in backup_copies.destinations(h.app.data_dir) if d["enabled"]]
+        if not places:
             raise NotReady("Copies off this computer are not set up")
+        results = {}
+        for d in places:  # one failing never stops the others
+            try:
+                results[d["id"]] = backup_copies.test(h.app.data_dir, d["id"])
+            except backup_copies.CopyError as e:
+                results[d["id"]] = {"ok": False, "error": str(e)}
+        first = results[places[0]["id"]]
+        if len(places) == 1 and first.get("error") and "running already" in first["error"]:
+            raise Conflict(first["error"], "cannot_test")
+        logs.event("info", "backup", f"Test connection by the API key {h.api_key['name']}: "
+                   + ", ".join(f"{backup_copies.title_of(d)} {'connected' if (results[d['id']] or {}).get('ok') else 'not connected'}" for d in places))
+        return 200, {"ok": all((r or {}).get("ok") for r in results.values()), "tested": scrub(first),
+                     "places": scrub([{"id": d["id"], "title": backup_copies.title_of(d), "tested": results[d["id"]]} for d in places])}
+
+    def settings_copy(h, m, q, b):
+        """Copy the server's settings zip to every place that is on, encrypted (API 1.9.0). The server's own backup job
+        calls this after it has written the zip; the file is named, never a path."""
+        from . import settings_zip
         try:
-            got = backup_copies.test(h.app.data_dir)
-        except backup_copies.CopyError as e:
-            raise Conflict(str(e), "cannot_test") from None
-        logs.event("info", "backup", f"Test connection by the API key {h.api_key['name']}: {'connected' if got and got.get('ok') else 'not connected'}")
-        return 200, {"ok": bool(got and got.get("ok")), "tested": scrub(got)}
+            got = settings_zip.start(h.app.data_dir, str((b or {}).get("name") or "") or None)
+        except settings_zip.ZipError as e:
+            raise Conflict(str(e), "cannot_copy") from None
+        logs.event("info", "backup", f"Server settings copy started by the API key {h.api_key['name']}")
+        return 202, {"accepted": True, "status": "/api/v1/backup/copies", "settings_zip": scrub(got)}
 
     def extra_run(h, m, q, b):
         h.app.jobs.run_soon(m.group(1), force=True)
@@ -904,6 +961,26 @@ def actions():
         """A plug-in's alert (API 1.8.0, plug-in API 1.17): raised or cleared, through Starboard's own alerts."""
         return 200, {"ok": True, "sent": plugin_alert(h.app, h.api_plugin, b)}
 
+    def plugin_hold(h, m, q, b):
+        """A plug-in's hold on heavy work (API 1.12.0, plug-in API 1.24): started, renewed or ended."""
+        from . import power_hold
+        on = b.get("on")
+        if not isinstance(on, bool):
+            raise ValueError("Send on: true to hold heavy jobs or false to let them go")
+        reason = b.get("reason", "")
+        if not isinstance(reason, str) or len(reason) > 80 or re.search(r"[\x00-\x1f\x7f]", reason):
+            raise ValueError("reason must be one line of words, up to 80 characters")
+        return 200, {"ok": True, **power_hold.set_hold(h.api_plugin, on, reason, b.get("minutes"))}
+
+    def plugin_fetch_route(h, m, q, b):
+        """A fetch from a site on the plug-in's list (API 1.13.0, plug-in API 1.25): checked, limited and recorded by Starboard."""
+        from . import plugin_fetch, plugins_admin
+        man = plugins_admin._read_kept(os.path.join(plugins_admin.folder(h.app.data_dir, h.api_plugin["id"]), "manifest.json"), {}) or {}
+        try:
+            return 200, plugin_fetch.fetch(h.app.data_dir, h.api_plugin, plugin_fetch.hosts_of(man), b)
+        except plugin_fetch.Failed as e:
+            raise Upstream(str(e)) from None
+
     return [
         (r"^/api/v1/downloads/actions$", "POST", "downloads", download_action),
         (r"^/api/v1/download-hours$", "POST", "downloads", hours_action),
@@ -912,6 +989,7 @@ def actions():
         (r"^/api/v1/containers/check$", "POST", "apps", containers_check),
         (r"^/api/v1/alerts/test$", "POST", "system", alerts_test),
         (r"^/api/v1/backup/copies/test$", "POST", "system", copies_test),
+        (r"^/api/v1/backup/settings-copy$", "POST", "system", settings_copy),
         (r"^/api/v1/extras/(livetv|import|defaults|listening)/run$", "POST", "media", extra_run),
         (r"^/api/v1/updates$", "POST", "updates", update_start),
         (r"^/api/v1/updates/rollback$", "POST", "updates", update_rollback),
@@ -919,6 +997,8 @@ def actions():
         (r"^/api/v1/logs/delete$", "POST", "logs", log_delete),
         (r"^/api/v1/updates/all$", "POST", "updates", update_all),
         (r"^/api/v1/plugin/alerts$", "POST", PLUGIN_ONLY, plugin_alerts),  # the plug-in's own key (API 1.8.0)
+        (r"^/api/v1/plugin/hold$", "POST", PLUGIN_HOLD, plugin_hold),  # the plug-in's own key (API 1.12.0)
+        (r"^/api/v1/plugin/fetch$", "POST", PLUGIN_FETCH, plugin_fetch_route),  # the plug-in's own key (API 1.13.0)
     ]
 
 
@@ -932,6 +1012,11 @@ def handle(h, method, path):
         body = {"type": PROBLEM + code, "title": title, "status": status, "detail": detail or title, "instance": rid, "code": code}
         h.send(status, json.dumps(body).encode(), "application/problem+json", {**base, **(extra or {})})
 
+    going = deprecations.entry(method, path)  # DASH-603: a feature that is going says so on every answer, and one that is gone says 410
+    if going:
+        base.update(deprecations.headers(going))
+        if going["removed"]:
+            return problem(410, "gone", "This address has been removed", going["replacement"] or "It was removed after its notice period")
     if path == "/api/v1/openapi.json" and method == "GET":
         raw = json.dumps(spec()).encode()
         return h.send(200, raw, "application/json", {**base, "Cache-Control": "public, max-age=3600", "ETag": etag(raw)})
@@ -944,6 +1029,8 @@ def handle(h, method, path):
         return problem(405, "method_not_allowed", f"This address takes {allow} only", extra={"Allow": allow})
     address = h.client_address_text()
     k = find_key(h.app.data_dir, h.headers.get("Authorization"))
+    if k and k.get("socket_only") and not getattr(h, "via_socket", False):
+        k = None  # a plug-in's key made for its socket is refused on the port, and counted like any refused key (DASH-603)
     if not k:
         if not h.app.limits.attempt(address):
             return problem(429, "too_many_attempts", "Too many refused keys from this address. Wait 15 minutes", extra={"Retry-After": "900"})
@@ -956,6 +1043,8 @@ def handle(h, method, path):
         return problem(429, "rate_limited", f"Up to {PER_MINUTE} requests a minute for each key", extra={**rate, "Retry-After": str(wait)})
     note_use(h.app.data_dir, k)
     h.api_key = k
+    if going and not going.get("removed"):
+        deprecations.note_use(h.app.data_dir, k["id"], going)  # DASH-603: who still calls a route that is going
     if mcp:
         from . import mcp as mcp_server
         return mcp_server.handle(h, k, base, rate, problem)
@@ -999,8 +1088,8 @@ def _write(h, k, method, path, query, writes, base, rate, problem):
     """One write: the key's scope, then its right, then the body, then the action, with an audit line (AS9)."""
     from . import services
     pattern, _, scope, fn = next(a for a in writes if a[1] == method)
-    if scope == PLUGIN_ONLY:  # the one write a plug-in's read-only key may do (API 1.8.0)
-        h.api_plugin = plugin_of_key(h.app.data_dir, k, "alerts:send")
+    if scope in PLUGIN_PERMISSION:  # the writes a plug-in's read-only key may do (API 1.8.0, 1.12.0)
+        h.api_plugin = plugin_of_key(h.app.data_dir, k, PLUGIN_PERMISSION[scope])
         if not h.api_plugin:
             return problem(404, "not_found", "Nothing here for this key")
     elif not _scoped(k, scope):
@@ -1034,6 +1123,8 @@ def _write(h, k, method, path, query, writes, base, rate, problem):
         status, code, title = 409, e.code, str(e)
     except RateLimited as e:
         status, code, title, extra = 429, "rate_limited", str(e), {"Retry-After": str(e.wait)}
+    except Upstream as e:
+        status, code, title = 502, "fetch_failed", str(e)[:300]
     except services.ServiceError as e:
         status, code, title = 502, "app_failed", "An app did not answer: " + str(e)[:300]
     audit(h.app.data_dir, "api_write", key_id=k["id"], method=method, path=path[:100], status=status)

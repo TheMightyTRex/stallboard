@@ -1,15 +1,15 @@
 {
  "id": "audio-description",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/audio-description/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "1319aa5c4987f563c9b7e6df21ca59c9a33bdbf103a429ef3a431aa8f5f3d9db",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/audio-description/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "32c113493e1d0e6910625ef89855152c5a1ebf09fe22fdbcce3d2a4079855209",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "audio-description",
   "name": "Audio description",
-  "version": "1.5.0",
-  "description": "Finds and tags films and series in Jellyfin with a described sound track for blind and partially sighted people, plays it for the people who choose it, and prefers releases with one in Reelix.",
+  "version": "1.5.2",
+  "description": "Finds films and series in Jellyfin that have a described sound track for blind and partially sighted people, and tags them. Plays it for people who choose it. Prefers releases with one.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/audio-description",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:e17269dd1e48c8f41902e091ece24207cdf5330b0930347d4a32158d43822c15",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -43,6 +43,30 @@
    }
   },
   "versions": [
+   {
+    "version": "1.5.2",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.5.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.5.0",
     "date": "2026-11-17",
@@ -95,8 +119,8 @@
       "Added",
       [
        "Find and tag: each film and episode with a described sound track, and its series, gets the tag Audio description in Jellyfin at the nightly check, and the tag comes off when the track goes. Every Jellyfin app, televisions included, can filter by it.",
-       "The Audio description collection: activated by default, the films and series with a described track are in one Jellyfin collection. Deactivate Add them to the Audio description collection to leave it as it is.",
-       "Play the described track: for each person you activate on its page, inactive until chosen. When they start a title with a described track and another plays, Starboard asks their app to change to it. Not every Jellyfin app accepts this.",
+       "The Audio description collection: turned on by default, the films and series with a described track are in one Jellyfin collection. Turn off Add them to the Audio description collection to leave it as it is.",
+       "Play the described track: for each person you turn on on its page, inactive until chosen. When they start a title with a described track and another plays, Starboard asks their app to change to it. Not every Jellyfin app accepts this.",
        "Rules 1.0: the same rules file as Jellyfin's own Audio description plug-in. When that plug-in is installed, this one leaves the tag, the collection and Play the described track to it, and its card says Idle."
       ]
      ],
@@ -181,7 +205,7 @@
      [
       "Added",
       [
-       "AudioVault search links: for each film and series without audio description, a link to AudioVault's own search. Deactivated until you activate it in Sources; Starboard never downloads from AudioVault",
+       "AudioVault search links: for each film and series without audio description, a link to AudioVault's own search. Turned off until you turn it on in Sources; Starboard never downloads from AudioVault",
        "YouDescribe search links: for each film and series, a link to YouDescribe's own search, where volunteers describe YouTube videos such as trailers",
        "MovieReading and Earcatch: how to use these phone apps alongside Jellyfin, which play a description in step by listening, and where to get them"
       ]

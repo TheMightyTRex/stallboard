@@ -1,15 +1,15 @@
 {
  "id": "outside-services",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/outside-services/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "d0879d7254739e4f39cb143c9b71426338d587e3dfb776b6002585161d41ed9d",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/outside-services/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "f3c95dcd36629c4a7f3562678d5c33c8de2628653277eef4b406d3b35bea9dd0",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "outside-services",
   "name": "Uptime and status",
-  "version": "2.0.0",
-  "description": "Checks your router, NAS, websites and more by address, port, ping, DNS or heartbeat, with 90 days of response times, certificates, maintenance windows and a status page.",
+  "version": "2.1.1",
+  "description": "Checks your router, NAS, websites and more by address, port, ping, DNS or heartbeat. It keeps 90 days of response times, and has certificates, maintenance windows and a status page.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/outside-services",
@@ -24,7 +24,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-outside-services@sha256:07c3b9eee5622d7b75cb3cf0647ad72a81607a9481133713c36abfbff40cddb0",
+    "image": "ghcr.io/themightytrex/starboard-plugin-outside-services@sha256:27bfe3da0a4cbd9e0ea5b1e1c46f48b5ab4fa672992adbafa1e6a014e52621aa",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -40,6 +40,31 @@
    }
   },
   "versions": [
+   {
+    "version": "2.1.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed.",
+       "The copy of the design system's styles is current, with every theme and the latest components."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "2.1.0",
+    "date": "2026-11-25",
+    "groups": [
+     [
+      "Added",
+      [
+       "A certificate check: write `Site: cert example.org` to watch a certificate alone, with no web request. It says the days left, is down when the certificate has run out or is not trusted, and the alert before it ends covers it."
+      ]
+     ]
+    ]
+   },
    {
     "version": "2.0.0",
     "date": "2026-11-20",

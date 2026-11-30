@@ -1,15 +1,15 @@
 {
  "id": "direct-play",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/ef67f0c273140fd80637bd3b9c8feb7ed15b648f/direct-play/starboard-plugin.json",
- "fetched_at": "2026-11-23T17:22Z",
- "sha256": "ed535935eeef59f6f1f2d3169b36bb8d9f36a146454286d408bc10568fa953de",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/direct-play/starboard-plugin.json",
+ "fetched_at": "2026-11-30T13:17Z",
+ "sha256": "3ed1328764d59126354717408bb40be3b4d441fd613cb2c094b8f2d53a84aefd",
  "starboard_check": "v0.29.0",
  "problems": [],
  "manifest_data": {
   "id": "direct-play",
   "name": "Direct play",
-  "version": "1.0.3",
-  "description": "Makes your films and series play directly on the devices you choose, so Jellyfin does not convert them as they play: one file at a time, in the hours you choose.",
+  "version": "1.0.4",
+  "description": "Makes your films and series play directly on the devices you choose, so Jellyfin does not convert them as they play. It works on one file at a time, in the hours you choose.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/direct-play",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-direct-play@sha256:85773928d205f8026db5974684c77761ad0f89181c69d6bb5281b7c8e5b59a08",
+    "image": "ghcr.io/themightytrex/starboard-plugin-direct-play@sha256:a9a64c3d866b79639012cf343148a3da2c1f837aed3d3bce5db7c58a52fc0ae4",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -42,6 +42,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.4",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.3",
     "date": "2026-11-17",
