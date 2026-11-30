@@ -68,7 +68,7 @@
       if (how === "new") sorted.sort((a, b) => (b.dataset.date || "").localeCompare(a.dataset.date || "") || a.dataset.name.localeCompare(b.dataset.name));
       sorted.forEach((li) => list.appendChild(li));
     };
-    const sortWords = { name: "", mem: " Sorted by memory at rest, lowest first; those not measured yet come last.", testmem: " Sorted by memory on the test server, lowest first; those not measured yet come last.", new: " Sorted newest first." };
+    const sortWords = { name: "", mem: " Sorted by memory use, lowest first; those not measured yet come last.", testmem: " Sorted by memory on the test server, lowest first; those not measured yet come last.", new: " Sorted newest first." };
     const chips = () => {
       const t = q.value.trim(), m = mediaName(), s = mySb.value;
       const c = [];

@@ -5,7 +5,7 @@
   "Starboard gives it your Jellyfin address and key, so you do not enter them. If you have a PostgreSQL backup of an earlier Jellystat, you can restore it from its tab. Your current figures are kept beside it, never deleted."
  ],
  "for": "People who want every figure Jellystat gives, and people who had Jellystat in the main install before 13 November 2026. For the usual figures, the Watch statistics plug-in in this store is lighter.",
- "needs": "Jellyfin added to Starboard. It gets Jellyfin's key, which can change users, libraries and settings. Starboard needs plug-in API 1.14 or later. It runs three containers and uses about 126 MB of memory at rest on an empty library.",
+ "needs": "Jellyfin added to Starboard. It gets Jellyfin's key, which can change users, libraries and settings. Starboard needs plug-in API 1.14 or later. It runs three containers and uses about 126 MB of memory on an empty library.",
  "shows": "One dashboard card, Jellystat, with one line saying whether it is connected to Jellyfin. Its tab has an Open button for Jellystat's own page, a Restore a Jellystat backup page, a Backup file to restore setting and a Restore the backup button.",
  "tags": [
   "statistics",

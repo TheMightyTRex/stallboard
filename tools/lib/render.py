@@ -34,6 +34,8 @@ KINDS = {
     "Home": ("home", "house", "Your house, on your dashboard."),
     "Appearance": ("appearance", "sparkles", "Change how Starboard looks."),
     "AI assistants": ("ai-assistants", "bot", "Ask an assistant about your server, or let an AI tool manage Starboard, with your own model or key."),
+    "Books": ("books", "book-open", "Your books and reading, kept on your own server."),
+    "Photos": ("photos", "image", "Your photos, backed up and found again at home."),
 }
 PERM = {
     "jellyfin:key": ("Use your Jellyfin key", "Signs in to Jellyfin as a helper, so it can find, tag or play titles.", "both"),
@@ -324,7 +326,14 @@ KIND_ABOUT = {
     "Home": "These put your house on the Starboard dashboard, with lights and home automation beside your media.",
     "Appearance": "These change how Starboard looks, with colours, shapes and text styles across every screen.",
     "AI assistants": "These let you ask an assistant about your server, or let an AI tool manage Starboard, with your own model or key.",
+    "Books": "These look after your books and reading, with your library kept on your own server.",
+    "Photos": "These keep your photos and videos on your own server, backed up and easy to find again.",
 }
+
+
+def plain_rest(text):
+    """The store never says "at rest": a maker's release note that does is shown as "when idle"."""
+    return re.sub(r"\bat rest\b", "when idle", text)
 
 
 def plural(n):
@@ -345,7 +354,7 @@ def rail(plugins, releases, current, depth, with_test_sort):
             items.append(f'<li><a href="{cat_href(k)}"{" aria-current=\"page\"" if current == k else ""}>{esc(k)} <span class="n">{counts[k]}</span></a></li>')
     media = "".join(f'<label class="seg__o"><input type="radio" name="media" value="{v}"{" checked" if v == "" else ""}><span>{t}</span></label>' for v, t in [("", "Any"), ("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")])
     sbs = "".join(f'<option value="{esc(r["version"])}">Starboard {esc(r["version"])}</option>' for r in sorted(releases, key=lambda r: rl.ver(r["version"]), reverse=True)[:12])
-    sorts = '<option value="name">Name, A to Z</option><option value="mem">Memory at rest, lowest first</option>' + ('<option value="testmem">Memory on the test server, lowest first</option>' if with_test_sort else "") + '<option value="new">Newest first</option>'
+    sorts = '<option value="name">Name, A to Z</option><option value="mem">Memory use, lowest first</option>' + ('<option value="testmem">Memory on the test server, lowest first</option>' if with_test_sort else "") + '<option value="new">Newest first</option>'
     return f'''<div class="store-layout__rail">
     <nav class="catnav" aria-label="Categories"><details id="cat-fold" open><summary>Categories</summary><ul>{"".join(items)}</ul></details></nav>
     <section class="filters js-only" id="filters" aria-labelledby="filters-h" hidden>
@@ -531,23 +540,23 @@ def use_section(p):
     def row(what, value, kind, note=""):
         rows.append(f'<tr><th scope="row">{esc(what)}</th><td data-label="Figure">{value}</td><td data-label="Kind"><span class="chip" data-tone="{"success" if kind == "Measured" else "info" if kind == "Maker" else ""}">{esc({"Measured": "Measured", "Declared": "Declared", "Maker": "Maker\'s figure", "None": "Not measured"}[kind])}</span></td><td data-label="Note">{note}</td></tr>')
     if tot and tot["memory"] is not None:
-        row("Memory at rest", f'About {rs.fmt(tot["memory"])} MB', "Measured", "The middle of the samples taken.")
+        row("Memory use", f'About {rs.fmt(tot["memory"])} MB', "Measured", "The middle of the samples taken.")
         row("Most memory seen", f'{rs.fmt(tot["memory_max"])} MB' if tot["memory_max"] is not None else nm, "Measured" if tot["memory_max"] is not None else "None", "The largest of the samples.")
     elif maker:
-        row("Memory at rest", f'About {rs.fmt(maker["memory_mib"])} MB', "Maker", "Not measured by the reviewer.")
+        row("Memory use", f'About {rs.fmt(maker["memory_mib"])} MB', "Maker", "Not measured by the reviewer.")
         row("Most memory seen", nm, "None")
     else:
-        row("Memory at rest", nm, "None")
+        row("Memory use", nm, "None")
         row("Most memory seen", nm, "None")
     if dec["memory_mb"] is not None:
         note = "Starboard's default of 128 MB is used for each container that names no limit." if dec["default_used"] else "The most it may use before Docker stops it."
         row("Memory limit it is given", f'{rs.fmt(dec["memory_mb"])} MB', "Declared", note)
     if tot and tot["cpu"] is not None:
-        row("Processor at rest", f'About {tot["cpu"]:g}% of one core', "Measured", "")
+        row("Processor use", f'About {tot["cpu"]:g}% of one core', "Measured", "")
     elif maker:
-        row("Processor at rest", f'About {maker["cpu_percent"]:g}% of one core', "Maker", "Not measured by the reviewer.")
+        row("Processor use", f'About {maker["cpu_percent"]:g}% of one core', "Maker", "Not measured by the reviewer.")
     else:
-        row("Processor at rest", nm, "None")
+        row("Processor use", nm, "None")
     if dec["cpus"] is not None:
         row("Processor limit", f'{dec["cpus"]:g} of a core', "Declared", "")
     if dec["pids"] is not None:
@@ -599,7 +608,7 @@ def plugin_page(p, sb, plugins=()):
     versions_src = m["versions"] or [{"version": m["version"], "date": "", "groups": []}]
     vers = []
     for i, v in enumerate(versions_src):
-        notes = "".join(f'<h4>{esc(lab)}</h4><ul>{"".join(f"<li>{esc(x)}</li>" for x in items)}</ul>' for lab, items in v["groups"]) or "<p>No notes were recorded for this version.</p>"
+        notes = "".join(f'<h4>{esc(lab)}</h4><ul>{"".join(f"<li>{esc(plain_rest(x))}</li>" for x in items)}</ul>' for lab, items in v["groups"]) or "<p>No notes were recorded for this version.</p>"
         vers.append(f'<li><div class="vers__head"><h3>Version {esc(v["version"])}</h3>{f"""<span class="chip" data-tone="success">{icon("circle-check")}Latest</span>""" if i == 0 else ""}<span class="muted">{esc(nice_date(v["date"])) if v["date"] else "Date not recorded"}</span></div>{notes}</li>')
     notice = ""
     if p["reviewed"]["version"] != m["version"]:
