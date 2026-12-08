@@ -1,7 +1,7 @@
 {
  "id": "wizarr",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/wizarr/starboard-plugin.json",
- "fetched_at": "2026-11-30T13:18Z",
+ "fetched_at": "2026-12-08T16:44Z",
  "sha256": "3244d84fc63c2bd37f574b09212850492d964b6ddde6b5fa49791e63f97a8833",
  "starboard_check": "v0.29.0",
  "problems": [],

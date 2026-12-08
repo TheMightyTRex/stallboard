@@ -1,7 +1,7 @@
 {
  "id": "tdarr",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/tdarr/starboard-plugin.json",
- "fetched_at": "2026-11-30T13:18Z",
+ "fetched_at": "2026-12-08T16:44Z",
  "sha256": "0942f3994a676a740ee546c4911db1fcca2581b3643a8dcb498baf35562b0330",
  "starboard_check": "v0.29.0",
  "problems": [],
