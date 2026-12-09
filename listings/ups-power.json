@@ -1,0 +1,16 @@
+{
+ "id": "ups-power",
+ "name": "UPS and power",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/ups-power/starboard-plugin.json",
+ "maker": "TheMightyTRexUK",
+ "listed_at": "2026-12-09",
+ "reviewed": {
+  "by": "TheMightyTRexUK",
+  "at": "2026-12-09",
+  "version": "0.2.2"
+ },
+ "kind": "System",
+ "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/ups-power/index.html",
+ "pitch": "Shows your UPS load, battery and time left, and alerts on power loss.",
+ "own": true
+}

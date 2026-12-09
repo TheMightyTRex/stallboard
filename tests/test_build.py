@@ -44,18 +44,18 @@ class RealSite(unittest.TestCase):
         cls.plugins, cls.warnings, cls.files = build.build(cls.out, TODAY)
 
     def test_every_page_is_made(self):
-        self.assertEqual(len(self.plugins), 34)
+        self.assertEqual(len(self.plugins), 37)
         for name in ("index.html", "starboard.html", "reelix.html", "submit.html", "what-reviewed-means.html", "accessibility.html", "privacy.html", "404.html",
                      "catalogue.json", "sitemap.xml", "robots.txt"):
             self.assertTrue((self.out / name).exists(), name)
         for p in self.plugins:
             self.assertTrue((self.out / "plugins" / f"{p['id']}.html").exists())
             self.assertTrue((self.out / p["logo_file"]).exists(), p["id"])
-        self.assertEqual(len(list((self.out / "category").glob("*.html"))), 10)  # nine categories and the index
+        self.assertEqual(len(list((self.out / "category").glob("*.html"))), 11)  # ten categories and the index
         self.assertIn("https://themightytrex.github.io/stallboard/plugins/direct-play.html", (self.out / "sitemap.xml").read_text())
 
     def test_books_and_photos_are_categories_and_the_site_never_says_at_rest(self):
-        """DASH-675: Books has a listing, so it has a page and a card; Photos has none yet, so (like every empty category) it has neither.
+        """DASH-675: Books and Photos each have a listing (Calibre library maker, Immich), so each has a page and a card.
         The words "at rest" appear nowhere on the site, even in a maker's release note."""
         import render as R
         self.assertEqual(R.KINDS["Books"][:2], ("books", "book-open"))
@@ -65,7 +65,7 @@ class RealSite(unittest.TestCase):
             self.assertIn(".kind-" + k, css)
             self.assertIn('id="i-' + R.KINDS[k.capitalize()][1] + '"', R.SPRITE)
         self.assertTrue((self.out / "category" / "books.html").exists())
-        self.assertFalse((self.out / "category" / "photos.html").exists())
+        self.assertTrue((self.out / "category" / "photos.html").exists())
         for f in self.out.rglob("*"):
             if f.is_file() and f.suffix in (".html", ".js", ".json", ".xml", ".txt", ".css"):
                 self.assertNotIn("at rest", f.read_text(errors="ignore").lower(), str(f))
@@ -100,7 +100,7 @@ class RealSite(unittest.TestCase):
 
     def test_the_home_page_lists_everything_without_a_script(self):
         t = (self.out / "index.html").read_text()
-        self.assertEqual(len(re.findall(r'<li class="tile ', t.split('id="all-list"', 1)[1])), 34)
+        self.assertEqual(len(re.findall(r'<li class="tile ', t.split('id="all-list"', 1)[1])), 37)
         self.assertIn("Start here", t)
         self.assertNotIn("data:image", t)
 
@@ -137,7 +137,7 @@ class RealSite(unittest.TestCase):
     def test_the_catalogue_has_starboards_schema(self):
         cat = json.loads((self.out / "catalogue.json").read_text())
         self.assertEqual((cat["catalogue_version"], cat["name"]), (1, "Stallboard"))
-        self.assertEqual(len(cat["plugins"]), 34)
+        self.assertEqual(len(cat["plugins"]), 37)
         ref = json.loads(PLUGINS_CATALOGUE.read_text()) if PLUGINS_CATALOGUE.exists() else None
         for e in cat["plugins"]:
             self.assertRegex(e["id"], r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$")
@@ -175,7 +175,7 @@ print(json.dumps({{"name": got["name"], "n": len(got["items"]), "logos": sum(1 f
         r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr[-800:])
         got = json.loads(r.stdout.strip().splitlines()[-1])
-        self.assertEqual((got["name"], got["n"], got["logos"]), ("Stallboard", 34, 34))  # the apps array and the starboard key are ignored, not installed as plug-ins
+        self.assertEqual((got["name"], got["n"], got["logos"]), ("Stallboard", 37, 37))  # the apps array and the starboard key are ignored, not installed as plug-ins
         self.assertTrue(got["versions"])
         self.assertLess(got["size"], 256 * 1024)
 

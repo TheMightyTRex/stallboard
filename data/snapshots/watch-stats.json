@@ -1,14 +1,14 @@
 {
  "id": "watch-stats",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/watch-stats/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "d0c12cd50d3070f0cdbbc7761c297093293ad3719d2e67473d9f2651938eddca",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/watch-stats/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:49Z",
+ "sha256": "b244f1b8be25211d478ba4f5392de9877bd530b41dbe6ccd75e263ef94209337",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "watch-stats",
   "name": "Watch statistics",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "What was watched, by whom and when, and the top titles, from Jellyfin's Playback Reporting, with no second database.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -25,7 +25,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -41,6 +41,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.6",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.5",
     "date": "2026-11-26",

@@ -1,0 +1,16 @@
+{
+ "id": "immich",
+ "name": "Immich",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/immich/starboard-plugin.json",
+ "maker": "TheMightyTRexUK",
+ "listed_at": "2026-12-09",
+ "reviewed": {
+  "by": "TheMightyTRexUK",
+  "at": "2026-12-09",
+  "version": "0.2.1"
+ },
+ "kind": "Photos",
+ "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/immich/index.html",
+ "pitch": "Counts, storage and job queues from your Immich server.",
+ "own": true
+}
