@@ -73,7 +73,9 @@
 
   /* Slide-out and phone menu: a layer opened by a button with data-opens="<id>". Focus moves to the
      close button; Tab stays inside; Escape, the close button and a press on the backdrop close it,
-     and focus goes back to the button that opened it. The page behind cannot scroll. */
+     and focus goes back to the button that opened it. The page behind cannot scroll and is inert (cannot be
+     reached by keyboard, pointer or screen reader), except toasts and live regions, so a message still gets through.
+     A button with data-autofocus inside the panel takes focus first. */
   function setupLayers(root = document) {
     root.querySelectorAll("[data-opens]").forEach((opener) => {
       if (opener.dataset.ready) return;
@@ -87,14 +89,26 @@
     layer.closeLayer?.(false); // already open: start again
     layer.hidden = false;
     opener?.setAttribute("aria-expanded", "true");
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("is-layer-open");
+    const inerted = [];
+    for (const child of document.body.children) {
+      if (child !== layer && !child.contains(layer) && !child.inert && !child.matches(".toasts, [aria-live], [role=status], [role=alert]")) {
+        child.inert = true;
+        inerted.push(child);
+      }
+    }
     const panel = layer.querySelector("[role=dialog], nav, aside") || layer;
-    (panel.querySelector("[data-closes]") || panel.querySelector(focusable))?.focus();
+    if (!panel.hasAttribute("tabindex")) panel.setAttribute("tabindex", "-1");
+    (panel.querySelector("[data-autofocus]") || panel.querySelector("[data-closes]") || panel.querySelector(focusable) || panel)?.focus();
     const onKey = (event) => {
       if (event.key === "Escape") return close();
       if (event.key !== "Tab") return;
       const list = [...panel.querySelectorAll(focusable)].filter((el) => el.offsetParent);
+      if (!list.length) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
       const first = list[0];
       const last = list[list.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -111,7 +125,10 @@
     function close(refocus = true) {
       layer.hidden = true;
       layer.closeLayer = null;
-      document.body.style.overflow = overflow;
+      inerted.forEach((child) => { child.inert = false; });
+      if (!document.querySelector(".side-panel-layer:not([hidden])")) {
+        document.body.classList.remove("is-layer-open");
+      }
       opener?.setAttribute("aria-expanded", "false");
       layer.removeEventListener("keydown", onKey);
       layer.removeEventListener("click", onClick);
@@ -318,6 +335,16 @@
       return done;
     }
   }
+  /* Go back (DASH-697): a button with data-history-back goes to the page before this one, and is hidden when there
+     is none (a page opened in a new tab). It is a button, never a javascript: link. */
+  function setupHistoryBack(root = document) {
+    root.querySelectorAll("[data-history-back]").forEach((button) => {
+      if (button.dataset.ready) return;
+      button.dataset.ready = "1";
+      if (history.length < 2) button.hidden = true;
+      button.addEventListener("click", () => history.back());
+    });
+  }
   function setupCopy(root = document) {
     root.querySelectorAll("[data-copy]").forEach((button) => {
       if (button.dataset.ready) return;
@@ -472,13 +499,16 @@
     if (html.classList.contains("pref-motion-off")) return false;
     return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   };
-  /* The theme on <html>: light, dark, or the device's choice for "system". Exported as SharedComponents.applyTheme. */
+  /* The theme on <html>: light, dark, soft-dark, or the device's choice for "system". Exported as SharedComponents.applyTheme. */
   const darkQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
   let followDevice = false;
   function applyTheme(value) {
     const html = document.documentElement;
     followDevice = value === "system";
-    html.dataset.theme = followDevice ? (darkQuery?.matches ? "dark" : "light") : value === "dark" ? "dark" : "light";
+    // "soft-dark" is Dark with a softer set of colours (DASH-716): data-theme stays "dark" and data-dark="soft" is added.
+    html.dataset.theme = followDevice ? (darkQuery?.matches ? "dark" : "light") : value === "dark" || value === "soft-dark" ? "dark" : "light";
+    if (value === "soft-dark") html.dataset.dark = "soft";
+    else delete html.dataset.dark;
   }
   darkQuery?.addEventListener?.("change", () => followDevice && applyTheme("system"));
   function applyDisplay(input) {
@@ -558,8 +588,9 @@
       const start = box.querySelector(".shelf-edge--start");
       const end = box.querySelector(".shelf-edge--end");
       const update = () => {
-        start.hidden = track.scrollLeft <= 2;
-        end.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        const from = Math.abs(track.scrollLeft);  // from the start edge: scrollLeft counts back from 0 when the row reads right to left
+        start.hidden = from <= 2;
+        end.hidden = from + track.clientWidth >= track.scrollWidth - 2;
       };
       box.addEventListener("click", (event) => {
         const arrow = event.target.closest(".shelf-arrow");
@@ -568,7 +599,8 @@
         const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
         const step = Math.max(track.clientWidth - (first ? first.getBoundingClientRect().width + gap : 0), 100);
         const still = motionStill();
-        track.scrollBy({ left: (arrow.closest(".shelf-edge--start") ? -1 : 1) * step, behavior: still ? "instant" : "smooth" });
+        const way = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+        track.scrollBy({ left: way * (arrow.closest(".shelf-edge--start") ? -1 : 1) * step, behavior: still ? "instant" : "smooth" });
       });
       track.addEventListener("focusin", (event) => event.target.closest(".shelf-track > *")?.scrollIntoView({ block: "nearest", inline: "nearest" }));
       track.addEventListener("scroll", update, { passive: true });
@@ -967,6 +999,48 @@
      A level 2 menu (.site-header__tabs) shows icons only when its names do not fit. It measures again whenever
      anything in the header changes size: the window, the text size or spacing chosen in Display, a name arriving
      after the page loads, the font loading. One ResizeObserver, no timers. */
+  /* A menu row that shows icons only (DASH-437, 26 November 2026): each icon-only tab gets the tooltip (data-tooltip, on hover and
+     keyboard focus) except the current one, which shows its name; the current tab is brought into view when the row changes
+     size; a fade shows which edge has more; the arrow keys, Home and End move between the tabs (Tab still reaches each one).
+     The row's own listeners are added once. */
+  function tabsEdges(nav) {
+    const compact = nav.classList.contains("is-compact");
+    for (const a of nav.querySelectorAll("a")) {
+      if (compact && a.getAttribute("aria-current") !== "page" && a !== document.activeElement) a.dataset.tooltip = a.textContent.trim();
+      else delete a.dataset.tooltip;
+    }
+    if (!nav.dataset.tabsReady) {
+      nav.dataset.tabsReady = "1";
+      nav.addEventListener("keydown", (e) => {
+        const links = [...nav.querySelectorAll("a")], at = links.indexOf(document.activeElement);
+        const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: links.length - 1 }[e.key];
+        if (at < 0 || e.altKey || e.ctrlKey || e.metaKey || !links[to]) return;
+        e.preventDefault();
+        links[to].focus();
+      });
+      nav.addEventListener("focusin", (e) => {
+        delete e.target.dataset.tooltip;
+        requestAnimationFrame(() => {  // keep the tab with focus clear of the fade
+          const r = document.activeElement.getBoundingClientRect(), b = nav.getBoundingClientRect(), pad = nav.matches(".can-scroll-start, .can-scroll-end") ? 28 : 0;
+          if (r.left < b.left + pad) nav.scrollLeft += r.left - b.left - pad;
+          else if (r.right > b.right - pad) nav.scrollLeft += r.right - b.right + pad;
+        });
+      });
+      nav.addEventListener("focusout", () => tabsEdges(nav));
+      nav.addEventListener("scroll", () => tabsFade(nav), { passive: true });
+    }
+    const cur = nav.querySelector('a[aria-current="page"]');
+    if (compact && cur && !nav.contains(document.activeElement)) {  // the current tab comes into view
+      const r = cur.getBoundingClientRect(), b = nav.getBoundingClientRect();
+      if (r.left < b.left || r.right > b.right) nav.scrollLeft += r.left - b.left - (b.width - r.width) / 2;
+    }
+    tabsFade(nav);
+  }
+  function tabsFade(nav) {
+    const max = nav.scrollWidth - nav.clientWidth;
+    nav.classList.toggle("can-scroll-start", max > 1 && nav.scrollLeft > 1);
+    nav.classList.toggle("can-scroll-end", max > 1 && nav.scrollLeft < max - 1);
+  }
   const HEADER_STEPS = ["is-search-folded", "is-actions-compact", "is-crowded"];
   function fitHeader(header) {
     if (!header || header.classList.contains("is-search-open")) return;
@@ -979,7 +1053,10 @@
     const fits = () => !overflows(main) && !overflows(bar) && !narrow();
     header.classList.remove(...HEADER_STEPS);
     header.querySelectorAll(".menu-tabs").forEach((nav) => nav.classList.remove("is-compact"));
-    header.querySelectorAll(".site-header__tabs .menu-tabs").forEach((nav) => nav.classList.toggle("is-compact", overflows(nav)));
+    header.querySelectorAll(".site-header__tabs .menu-tabs").forEach((nav) => {
+      nav.classList.toggle("is-compact", overflows(nav));
+      tabsEdges(nav);
+    });
     const steps = [() => main?.classList.add("is-compact"), ...HEADER_STEPS.map((step) => () => header.classList.add(step))];
     for (const step of steps) {
       if (fits()) break;
@@ -1018,6 +1095,14 @@
   const num = (n) => Number(n).toLocaleString("en-GB");
   const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const andList = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`);
+  /* Counts and clock times in words. plural(3, "disk") is "3 disks"; plural(1, "series", "series") is "1 series"; the
+     words may be one array, plural(n, ["film", "films"]). The number has its thousands separator (1,250 files).
+     clock(date) is the time of day as 14:05, the same everywhere; with no date it is now. */
+  const plural = (n, one, many) => {
+    const [single, several] = Array.isArray(one) ? one : [one, many || `${one}s`];
+    return `${num(n)} ${Number(n) === 1 ? single : several}`;
+  };
+  const clock = (when = new Date()) => new Date(when).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   /* Say something through the shared polite region (or the alert region when urgent). Never put a secret in it. */
   function say(text, urgent = false) {
     const region = announcer(urgent ? "toast-alert" : "toast-status", urgent ? "alert" : "status");
@@ -2115,6 +2200,88 @@
     };
   }
 
+  /* Waiting mark builder: wait(words, options) returns the .wait line (the ring, then the words) for a short wait, so a
+     page never writes a plain "Loading…". Say what is loading ("Loading the releases"). options: status (true puts
+     role="status" on the words, for words that change), id. A busy button needs no builder: aria-busy="true". */
+  function wait(words, options = {}) {
+    const box = document.createElement("span");
+    box.className = "wait";
+    if (options.id) box.id = options.id;
+    const mark = document.createElement("span");
+    mark.className = "wait__mark";
+    mark.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.textContent = words;
+    if (options.status) text.setAttribute("role", "status");
+    box.append(mark, text);
+    return box;
+  }
+
+  /* Notice builder: notice(tone, title, text, options) returns a .notice, so every page draws one in the same way.
+     tone: success, info (no data-tone), warning, danger or muted; one icon each. text is words or nodes, and may be
+     left out. options: actions (a button or link, or an array, in the third column), after (nodes under the text),
+     icon (another icon name), alert (role="alert", for an error that blocks; the default is role="status"), id,
+     tabindex, heading ("h3": the title is a heading). */
+  const NOTICE_ICONS = { success: "circle-check", info: "info", warning: "triangle-alert", danger: "circle-alert", muted: "info" };
+  function notice(tone, title, text, options = {}) {
+    const box = document.createElement("div");
+    box.className = "notice";
+    if (tone && tone !== "info") box.dataset.tone = tone;
+    box.setAttribute("role", options.alert ? "alert" : "status");
+    if (options.id) box.id = options.id;
+    if (options.tabindex != null) box.tabIndex = options.tabindex;
+    box.innerHTML = `${sprite(options.icon || NOTICE_ICONS[tone] || "info")}<div class="notice__body"></div>`;
+    const body = box.lastChild;
+    if (title) body.append(Object.assign(document.createElement(options.heading || "span"), { className: "notice__title", textContent: title }));
+    if (text) {
+      const p = body.appendChild(document.createElement("p"));
+      p.append(...[].concat(text).map((x) => (x instanceof Node ? x : String(x))));
+    }
+    body.append(...[].concat(options.after || []).filter(Boolean));
+    box.append(...[].concat(options.actions || []).filter(Boolean));
+    return box;
+  }
+
+  /* Progress builder: progress({ label, value, max, tone, busy, valuetext, decorative, img, labelledby, id }) returns a
+     .progress with the right role. A count or share: role="progressbar" with aria-valuenow. busy: the striped band, for a
+     wait with no count (aria-valuetext "Waiting"). img: a bar that shows how full something is, not a task, so
+     role="img" with the value in its label ("79% used"). decorative: aria-hidden, when words beside it say the same.
+     setProgress(bar, value, valuetext) moves it (the width is set in script: a page's policy can block style attributes). */
+  function setProgress(bar, value, valuetext) {
+    const max = bar._max || 100;
+    const share = Math.max(0, Math.min(100, (Number(value) / max) * 100));
+    bar.firstElementChild.style.width = `${share}%`;
+    if (bar.getAttribute("role") === "progressbar" && !bar.classList.contains("progress--busy")) bar.setAttribute("aria-valuenow", String(Math.round(Number(value))));
+    if (valuetext != null) bar.setAttribute(bar.getAttribute("role") === "img" ? "aria-label" : "aria-valuetext", valuetext);
+  }
+  function progress(options = {}) {
+    const bar = document.createElement("div");
+    bar.className = options.busy ? "progress progress--busy" : "progress";
+    bar._max = options.max || 100;
+    if (options.tone) bar.dataset.tone = options.tone;
+    if (options.id) bar.id = options.id;
+    bar.append(document.createElement("span"));
+    if (options.decorative) {
+      bar.setAttribute("aria-hidden", "true");
+    } else if (options.img) {
+      bar.setAttribute("role", "img");
+      bar.setAttribute("aria-label", options.label || "");
+    } else {
+      bar.setAttribute("role", "progressbar");
+      if (options.labelledby) bar.setAttribute("aria-labelledby", options.labelledby);
+      else if (options.label) bar.setAttribute("aria-label", options.label);
+      if (options.busy) {
+        bar.setAttribute("aria-valuetext", options.valuetext || "Waiting");
+      } else {
+        bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", String(bar._max));
+        if (options.valuetext) bar.setAttribute("aria-valuetext", options.valuetext);
+      }
+    }
+    if (!options.busy && options.value != null) setProgress(bar, options.value);
+    return bar;
+  }
+
   /* Tooltip: data-tooltip="Connected" on anything that shows only an icon (an icon button, a .status-icon with
      tabindex="0"). It shows on hover after a moment and at once on keyboard focus, stays while the pointer is on it
      or on the tooltip, and Escape closes it (WCAG 1.4.13). The words must already be the thing's name (aria-label or
@@ -2260,6 +2427,948 @@
   }
   /* /part */
 
+
+  /* part: wizard-steps; exports: setupWizards; setup: setupWizards; needs: error-summary */
+  /* The shared wizard in script (28 November 2026, docs/WIZARD.md, Variants). Markup: `.wizard[data-wizard="id"]`, with
+     `data-mode="new"|"again"`, `data-finish="Words that name the action"`, holding
+     an optional `ol.steps` (one li for each step), `p.wizard__count`, one `section.wizard__step[data-step][data-title]` for
+     each question (`data-optional` when it may be skipped (it then says (optional) and has Skip this step); `data-required` to ask for an answer with an error summary;
+     `data-error` is the words of that error), a last `section.wizard__step.wizard__check` and `.wizard__foot` with buttons
+     `data-wizard-act="next|back|skip|recommended|finish"`. A choice is an input with `data-label`, and perhaps
+     `data-current` (how it is now) and `data-recommended`. The browser's Back button goes step to step (history states);
+     Change on Check your answers returns to that step and then to the answers. Fires `wizard-step` and `wizard-finish`
+     (`detail: { answers, skipped, changed }`). */
+  function wizardValue(step) {
+    const out = [];
+    step.querySelectorAll("input, select, textarea").forEach((c) => {
+      if ((c.type === "radio" || c.type === "checkbox") && !c.checked) return;
+      if (c.type === "checkbox" || c.type === "radio" || c.tagName === "SELECT" || c.value !== "") {
+        out.push({ value: c.value, label: c.dataset.label || (c.tagName === "SELECT" ? c.selectedOptions[0]?.textContent.trim() : c.value) });
+      }
+    });
+    return out;
+  }
+  function setupWizards(root = document) {
+    root.querySelectorAll(".wizard[data-wizard]:not([data-ready])").forEach((box) => {
+      box.dataset.ready = "";
+      const id = box.dataset.wizard;
+      const steps = [...box.querySelectorAll(".wizard__step")];
+      const check = box.querySelector(".wizard__check");
+      const questions = steps.filter((s) => s !== check);
+      const list = box.querySelector(":scope > .steps");
+      const count = box.querySelector(".wizard__count");
+      const say = window.SharedComponents.kit.ownStatus(box);
+      const again = box.dataset.mode === "again";
+      const skipped = new Set();
+      const last = steps.length - 1;
+      let at = 0;
+      let reached = 0;
+      let back = false; // Change was pressed: after this step, go to Check your answers
+      const act = (n) => box.querySelector(`[data-wizard-act="${n}"]`);
+      const title = (s) => s.dataset.title || s.querySelector(".wizard__q")?.textContent.replace(/\(optional\)/, "").trim() || s.dataset.step;
+      const skippable = (s) => s.hasAttribute("data-optional") && !s.hasAttribute("data-required");
+      const before = (s) => [...s.querySelectorAll("[data-current]")].map((c) => ({ value: c.value, label: c.dataset.label || c.value }));
+      const same = (a, b) => a.length === b.length && a.every((x) => b.some((y) => y.value === x.value));
+      const words = (v) => (v.length ? v.map((x) => x.label).join(", ") : "Nothing");
+      // (optional) on every question that can be skipped, never an asterisk
+      questions.forEach((s) => {
+        const q = s.querySelector(".wizard__q");
+        if (q && skippable(s) && !q.querySelector(".wizard__optional")) {
+          const o = document.createElement("span");
+          o.className = "wizard__optional";
+          o.textContent = " (optional)";
+          q.append(o);
+        }
+      });
+            const draw = () => {
+        const rows = questions.map((s) => {
+          const now = wizardValue(s);
+          const was = before(s);
+          const changed = again && was.length > 0 && !same(now, was);
+          const row = document.createElement("li");
+          if (changed) row.dataset.changed = "";
+          const text = document.createElement("div");
+          const b = document.createElement("b");
+          b.textContent = title(s);
+          const a = document.createElement("span");
+          a.textContent = changed ? `Now: ${words(now)}` : skipped.has(s.dataset.step) ? `${words(now)} (skipped)` : words(now);
+          text.append(b, a);
+          if (changed) { const w = document.createElement("span"); w.className = "wizard__was"; w.textContent = `Was: ${words(was)}`; text.append(w); }
+          const link = document.createElement("a");
+          link.href = `#${s.id || `${id}-${s.dataset.step}`}`;
+          link.append("Change");
+          const hid = document.createElement("span");
+          hid.className = "visually-hidden";
+          hid.textContent = ` ${title(s)}`;
+          link.append(hid);
+          link.addEventListener("click", (e) => { e.preventDefault(); back = true; show(questions.indexOf(s), true); });
+          row.append(text, link);
+          return { row, changed };
+        });
+        const n = rows.filter((r) => r.changed).length;
+        check.querySelectorAll(".wizard-summary, .wizard__change, .wizard__same").forEach((x) => x.remove());
+        const ul = document.createElement("ul");
+        ul.className = "wizard-summary wizard-summary--check";
+        const parts = [ul];
+        if (again) {
+          const p = document.createElement("p");
+          p.className = "wizard__change";
+          p.textContent = n ? `${n} of ${rows.length} choices change. The rest stay as they are now.` : "Nothing changes. Every choice stays as it is now.";
+          parts.unshift(p);
+          ul.append(...rows.filter((r) => r.changed).map((r) => r.row));
+          if (n < rows.length) {
+            const d = document.createElement("details");
+            d.className = "wizard__same";
+            const sm = document.createElement("summary");
+            sm.textContent = `Choices that stay the same (${rows.length - n})`;
+            const u2 = document.createElement("ul");
+            u2.className = "wizard-summary wizard-summary--check";
+            u2.append(...rows.filter((r) => !r.changed).map((r) => r.row));
+            d.append(sm, u2);
+            parts.push(d);
+          }
+        } else ul.append(...rows.map((r) => r.row));
+        check.querySelector(".wizard__q").after(...parts);
+      };
+      const show = (i, focus, fromHistory) => {
+        at = Math.max(0, Math.min(last, i));
+        reached = Math.max(reached, at);
+        steps.forEach((s, k) => { s.hidden = k !== at; });
+        box.querySelectorAll(".error-summary").forEach((x) => { x.hidden = true; });
+        if (check && at === last) draw();
+        [...(list?.children || [])].forEach((item, k) => {
+          const done = k < at;
+          item.toggleAttribute("data-done", done);
+          if (k === at) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+          const mark = item.querySelector(".visually-hidden");
+          if (mark) mark.textContent = k === at ? ", current step" : done ? ", done" : "";
+        });
+        const word = `Step ${at + 1} of ${steps.length}: ${at === last && check ? "Check your answers" : title(steps[at])}`;
+        if (count) count.textContent = word;
+        // The progress bar of docs/WIZARD.md section 5: words first, then the bar (role="progressbar"), always shown
+        const bar = box.querySelector("[role='progressbar']");
+        if (bar) {
+          bar.setAttribute("aria-valuemin", "1");
+          bar.setAttribute("aria-valuemax", String(steps.length));
+          bar.setAttribute("aria-valuenow", String(at + 1));
+          bar.setAttribute("aria-valuetext", word);
+          if (bar.firstElementChild) bar.firstElementChild.style.width = `${Math.round(((at + 1) / steps.length) * 100)}%`;
+          const left = box.querySelector(".meter .numeric");
+          if (left) left.textContent = at === last ? "Last step" : `${steps.length - at - 1} to go`;
+        }
+        const on = at === last && check;
+        const next = act("next");
+        if (next) { next.hidden = on; next.textContent = back ? "Check your answers" : at === last - 1 && check ? (box.dataset.review || "Check your answers") : "Continue"; }
+        const bk = act("back");
+        if (bk) bk.hidden = at === 0;
+        const sk = act("skip");
+        if (sk) sk.hidden = on || back || !skippable(steps[at]);
+        const rec = act("recommended");
+        if (rec) rec.hidden = on || !box.querySelector("[data-recommended]");
+        const fin = act("finish");
+        if (fin) { fin.hidden = !on; fin.textContent = box.dataset.finish || "Finish"; }
+        if (!fromHistory) {
+          try { history.pushState({ wizard: id, step: at }, ""); } catch { /* no history here */ }
+        }
+        box.dispatchEvent(new CustomEvent("wizard-step", { bubbles: true, detail: { step: steps[at].dataset.step, index: at } }));
+        // The wizard speaks only after a step changes, never when it opens
+        if (focus || fromHistory) say(word);
+        if (focus || fromHistory) { const q = steps[at].querySelector(".wizard__q"); if (q) { q.setAttribute("tabindex", "-1"); q.focus({ preventScroll: false }); } }
+      };
+      const problems = (s) => {
+        if (!s.hasAttribute("data-required")) return [];
+        const inputs = [...s.querySelectorAll("input, select, textarea")];
+        const ok = inputs.some((c) => ((c.type === "radio" || c.type === "checkbox") ? c.checked : c.value !== ""));
+        if (ok) return [];
+        if (!inputs[0].id) inputs[0].id = `${id}-${s.dataset.step}-first`;
+        return [{ field: inputs[0].id, message: s.dataset.error || `Choose an answer to ${title(s).toLowerCase()}` }];
+      };
+      act("next")?.addEventListener("click", () => {
+        const found = problems(steps[at]);
+        if (found.length) { window.SharedComponents.showErrors(steps[at], found); return; }
+        skipped.delete(steps[at].dataset.step);
+        if (back) { back = false; show(last, true); } else show(at + 1, true);
+      });
+      act("back")?.addEventListener("click", () => { back = false; if (history.state?.wizard === id && history.state.step === at && at > 0 && reached >= at) history.back(); else show(at - 1, true); });
+      act("skip")?.addEventListener("click", () => { skipped.add(steps[at].dataset.step); show(at + 1, true); });
+      act("recommended")?.addEventListener("click", () => {
+        box.querySelectorAll("[data-recommended]").forEach((c) => {
+          if (c.tagName === "SELECT") c.value = c.dataset.recommended || c.value;
+          else if (c.type === "radio" || c.type === "checkbox") c.checked = true;
+          else if (c.dataset.recommended) c.value = c.dataset.recommended;
+          c.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        back = false;
+        show(last, true);
+        say("The recommended choices are selected. Check your answers, then finish.");
+      });
+      act("finish")?.addEventListener("click", () => {
+        const answers = Object.fromEntries(questions.map((s) => [s.dataset.step, wizardValue(s)]));
+        const changed = again ? questions.filter((s) => { const w = before(s); return w.length && !same(wizardValue(s), w); }).map((s) => s.dataset.step) : [];
+        box.dispatchEvent(new CustomEvent("wizard-finish", { bubbles: true, detail: { answers, skipped: [...skipped], changed } }));
+      });
+      // The browser's Back button goes step to step, to the step as it was left
+      window.addEventListener("popstate", (e) => {
+        if (e.state?.wizard === id && box.isConnected) show(e.state.step, false, true);
+        else if (!e.state && at !== 0 && box.isConnected) show(0, false, true);
+      });
+      try { history.replaceState({ wizard: id, step: 0 }, ""); } catch { /* no history here */ }
+      show(0, false, true);
+    });
+  }
+  /* /part */
+
+  /* part: wizard-preview; exports: setPreview, setupPreviewPanes; setup: setupPreviewPanes */
+  /* Preview pane (28 November 2026): `.wizard-preview` holds `.wizard-preview__frame`, `.wizard-preview__strip`, `.wizard-preview__caption`
+     (a polite status) and `.wizard-preview__total`. setPreview(pane, { image: { src, alt }, lines: [text], corner, strip:
+     [{ label, seconds, kind }], caption, total }) draws it from a picture or from text and styles, never a video. An input
+     with `data-preview` (the same object as JSON) inside the same `[data-preview-scope]` as the pane fills it when it is
+     changed, and the checked choice fills it when a wizard shows a step. The caption is said only after a change. */
+  function setPreview(pane, d, said = true) {
+    const frame = pane.querySelector(".wizard-preview__frame");
+    const strip = pane.querySelector(".wizard-preview__strip");
+    const cap = pane.querySelector(".wizard-preview__caption");
+    const total = pane.querySelector(".wizard-preview__total");
+    if (frame) {
+      frame.replaceChildren();
+      const img = d.image && /^(data:image\/(png|jpeg|webp);base64,|\/|https:\/\/)/.test(d.image.src || "") ? d.image : null;
+      if (img) {
+        const i = document.createElement("img");
+        i.src = img.src;
+        i.alt = img.alt || "";
+        frame.append(i);
+      }
+      (d.lines || []).slice(0, 3).forEach((t) => { const s = document.createElement("span"); s.className = "wizard-preview__line"; s.textContent = t; frame.append(s); });
+      if (d.corner) { const c = document.createElement("span"); c.className = "wizard-preview__corner"; c.textContent = d.corner; frame.append(c); }
+    }
+    if (strip) {
+      strip.replaceChildren();
+      strip.hidden = !(d.strip || []).length;
+      (d.strip || []).slice(0, 12).forEach((p) => {
+        const li = document.createElement("li");
+        li.dataset.kind = p.kind || "";
+        li.style.flexGrow = String(Math.max(1, Math.min(60, Number(p.seconds) || 1)));
+        li.textContent = p.label;
+        strip.append(li);
+      });
+    }
+    if (total) total.textContent = d.total || "";
+    if (cap) {
+      cap.textContent = "";
+      if (said) setTimeout(() => (cap.textContent = d.caption || ""), 50); else cap.textContent = d.caption || "";
+    }
+  }
+  function setupPreviewPanes(root = document) {
+    root.querySelectorAll(".wizard-preview:not([data-ready])").forEach((pane) => {
+      pane.dataset.ready = "";
+      const scope = pane.closest("[data-preview-scope]") || pane.parentElement;
+      const use = (input, said) => {
+        try { setPreview(pane, JSON.parse(input.dataset.preview), said); } catch { /* a choice with no preview leaves the last one */ }
+      };
+      scope.addEventListener("change", (e) => { if (e.target.dataset?.preview) use(e.target, true); });
+      scope.addEventListener("wizard-step", () => {
+        const here = scope.querySelector(".wizard__step:not([hidden])");
+        const pick = here && [...here.querySelectorAll("[data-preview]")].find((c) => c.checked || c.tagName === "SELECT");
+        if (pick) use(pick, false);
+      });
+      const first = scope.querySelector("[data-preview]:checked");
+      if (first) use(first, false);
+    });
+  }
+  /* /part */
+
+  /* part: option-media; exports: setupOptionMedia; setup: setupOptionMedia */
+  /* A media card inside an option card (28 November 2026): `.option-card--media[data-kind="video"|"audio"]` is a div with
+     `.option-card__media` (a small picture, made once and kept), an input and its label, and a button
+     `[data-preview-src="address"][data-title]` that reads "Play preview" plus the title in words hidden from the eye.
+     Pressing it puts a player in the picture's place; pressing it again, or the end, puts the picture back. Nothing plays
+     until it is pressed, one plays at a time, and a file that will not play says so in words. */
+  function stopMedia(card) {
+    const media = card.querySelector(".option-card__media");
+    const player = media.querySelector("video, audio");
+    if (player) { player.pause(); player.removeAttribute("src"); player.load(); player.remove(); }
+    media.querySelectorAll("img").forEach((x) => { x.hidden = false; });
+    card.removeAttribute("data-playing");
+    const b = card.querySelector("[data-preview-src]");
+    if (b) b.firstChild.textContent = "Play preview";
+  }
+  function setupOptionMedia(root = document) {
+    root.querySelectorAll(".option-card--media:not([data-ready])").forEach((card) => {
+      card.dataset.ready = "";
+      const b = card.querySelector("[data-preview-src]");
+      if (!b) return;
+      const media = card.querySelector(".option-card__media");
+      b.addEventListener("click", () => {
+        if (card.hasAttribute("data-playing")) { stopMedia(card); return; }
+        document.querySelectorAll(".option-card--media[data-playing]").forEach(stopMedia);
+        card.querySelector(".option-card__error")?.remove();
+        const audio = card.dataset.kind === "audio";
+        const player = document.createElement(audio ? "audio" : "video");
+        player.controls = true;
+        player.preload = "none";
+        player.setAttribute("aria-label", `Preview of ${b.dataset.title || "this file"}`);
+        if (!audio) player.playsInline = true;
+        player.addEventListener("ended", () => stopMedia(card));
+        player.addEventListener("error", () => {
+          stopMedia(card);
+          const p = document.createElement("p");
+          p.className = "option-card__error";
+          p.setAttribute("role", "status");
+          p.textContent = "The preview did not play. The file may be missing or in a form this browser cannot play.";
+          card.append(p);
+        });
+        media.querySelectorAll("img").forEach((x) => { x.hidden = !audio; });
+        media.append(player);
+        player.src = b.dataset.previewSrc;
+        card.dataset.playing = "";
+        b.firstChild.textContent = "Stop preview";
+        player.play().catch(() => { /* the player's own controls stay for the person to press */ });
+      });
+    });
+  }
+  /* /part */
+
+  /* part: sentence; exports: setupSentences; setup: setupSentences */
+  /* Sentence (28 November 2026): `.sentence` holds `.sentence__text` with words and `select.sentence__select` (each named by
+     aria-label, such as "Short title clips") and `.sentence__readback` (a polite status) with a `[data-readback]` span.
+     After a change the readback says the whole sentence in plain words. It is never said when the page opens. */
+  function setupSentences(root = document) {
+    root.querySelectorAll(".sentence:not([data-ready])").forEach((box) => {
+      box.dataset.ready = "";
+      const text = box.querySelector(".sentence__text");
+      const out = box.querySelector("[data-readback]");
+      if (!text || !out) return;
+      const say = () => {
+        const parts = [...text.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : n.matches?.("select") ? n.selectedOptions[0]?.textContent.trim() : n.querySelector?.("select")?.selectedOptions[0]?.textContent.trim() || "")).join("");
+        return parts.replace(/\s+/g, " ").replace(/\s([,.])/g, "$1").trim();
+      };
+      out.textContent = say();
+      text.addEventListener("change", () => { out.textContent = ""; setTimeout(() => (out.textContent = say()), 50); });
+    });
+  }
+  /* /part */
+
+  /* part: data-list; exports: setupDataList; setup: setupDataList */
+  /* Data lists (28 November 2026): a row's `button[data-list-expand][aria-controls]` shows and hides the detail row it
+     names (`tr.list-detail[hidden]`), keeps `aria-expanded` true, and says the change in words. Without script
+     the detail rows stay hidden and the buttons are not shown (give them `hidden` in the markup). */
+  function setupDataList(root = document) {
+    root.querySelectorAll(".table--list:not([data-ready])").forEach((table) => {
+      table.dataset.ready = "";
+      const say = window.SharedComponents.kit.ownStatus(table.closest(".table-wrap") || table);
+      table.querySelectorAll("[data-list-expand]").forEach((b) => {
+        b.hidden = false;
+        b.addEventListener("click", () => {
+          const detail = document.getElementById(b.getAttribute("aria-controls"));
+          if (!detail) return;
+          const open = b.getAttribute("aria-expanded") !== "true";
+          b.setAttribute("aria-expanded", String(open));
+          detail.hidden = !open;
+          say(`${b.dataset.name || "Details"} ${open ? "shown" : "hidden"}`);
+        });
+      });
+    });
+  }
+  /* /part */
+  /* part: more-rows; exports: setupMoreRows; setup: setupMoreRows */
+  /* More rows (28 November 2026): `.more` holds a switch `input[role="switch"][data-more-switch]` and any number
+     of elements with `data-more`. They are hidden until the switch is on, the choice is kept for the session
+     (`data-key`), and the change is said in words. Without script every row shows. */
+  function setupMoreRows(root = document) {
+    root.querySelectorAll(".more:not([data-ready])").forEach((box) => {
+      box.dataset.ready = "";
+      const sw = box.querySelector("[data-more-switch]");
+      if (!sw) return;
+      const key = box.dataset.key ? `more:${box.dataset.key}` : "";
+      try { if (key && sessionStorage.getItem(key) === "on") sw.checked = true; } catch { /* kept only when the browser allows it */ }
+      const say = window.SharedComponents.kit.ownStatus(box);
+      const apply = (told) => {
+        const rows = [...box.querySelectorAll("[data-more]")];
+        rows.forEach((r) => { r.hidden = !sw.checked; });
+        sw.setAttribute("aria-controls", rows.map((r) => r.id).filter(Boolean).join(" "));
+        try { if (key) sessionStorage.setItem(key, sw.checked ? "on" : "off"); } catch { /* nothing to keep it in */ }
+        if (told) say(sw.checked ? `More settings shown: ${rows.length}` : "More settings hidden");
+      };
+      sw.addEventListener("change", () => apply(true));
+      apply(false);
+    });
+  }
+  /* /part */
+  /* part: picture-viewer; exports: setupPictureViewers; setup: setupPictureViewers */
+  /* Picture viewer (DASH-696, from the portfolio site's media viewer): a set of pictures that open larger in one
+     dialog, one at a time. Mark the set `[data-picture-set]` (its name is the value, or its aria-label), and each
+     picture as a link `a[data-picture]` whose href is the large picture and that holds the small `img` (with its alt
+     text). The caption is `data-caption` or the figure's figcaption. Without script each link just opens the picture.
+     Previous and Next sit under the picture (so they never crowd it on a phone), the count is said in words, and the
+     strip of small pictures marks the current one with aria-current. Keys: Left and Right (reversed in a right to left
+     page), Home and End. A swipe moves on touch screens. Escape or Close returns focus to the picture that opened it. */
+  function pictureDialog() {
+    if (pictureDialog.made) return pictureDialog.made;
+    const { sprite } = window.SharedComponents.kit;
+    const dlg = document.createElement("dialog");
+    dlg.className = "dialog dialog--scroll picture-viewer";
+    dlg.setAttribute("aria-labelledby", "picture-viewer-title");
+    dlg.innerHTML =
+      `<div class="panel-header"><h2 class="panel-header__title" id="picture-viewer-title"></h2>` +
+      `<button class="icon-btn" type="button" data-pv="close" aria-label="Close">${sprite("x")}</button></div>` +
+      `<div class="dialog__body picture-viewer__body"><figure class="picture-viewer__figure"><img alt="">` +
+      `<figcaption class="picture-viewer__caption"></figcaption></figure>` +
+      `<p class="picture-viewer__full"><a target="_blank" rel="noopener">Open full size (opens in a new tab)</a></p></div>` +
+      `<div class="dialog__foot picture-viewer__foot"><div class="picture-viewer__nav">` +
+      `<button class="btn" type="button" data-pv="prev">${sprite("chevron-left")}Previous</button>` +
+      `<p class="picture-viewer__count" role="status"></p>` +
+      `<button class="btn" type="button" data-pv="next">Next${sprite("chevron-right")}</button></div>` +
+      `<ul class="picture-viewer__strip" aria-label="All pictures"></ul></div>`;
+    document.body.appendChild(dlg);
+    const q = (s) => dlg.querySelector(s);
+    const img = q(".picture-viewer__figure img"), cap = q(".picture-viewer__caption"), count = q(".picture-viewer__count");
+    const strip = q(".picture-viewer__strip"), full = q(".picture-viewer__full a"), title = q("#picture-viewer-title");
+    let items = [], at = 0, opener = null;
+    const show = (n) => {
+      at = (n + items.length) % items.length;
+      const it = items[at];
+      img.hidden = false;
+      img.alt = it.alt;
+      img.src = it.src;
+      cap.textContent = it.caption;
+      cap.hidden = !it.caption;
+      full.href = it.src;
+      count.textContent = `Picture ${at + 1} of ${items.length}${it.caption ? `: ${it.caption}` : ""}`;
+      strip.querySelectorAll("button").forEach((b, k) => {
+        if (k === at) { b.setAttribute("aria-current", "true"); b.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+        else b.removeAttribute("aria-current");
+      });
+      const next = new Image();
+      next.src = items[(at + 1) % items.length].src; // the next one is ready when asked for
+    };
+    img.addEventListener("error", () => { img.hidden = true; cap.hidden = false; cap.textContent = "This picture could not be loaded."; });
+    dlg.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pv]");
+      if (b?.dataset.pv === "close") dlg.close();
+      else if (b?.dataset.pv === "prev") show(at - 1);
+      else if (b?.dataset.pv === "next") show(at + 1);
+      else if (e.target === dlg) {
+        const r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+      }
+    });
+    dlg.addEventListener("keydown", (e) => {
+      if (items.length < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
+      const rtl = getComputedStyle(dlg).direction === "rtl";
+      const step = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[e.key];
+      if (step) { e.preventDefault(); show(at + step); }
+      else if (e.key === "Home") { e.preventDefault(); show(0); }
+      else if (e.key === "End") { e.preventDefault(); show(items.length - 1); }
+    });
+    let from = null;
+    const fig = q(".picture-viewer__figure");
+    fig.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") from = e.clientX; });
+    fig.addEventListener("pointerup", (e) => {
+      if (from === null || items.length < 2) return;
+      const d = e.clientX - from;
+      from = null;
+      if (Math.abs(d) > 60) show(at + (d < 0 ? 1 : -1));
+    });
+    dlg.addEventListener("close", () => { img.removeAttribute("src"); opener?.focus(); });
+    pictureDialog.made = {
+      open(list, n, name, trigger) {
+        items = list;
+        opener = trigger;
+        title.textContent = name;
+        const many = list.length > 1;
+        dlg.querySelectorAll('[data-pv="prev"], [data-pv="next"]').forEach((b) => { b.hidden = !many; });
+        strip.hidden = !many;
+        strip.replaceChildren(...list.map((it, k) => {
+          const li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("img");
+          b.type = "button";
+          b.setAttribute("aria-label", `Picture ${k + 1}${it.caption ? `: ${it.caption}` : ""}`);
+          t.src = it.thumb; t.alt = "";
+          b.append(t);
+          b.addEventListener("click", () => show(k));
+          li.append(b);
+          return li;
+        }));
+        show(n);
+        dlg.showModal();
+        dlg.querySelector('[data-pv="close"]').focus();
+      },
+    };
+    return pictureDialog.made;
+  }
+  function setupPictureViewers(root = document) {
+    root.querySelectorAll("[data-picture-set]:not([data-ready])").forEach((set) => {
+      set.dataset.ready = "";
+      const links = [...set.querySelectorAll("a[data-picture]")];
+      const name = set.dataset.pictureSet || set.getAttribute("aria-label") || "Pictures";
+      const items = links.map((a) => {
+        const small = a.querySelector("img");
+        return {
+          src: a.href,
+          thumb: small?.currentSrc || small?.src || a.href,
+          alt: a.dataset.alt || small?.alt || "",
+          caption: (a.dataset.caption || a.closest("figure")?.querySelector("figcaption")?.textContent || "").trim(),
+        };
+      });
+      links.forEach((a, n) => a.addEventListener("click", (e) => {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; // a new tab still works
+        e.preventDefault();
+        pictureDialog().open(items, n, name, a);
+      }));
+    });
+  }
+  /* /part */
+
+  /* part: audio-trimmer; exports: setupAudioTrimmer; setup: setupAudioTrimmer */
+  /* Audio waveform trimmer (from tv-station music): keeps From/To text inputs, two range sliders, and a visual
+     waveform window in step, with polite screen-reader summary updates. */
+  function setupAudioTrimmer(root = document) {
+    root.querySelectorAll("[data-audio-trimmer]:not([data-ready])").forEach((box) => {
+      box.dataset.ready = "";
+      const total = Math.max(4, Number(box.dataset.duration || 45));
+      const fromRange = box.querySelector("[data-trim-from-range]");
+      const toRange = box.querySelector("[data-trim-to-range]");
+      const fromText = box.querySelector("[data-trim-from]");
+      const toText = box.querySelector("[data-trim-to]");
+      const win = box.querySelector(".waveform__window");
+      const out = box.querySelector("[data-trim-summary]");
+      const say = (text) => { if (out) out.textContent = text; };
+      const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+      const sync = (source) => {
+        let a = Number(fromRange?.value ?? 0);
+        let b = Number(toRange?.value ?? Math.min(10, total));
+        if (source === "from" && a > b - 2) b = Math.min(total, a + 2);
+        if (source === "to" && b < a + 2) a = Math.max(0, b - 2);
+        if (fromRange) fromRange.value = String(a);
+        if (toRange) toRange.value = String(b);
+        if (fromText) fromText.value = fmt(a);
+        if (toText) toText.value = fmt(b);
+        if (win) {
+          win.style.insetInlineStart = `${(a / total) * 100}%`;
+          win.style.inlineSize = `${Math.max(2, ((b - a) / total) * 100)}%`;
+        }
+        if (out) out.textContent = `Selected clip: ${fmt(a)} to ${fmt(b)} (${b - a} seconds of ${fmt(total)}).`;
+      };
+      fromRange?.addEventListener("input", () => sync("from"));
+      toRange?.addEventListener("input", () => sync("to"));
+      // The plain-text fallback: type 0:05 or 5 (seconds) in the box and the sliders and the window follow.
+      const parse = (text) => {
+        const m = /^\s*(?:(\d+):)?(\d{1,2})\s*$/.exec(text);
+        return m ? Number(m[1] || 0) * 60 + Number(m[2]) : NaN;
+      };
+      [[fromText, fromRange, "from"], [toText, toRange, "to"]].forEach(([text, range, side]) => text?.addEventListener("change", () => {
+        const sec = parse(text.value);
+        if (!range) return;
+        if (Number.isNaN(sec) || sec < 0 || sec > total) { sync(side === "from" ? "to" : "from"); say(`Enter a time from 0:00 to ${fmt(total)}, such as 0:05.`); return; }
+        range.value = String(sec);
+        sync(side);
+      }));
+      sync();
+    });
+  }
+  /* /part */
+
+  /* part: schedule-grid; exports: setupScheduleGrid; setup: setupScheduleGrid */
+  /* Week/day schedule grid: arrow-key navigation across cells and keyboard pick-up / place-down without mouse drag. */
+  const toTdOf = (el) => el.closest("td");
+  function setupScheduleGrid(root = document) {
+    root.querySelectorAll(".schedule-grid-wrap:not([data-ready])").forEach((wrap) => {
+      wrap.dataset.ready = "";
+      const table = wrap.querySelector(".schedule-grid");
+      if (!table) return;
+      const status = window.SharedComponents.kit.ownStatus(wrap);
+      let picked = null;
+      const labelCells = () => {
+        const title = picked?.querySelector(".schedule-slot__title")?.textContent?.trim();
+        wrap.querySelectorAll(".schedule-cell").forEach((cell) => {
+          const where = cell.closest("td")?.dataset.slotLabel || "";
+          cell.dataset.emptyLabel ??= cell.getAttribute("aria-label") || `${where}, empty`;
+          cell.setAttribute("aria-label", title ? `Place ${title} on ${where}` : cell.dataset.emptyLabel);
+        });
+      };
+      const clearPick = (announce = false) => {
+        if (!picked) return;
+        const back = picked;
+        picked.classList.remove("is-picked");
+        picked.setAttribute("aria-pressed", "false");
+        picked = null;
+        wrap.classList.remove("is-picking");
+        labelCells();
+        if (announce) { status("Placement cancelled."); back.focus(); }
+      };
+      wrap.addEventListener("click", (e) => {
+        const slot = e.target.closest(".schedule-slot");
+        const fromTray = (el) => el && el.closest(".schedule-tray");
+        if (slot) {
+          if (picked === slot) { clearPick(true); return; }
+          clearPick(false);
+          picked = slot;
+          slot.classList.add("is-picked");
+          slot.setAttribute("aria-pressed", "true");
+          wrap.classList.add("is-picking");
+          labelCells();
+          const title = slot.querySelector(".schedule-slot__title")?.textContent?.trim() || "Slot";
+          status(`Picked up ${title}. Choose an empty time to place it, or press Escape to cancel.`);
+          return;
+        }
+        const cell = e.target.closest(".schedule-cell");
+        if (cell && picked) {
+          const fromTd = picked.closest("td") || toTdOf(cell);
+          const toTd = cell.closest("td");
+          if (toTd) {
+            const title = picked.querySelector(".schedule-slot__title")?.textContent?.trim() || "Slot";
+            
+            const placed = picked;
+            toTd.replaceChildren(fromTray(placed) ? placed.cloneNode(true) : placed);
+            const landed = toTd.firstElementChild;
+            landed.classList.remove("is-picked");
+            landed.setAttribute("aria-pressed", "false");
+            if (!fromTray(placed)) {
+              const empty = document.createElement("button");
+              empty.type = "button";
+              empty.className = "schedule-cell";
+              empty.textContent = "Empty";
+              empty.setAttribute("aria-label", `${fromTd.dataset.slotLabel || "Empty time"}, empty`);
+              fromTd.replaceChildren(empty);
+            }
+            clearPick(false);
+            labelCells();
+            landed.focus();
+            status(`Placed ${title} on ${toTd.dataset.slotLabel || "the new time"}.`);
+          }
+        }
+      });
+      wrap.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && picked) { e.preventDefault(); clearPick(true); return; }
+        if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+        const td = document.activeElement?.closest("td");
+        const tr = td?.parentElement;
+        if (!td || !tr) return;
+        const rows = [...table.querySelectorAll("tbody tr")];
+        const r = rows.indexOf(tr);
+        const cells = [...tr.querySelectorAll("td")];
+        const c = cells.indexOf(td);
+        const nr = e.key === "ArrowUp" ? r - 1 : e.key === "ArrowDown" ? r + 1 : r;
+        const nc = e.key === "ArrowLeft" ? c - 1 : e.key === "ArrowRight" ? c + 1 : c;
+        const nextTd = rows[nr]?.querySelectorAll("td")[nc];
+        const target = nextTd?.querySelector("button, a, [tabindex]");
+        if (target) {
+          e.preventDefault();
+          target.focus();
+        }
+      });
+    });
+  }
+  /* /part */
+
+  /* part: break-board; exports: setupBreakBoard; setup: setupBreakBoard */
+  /* Break-plan column board: accessible move up, move down, move to column and remove controls (from tv-station breaks). */
+  function setupBreakBoard(root = document) {
+    root.querySelectorAll("[data-break-board]:not([data-ready])").forEach((board) => {
+      board.dataset.ready = "";
+      const status = window.SharedComponents.kit.ownStatus(board);
+      const bar = board.querySelector(".break-timeline"), legend = board.querySelector(".break-timeline__legend");
+      // Each button is named for its item (Move earlier, Short title clip), so voice control never meets two the same.
+      const sync = () => {
+        const items = [...board.querySelectorAll(".break-item")];
+        const secs = (li) => Math.max(1, Number(li.dataset.seconds || 10));
+        const total = items.reduce((sum, li) => sum + secs(li), 0) || 1;
+        items.forEach((li) => {
+          const name = li.querySelector(".break-item__grab")?.textContent?.trim() || "item";
+          li.querySelectorAll("[data-break-act]").forEach((b) => {
+            b.dataset.words ??= b.textContent.trim();
+            b.setAttribute("aria-label", `${b.dataset.words}: ${name}`);
+          });
+          const list = li.parentElement;
+          li.querySelector('[data-break-act="up"]')?.toggleAttribute("aria-disabled", li === list.firstElementChild);
+          li.querySelector('[data-break-act="down"]')?.toggleAttribute("aria-disabled", li === list.lastElementChild);
+        });
+        bar?.replaceChildren(...items.map((li) => {
+          const seg = document.createElement("div");
+          seg.className = "break-timeline__segment";
+          seg.dataset.kind = li.dataset.kind || "bumper";
+          seg.style.width = `${(secs(li) / total) * 100}%`;
+          return seg;
+        }));
+        legend?.replaceChildren(...items.map((li) => {
+          const entry = document.createElement("li");
+          entry.textContent = `${li.querySelector(".break-item__grab")?.textContent?.trim()} (${secs(li)} seconds)`;
+          return entry;
+        }));
+      };
+      sync();
+      board.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-break-act]");
+        if (!btn) return;
+        const item = btn.closest(".break-item");
+        const list = item?.parentElement;
+        if (!item || !list) return;
+        const name = item.querySelector(".break-item__grab")?.textContent?.trim() || "Item";
+        const keep = item.nextElementSibling || item.previousElementSibling;
+        const act = btn.dataset.breakAct;
+        if (act === "up" && item.previousElementSibling) {
+          list.insertBefore(item, item.previousElementSibling);
+          btn.focus();
+          sync();
+          status(`Moved ${name} earlier`);
+        } else if (act === "down" && item.nextElementSibling) {
+          list.insertBefore(item.nextElementSibling, item);
+          btn.focus();
+          sync();
+          status(`Moved ${name} later`);
+        } else if (act === "remove") {
+          item.remove();
+          sync();
+          (keep?.querySelector("button") || board.querySelector("button"))?.focus();
+          status(`Removed ${name}`);
+        }
+      });
+    });
+  }
+  /* /part */
+
+  /* part: broadcast-studio; needs: settings-patterns; exports: setupBroadcast; setup: setupBroadcast */
+  /* Broadcast and studio parts (DASH-699): preview stage, colour field contrast, workspace side tree
+     and media intake. (The schedule grid, break board and audio trimmer are their own parts.) Each box is set up once (data-ready) and speaks through its own
+     role="status" region, so a screen reader hears every change. LIBRARY.md, Broadcast and studio, has the rules. */
+  function setupBroadcast(root = document) {
+    const hexToRgb = (hex) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+      return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null;
+    };
+    const toHex = (rgb) => "#" + rgb.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("");
+    const luminance = (rgb) => {
+      const [r, g, b] = rgb.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratioOf = (a, b) => {
+      const x = hexToRgb(a), y = hexToRgb(b);
+      if (!x || !y) return 1;
+      const l1 = luminance(x), l2 = luminance(y);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    const nudge = (fg, bg, target) => {
+      const f = hexToRgb(fg), toWhite = luminance(hexToRgb(bg)) < 0.35;
+      for (let step = 1; step <= 40; step++) {
+        const hex = toHex(f.map((c) => (toWhite ? c + (255 - c) * (step / 40) : c * (1 - step / 40))));
+        if (ratioOf(hex, bg) >= target) return hex;
+      }
+      return toWhite ? "#ffffff" : "#000000";
+    };
+    const talk = (box, selector) => (text) => { const r = box.querySelector(selector); if (r) r.textContent = text; };
+
+    root.querySelectorAll(".preview-stage").forEach((stage) => {
+      if (stage.dataset.ready) return;
+      stage.dataset.ready = "1";
+      const say = talk(stage, ".preview-stage__status");
+      const corners = [...stage.querySelectorAll(".preview-stage__corner")];
+      corners.forEach((btn) => btn.addEventListener("click", () => {
+        corners.forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+        stage.dataset.logoCorner = btn.dataset.corner;
+        say(`Logo placed at ${btn.dataset.corner.replace("-", " ")}.`);
+      }));
+      const moments = [...stage.querySelectorAll(".preview-stage__moments [aria-pressed]")];
+      moments.forEach((btn) => btn.addEventListener("click", () => {
+        moments.forEach((m) => m.setAttribute("aria-pressed", String(m === btn)));
+        stage.dataset.moment = btn.dataset.moment || "";
+        say(`Preview showing ${btn.textContent.trim().toLowerCase()}.`);
+      }));
+      const pause = stage.querySelector("[data-preview-pause]");
+      pause?.addEventListener("click", () => {
+        const paused = stage.classList.toggle("is-paused");
+        pause.setAttribute("aria-pressed", String(paused));
+        pause.textContent = paused ? "Play motion" : "Pause motion";
+        say(paused ? "Preview motion paused." : "Preview motion playing.");
+      });
+      stage.querySelector("[data-preview-replay]")?.addEventListener("click", () => {
+        stage.classList.remove("is-replaying");
+        void stage.offsetWidth;
+        stage.classList.add("is-replaying");
+        say(window.SharedComponents.motionStill() ? "Reduced motion is on. Replaying once." : "Replaying the preview once.");
+        setTimeout(() => stage.classList.remove("is-replaying"), 1700);
+      });
+    });
+
+    root.querySelectorAll(".colour-field").forEach((box) => {
+      if (box.dataset.ready) return;
+      const swatch = box.querySelector('input[type="color"]'), hex = box.querySelector(".colour-field__hex");
+      if (!swatch || !hex) return;
+      box.dataset.ready = "1";
+      const readout = box.querySelector("[data-contrast-result]"), fix = box.querySelector(".colour-field__fix");
+      const against = box.dataset.contrastAgainst || "#ffffff", min = parseFloat(box.dataset.contrastMin || "4.5");
+      const show = (value) => {
+        const rgb = hexToRgb(value);
+        if (!rgb) { hex.value = swatch.value; return; }
+        const colour = toHex(rgb), ratio = ratioOf(colour, against), ok = ratio >= min;
+        swatch.value = hex.value = colour;
+        if (readout) { readout.dataset.tone = ok ? "success" : "danger"; readout.textContent = `${ratio.toFixed(1)}:1 ${ok ? "Passes AA" : "Too low"}`; }
+        if (fix) fix.hidden = ok;
+      };
+      swatch.addEventListener("input", () => show(swatch.value));
+      hex.addEventListener("change", () => show(hex.value));
+      fix?.addEventListener("click", () => { show(nudge(swatch.value, against, min)); swatch.focus(); });
+      show(swatch.value);
+    });
+
+    root.querySelectorAll(".side-tree--workspace").forEach((nav) => {
+      if (nav.dataset.workspaceReady) return; // data-ready is taken by setupSideTrees
+      nav.dataset.workspaceReady = "1";
+      nav.querySelectorAll(".side-tree__branch-btn[aria-controls]").forEach((btn) => {
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!panel) return;
+        panel.hidden = btn.getAttribute("aria-expanded") !== "true";
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        });
+      });
+    });
+
+    root.querySelectorAll(".media-intake").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const zone = box.querySelector(".media-intake__dropzone"), input = box.querySelector('input[type="file"]');
+      const say = talk(box, ".media-intake__status");
+      const report = (files) => { if (files?.length) say(files.length === 1 ? `Added 1 file: ${files[0].name}.` : `Added ${files.length} files.`); };
+      box.querySelector("[data-media-choose]")?.addEventListener("click", () => input?.click());
+      input?.addEventListener("change", () => report(input.files));
+      if (!zone) return;
+      ["dragenter", "dragover"].forEach((name) => zone.addEventListener(name, (e) => { e.preventDefault(); zone.classList.add("is-dragover"); }));
+      ["dragleave", "drop"].forEach((name) => zone.addEventListener(name, (e) => { e.preventDefault(); zone.classList.remove("is-dragover"); }));
+      zone.addEventListener("drop", (e) => report(e.dataTransfer?.files));
+    });
+  }
+  /* /part */
+
+  /* part: settings-patterns; exports: setupSettingsPatterns; setup: setupSettingsPatterns */
+  /* Settings patterns (DASH-701). One Reset for every field that inherits, a level that hides until it is needed, a
+     sticky result preview and a workspace of task-named sections. Each box is set up once (data-ready) and speaks
+     through its own role="status" region. The undo after a Reset uses the toast (or, with data-undo="status", a
+     status line). LIBRARY.md, Settings patterns, has the rules. */
+  function setupSettingsPatterns(root = document) {
+    const tell = (box, selector) => (text) => { const r = box.querySelector(selector); if (r) r.textContent = text; };
+    const read = (f) => (f.type === "checkbox" ? String(f.checked) : f.value);
+    const write = (f, v) => { if (f.type === "checkbox") f.checked = v === "true"; else f.value = v; f.dispatchEvent(new Event("change", { bubbles: true })); };
+    const shown = (f) => (f.tagName === "SELECT" ? f.selectedOptions[0]?.textContent.trim() : f.type === "checkbox" ? (f.checked ? "on" : "off") : f.value);
+
+    // Inherit row: data-inherited-label ("Pack default"), data-inherited-origin (default, group), data-default-value,
+    // and optionally data-override-label ("Channel override") so editing the field marks it as an override.
+    root.querySelectorAll(".inherit-row[data-inherited-label]").forEach((row) => {
+      if (row.dataset.ready) return;
+      row.dataset.ready = "1";
+      const reset = row.querySelector(".inherit-reset"), chip = row.querySelector(".chip");
+      const label = row.querySelector("label[for]");
+      const field = document.getElementById(row.dataset.field || label?.htmlFor || "");
+      const name = row.dataset.fieldName || label?.textContent.trim().toLowerCase() || "field";
+      const say = tell(row.parentElement, ".inherit-status");
+      if (reset && !reset.querySelector(".visually-hidden")) { // the name always holds the field name
+        const hidden = document.createElement("span");
+        hidden.className = "visually-hidden";
+        hidden.textContent = ` ${name}`;
+        reset.append(hidden);
+      }
+      const mark = (origin, text) => {
+        row.dataset.origin = origin;
+        if (chip) { chip.dataset.origin = origin; chip.removeAttribute("data-tone"); chip.textContent = text; }
+        if (reset) reset.hidden = origin !== "override";
+      };
+      const undoBox = row.parentElement.querySelector(".inherit-undo");
+      field?.addEventListener("input", () => {
+        if (row.dataset.origin === "override" || !row.dataset.overrideLabel) return;
+        mark("override", row.dataset.overrideLabel);
+        say(`${name} now overrides the ${row.dataset.inheritedLabel.toLowerCase()}.`);
+      });
+      reset?.addEventListener("click", () => {
+        const before = field ? read(field) : "", beforeText = chip?.textContent || "";
+        if (field && row.dataset.defaultValue !== undefined) write(field, row.dataset.defaultValue);
+        mark(row.dataset.inheritedOrigin || "default", row.dataset.inheritedLabel);
+        field?.focus();
+        say(`Reset ${name} to ${row.dataset.inheritedLabel.toLowerCase()}.`);
+        if (row.dataset.undo === "off" || !field) return;
+        const undo = () => {
+          write(field, before);
+          mark("override", beforeText);
+          say(`Restored ${name}.`);
+          setTimeout(() => field.focus());
+          if (undoBox) undoBox.hidden = true;
+        };
+        const message = `Reset ${name} to ${row.dataset.inheritedLabel.toLowerCase()}`;
+        if (row.dataset.undo === "status" && undoBox) {
+          undoBox.hidden = false;
+          undoBox.replaceChildren(message + ". ");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn--quiet";
+          btn.textContent = `Undo reset of ${name}`;
+          btn.addEventListener("click", undo);
+          undoBox.append(btn);
+        } else toast(message, { tone: "info", action: { label: "Undo", run: undo } });
+      });
+    });
+
+    // Level that hides until needed: data-level-count on a box, data-level-min="2" on the parts that need two or more,
+    // data-label-one and data-label-many on words that change with the count. A control with data-level-source sets it.
+    root.querySelectorAll("[data-level-count]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const say = tell(box, ".settings-levels__status");
+      const apply = (count, announce) => {
+        box.dataset.levelCount = String(count);
+        box.querySelectorAll("[data-level-min]").forEach((el) => { el.hidden = count < Number(el.dataset.levelMin); });
+        box.querySelectorAll("[data-label-one]").forEach((el) => { if (el.dataset.origin !== "override") el.textContent = count > 1 ? el.dataset.labelMany : el.dataset.labelOne; });
+        box.querySelectorAll("[data-inherited-label-one]").forEach((row) => {
+          row.dataset.inheritedLabel = count > 1 ? row.dataset.inheritedLabelMany : row.dataset.inheritedLabelOne;
+          row.dataset.inheritedOrigin = count > 1 ? "group" : "default";
+          const chip = row.querySelector(".chip");
+          if (chip && row.dataset.origin !== "override") chip.dataset.origin = row.dataset.inheritedOrigin;
+        });
+        if (announce) say(count > 1 ? `${count} in use. The extra level is shown.` : "Only one in use. The extra level is hidden.");
+      };
+      const source = box.querySelector("[data-level-source]");
+      source?.addEventListener("change", () => apply(Number(source.value) || 1, true));
+      apply(Number(source?.value || box.dataset.levelCount) || 1, false);
+    });
+
+    // Sticky preview: data-preview-text="slot" fills [data-preview-slot="slot"]; data-preview-set="size" sets data-size on the preview body.
+    root.querySelectorAll(".settings-layout").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const body = box.querySelector(".settings-preview__body"), say = tell(box, ".settings-preview__status");
+      const send = (c) => {
+        if (c.dataset.previewText) box.querySelectorAll(`[data-preview-slot="${c.dataset.previewText}"]`).forEach((el) => { el.textContent = c.value || el.dataset.empty || ""; });
+        if (c.dataset.previewSet && body) body.dataset[c.dataset.previewSet] = read(c);
+      };
+      box.querySelectorAll("[data-preview-text], [data-preview-set]").forEach(send);
+      let timer;
+      const onChange = (e) => {
+        const c = e.target.closest?.("[data-preview-text], [data-preview-set]");
+        if (!c) return;
+        send(c);
+        clearTimeout(timer);
+        timer = setTimeout(() => say(`Preview updated: ${document.querySelector(`label[for="${c.id}"]`)?.textContent.trim() || "a setting"} is now ${shown(c)}.`), 500);
+      };
+      box.addEventListener("input", onChange);
+      box.addEventListener("change", onChange);
+    });
+
+    // Workspace: task-named sections. The tree folds into a Sections button on a narrow page.
+    root.querySelectorAll(".settings-workspace").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const leaves = [...box.querySelectorAll(".side-tree__leaf[data-section]")];
+      const panels = leaves.map((l) => document.getElementById(l.dataset.section));
+      panels.forEach((p) => { if (p) p.tabIndex = -1; });
+      leaves.forEach((leaf, i) => leaf.addEventListener("click", (e) => {
+        e.preventDefault();
+        leaves.forEach((l, j) => { if (j === i) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current"); if (panels[j]) panels[j].hidden = j !== i; });
+        panels[i]?.focus();
+      }));
+      const menu = box.querySelector(".settings-workspace__menu"), wide = window.matchMedia("(min-width: 52rem)");
+      if (menu) { const fit = () => { menu.open = wide.matches; }; fit(); wide.addEventListener("change", fit); }
+    });
+  }
+  /* /part */
+
   // Parts loaded as their own files (see the note above) add their set-up here; setup() runs them with the rest.
   const partSetups = { first: [], last: [] };
   function addSetup(run, first = false) {
@@ -2275,6 +3384,7 @@
     setupFolds(root);
     setupToggles(root);
     setupCopy(root);
+    setupHistoryBack(root);
     setupSearch(root);
     setupHeaderFit(root);
     setupDisplay(root);
@@ -2283,6 +3393,13 @@
     setupSideTrees(root);
     setupSolvers(root);
     setupTabs(root); // part
+    setupWizards(root); // part
+    setupPreviewPanes(root); // part
+    setupOptionMedia(root); // part
+    setupSentences(root); // part
+    setupMoreRows(root); // part
+    setupPictureViewers(root); // part
+    setupDataList(root); // part
     setupComboboxes(root); // part
     setupCharts(root); // part
     setupErrorSummaries(root); // part
@@ -2293,6 +3410,11 @@
     setupAlerts(root); // part
     setupTooltips(root);
     setupCommandPalette(root); // part
+    setupAudioTrimmer(root); // part
+    setupScheduleGrid(root); // part
+    setupBreakBoard(root); // part
+    setupBroadcast(root); // part
+    setupSettingsPatterns(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -2318,10 +3440,16 @@
   }
   window.SharedComponents = { setup, applyTheme, creepProgress, setupHeaderFit, fitHeader, motionStill,
     setupSideTrees, setupSolvers, setupSearch, setupSearchIcons, setupSortables, openLayer, toast, savedNote,
-    copyText, azLetter, azJump, azGo, loadMore, pageBanner, setupTooltips, say, addSetup, 
-    kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus } };
+    copyText, setupHistoryBack, azLetter, azJump, azGo, loadMore, pageBanner, setupTooltips, say, addSetup, 
+    kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus, notice } };
+  Object.assign(window.SharedComponents, { wait }); // the waiting mark builder
+  Object.assign(window.SharedComponents, { notice }); // the notice builder
+  Object.assign(window.SharedComponents, { plural, clock, num }); // counts and clock times in words
+  Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part
-    setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette }); // part
+    setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
+    setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
+    setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");

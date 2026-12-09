@@ -188,7 +188,7 @@
   :where(.menu [role^="menuitem"], .rail a, .rail__search, .rail__feedback, .menu-tabs a, .top-links a, .side-tree summary,
          .side-tree li a, .side-tree__home, .phone-menu__section > button, .phone-menu a, .folder-list [role="option"],
          .folder-place):hover {
-    background-color: var(--color-hover);
+    background-color: var(--list-hover-bg);
     box-shadow: inset 0 0 0 1px var(--color-hover-edge);
   }
   /* Focus not obscured (WCAG 2.2, 2.4.11): the sticky header and save bar never cover what has focus or
@@ -210,6 +210,23 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* Error page (DASH-697): the page a person lands on when an address is missing, refused or broken. */
+  .error-page {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 40rem;
+    margin: var(--space-10) auto;
+    padding-inline: var(--space-4);
+  }
+  .error-page__code {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .error-page h1,
+  .error-page h2,
+  .error-page h3 { margin: 0; }
+  .error-page p { margin: 0; }
   .skip-link {
     position: absolute;
     left: var(--space-4);
@@ -348,6 +365,37 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
+  /* Every 2nd level menu row (.site-header__tabs) condenses the same way; the 1st level row is not changed (owner, 26 November 2026, from the plug-in tabs): when the names do not fit
+     (SharedComponents.fitHeader measures it, so large text, wider spacing and translations are handled) the row shows
+     icons only, each tab 44px wide, and the current tab and the tab with focus keep their name beside the icon. When even
+     that is too wide the row scrolls sideways; a fade on the edge with more tabs beyond it says so (.can-scroll-start and
+     .can-scroll-end, set by SharedComponents.fitHeader, because a style attribute is not allowed). The bar under the
+     current tab, its name and the focus ring carry the state without colour. */
+  .site-header__tabs .menu-tabs.is-compact a {
+    flex: none;
+    min-width: var(--control-h);
+    justify-content: center;
+    padding-inline: calc((var(--control-h) - 18px) / 2);
+  }
+  .site-header__tabs .menu-tabs.is-compact a[aria-current="page"],
+  .site-header__tabs .menu-tabs.is-compact a:focus-visible {
+    padding-inline: var(--space-4);
+  }
+  .site-header__tabs .menu-tabs.is-compact a[aria-current="page"] .menu-tabs__label,
+  .site-header__tabs .menu-tabs.is-compact a:focus-visible .menu-tabs__label {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: min(14rem, calc(100vw - 7rem));
+    overflow: hidden;
+    clip-path: none;
+    text-overflow: ellipsis;
+  }
+  .site-header__tabs .menu-tabs:is(.can-scroll-start, .can-scroll-end) {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0), #000 calc(100% - var(--fade-end, 0)), transparent);
+  }
+  .site-header__tabs .menu-tabs.can-scroll-start { --fade-start: 28px; }
+  .site-header__tabs .menu-tabs.can-scroll-end { --fade-end: 28px; }
   /* When even the icons do not fit (large text, wider spacing, a long server name), the header gives way in steps
      instead of cutting items off or squeezing the search box (DASH-437). SharedComponents.setupHeaderFit measures the
      header and adds one class at a time to .site-header until everything fits:
@@ -515,8 +563,8 @@
     align-items: center;
     justify-content: flex-end;
     gap: var(--space-1);
-    min-height: 44px;
-    min-width: 44px;
+    min-height: var(--control-h);
+    min-width: var(--control-h);
     padding: var(--space-1) var(--space-2) var(--space-2);
     color: var(--color-text-muted);
     font-size: var(--text-xs);
@@ -819,6 +867,7 @@
     border: 1px solid var(--color-border);
     overflow: hidden;
   }
+  /* part: extras; css-only: yes */
   .split-btn > button {
     display: inline-flex;
     align-items: center;
@@ -838,6 +887,7 @@
   .split-btn > button:hover {
     background: var(--color-control-active);
   }
+  /* /part */
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -914,15 +964,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
     width: var(--control-h);
     height: var(--control-h);
     border: 1px solid transparent;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--color-text-muted);
+    font: inherit;
+    font-weight: var(--weight-strong);
+    cursor: pointer;
   }
   .copy-btn:hover {
     border-color: var(--color-border);
+    background: var(--color-hover);
     color: var(--color-text);
+  }
+  /* The page behind an open slide-out or dialog does not scroll (components.js adds the class and makes the rest inert). */
+  body.is-layer-open {
+    overflow: hidden;
   }
 
   /* 4. Inputs --------------------------------------------------------------------------------- */
@@ -1108,12 +1169,12 @@
   .search-field:has(> .search-field__btn) .input {
     flex: 1;
     min-width: 0;
-    padding-inline-end: 44px;
+    padding-inline-end: var(--control-h);
   }
   .search-field__btn {
     position: absolute;
     inset: 0 0 0 auto;
-    width: 44px;
+    width: var(--control-h);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1333,6 +1394,7 @@
     gap: var(--space-2);
     font-size: var(--text-sm);
   }
+  /* part: extras; css-only: yes */
   .applied__item {
     display: inline-flex;
     align-items: center;
@@ -1350,6 +1412,7 @@
     border: 0;
     background: transparent;
   }
+  /* /part */
 
   /* 5. Content -------------------------------------------------------------------------------- */
 
@@ -1700,7 +1763,7 @@
     box-shadow: var(--shadow-card);
   }
   /* A cover in a card or row raises its border on hover, as a card does. */
-  :is(.media-card, .book-row):hover .cover {
+  .media-card:hover .cover {
     border-color: var(--color-border);
   }
   .cover img {
@@ -1949,7 +2012,7 @@
     cursor: pointer;
   }
   .row--opens:hover {
-    background: var(--color-control-active);
+    background: var(--list-hover-bg);
   }
   .row--opens .row__title button,
   .row--opens .row__title a {
@@ -1982,6 +2045,11 @@
     border: 1px solid var(--color-divider);
     background: var(--color-surface);
     box-shadow: var(--shadow-card);
+  }
+  /* A table that scrolls sideways can take focus (so a keyboard can scroll it): it shows the ring. */
+  .table-wrap:focus-visible {
+    outline: var(--focus-w) solid var(--color-focus);
+    outline-offset: 2px;
   }
   .table {
     width: 100%;
@@ -2016,16 +2084,46 @@
   .table--middle tbody th {
     vertical-align: middle;
   }
+  /* Sort heading (owner, DASH-700, option 2): a real button with a 36px target that does not grow the heading row.
+     Its padding is cancelled by negative margins, so the words sit exactly on the cells' edge; a number column
+     (th.numeric) is reversed, so the words keep the right edge and the arrow sits on their left. The arrow slot is
+     always there (dim, full strength on the sorted column), so nothing moves when the sort changes. Markup: one
+     icon in the button, aria-sort="none" on a sortable heading that is not sorted, class "numeric" on a number column. */
   .table th[aria-sort] button {
     display: inline-flex;
-    gap: var(--space-1);
-    padding: 0;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 36px;
+    padding: var(--space-2) var(--space-3);
+    margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
     border: 0;
+    border-radius: var(--radius-sm);
     background: none;
+    color: inherit;
+    font: inherit;
     font-weight: inherit;
+    cursor: pointer;
+    vertical-align: top;
+  }
+  .table th.numeric button {
+    flex-direction: row-reverse;
+  }
+  .table th[aria-sort] button svg {
+    flex: none;
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+    color: var(--color-text-muted);
+  }
+  .table th[aria-sort="ascending"] button svg,
+  .table th[aria-sort="descending"] button svg {
+    color: var(--color-text);
+  }
+  .table th[aria-sort] button:hover {
+    background: var(--color-hover);
+    color: var(--color-text);
   }
   .table tbody tr:hover {
-    background: var(--color-hover);
+    background: var(--list-hover-bg);
   }
   .table .numeric {
     text-align: right;
@@ -2049,7 +2147,7 @@
     width: 11rem;
   }
   .table--fixed .col-state {
-    width: 13rem;
+    width: 12rem;
   }
   .table--fixed .col-number {
     width: 7rem;
@@ -2074,6 +2172,17 @@
   .notice__body {
     display: grid;
     gap: var(--space-1);
+  }
+  /* On a phone the third column (buttons, a link) would take the room and squeeze the words to a letter a line, so what comes
+     after the words goes on its own row under them (Starboard, DASH-602). */
+  @media (max-width: 600px) {
+    .notice {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .notice > :nth-child(n+3) {
+      grid-column: 2;
+      justify-self: start;
+    }
   }
   .notice__title {
     font-weight: var(--weight-heading);
@@ -2291,6 +2400,7 @@
     background: transparent;
     color: var(--color-text-muted);
   }
+  /* part: extras; css-only: yes */
   .help__text {
     position: absolute;
     left: 0;
@@ -2303,6 +2413,7 @@
     box-shadow: var(--shadow-raised);
     font-size: var(--text-sm);
   }
+  /* /part */
   /* Disclosure (accordion): a <details> with a 44px summary and a chevron that turns. */
   .disclosure {
     border: 1px solid var(--color-divider);
@@ -2813,368 +2924,11 @@
     color: var(--color-text-muted);
     font-size: var(--text-xs);
   }
-  /* Cover card (UX-42, 2 November 2026): a media card whose cover and title open the book's Summary,
-     with a column of 44px actions down the cover's right edge (Details, Ebook, Audiobook, Add to a
-     list, More). The person chooses the layout in Settings, saved with their account:
-       data-actions="on" (the default): the column covers the right edge of the art and shows on
-         hover and keyboard focus, and always on touch screens;
-       data-actions="beside": the column sits beside the art and is always shown.
-     Markup: li.media-card.cover-card[data-actions]
-               > button.cover-card__open   named "<title>, details"; it stretches over the whole card,
-                                           so the cover and the title open the Summary
-               > .cover-card__art          the .cover (or the app's own cover) and .cover-actions
-               > .media-card__title, .media-card__meta, then .cover-card__status for progress.
-     A format already in the library has .cover-actions__tick on its icon and "in library" in its
-     name, so the status is never colour alone. */
-  .cover-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cover-card > .cover-card__open,
-  .cover-card > .cover-card__art {
-    grid-area: 1 / 1;
-  }
-  .cover-card__open {
-    align-self: stretch;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-  .cover-card__open::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-  .cover-card__open:focus-visible {
-    outline: none;
-  }
-  .cover-card__art {
-    position: relative;
-    min-width: 0;
-  }
-  .cover-card__art > :first-child {
-    width: 100%;
-  }
-  .media-card.cover-card:focus-within .cover {
-    outline: none;
-  }
-  /* Beside the art, the cover and its column read as one tile: the cover's right corners are square. */
-  .cover-card[data-actions="beside"] .cover-card__art > .cover {
-    border-right-width: 0;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-  .cover-card:has(> .cover-card__open:focus-visible) .cover-card__art > :first-child {
-    outline: var(--focus-w) solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .cover-card:has(> .cover-card__open:hover) .media-card__title {
-    text-decoration: underline;
-  }
-  /* The column is exactly the height of the cover, whatever its shape or size (TheMightyTRexUK, 2 November
-     2026): top and bottom edges match the art. Its 44px targets spread down the cover; on a cover
-     shorter than five targets (a small or square cover) they share the height evenly instead of
-     running past the bottom edge. Keep covers at least 120px tall so each target stays 24px or more. */
-  .cover-actions {
-    position: absolute;
-    z-index: 2;
-    /* Inside the cover's own 1px border and 6px corner, so the column is never square over a rounded edge. */
-    top: 1px;
-    right: 1px;
-    bottom: 1px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--color-surface-raised);
-    border-left: 1px solid var(--color-divider);
-    border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
-    box-shadow: var(--shadow-raised);
-    opacity: 0;
-    transform: translateX(8px);
-    pointer-events: none;
-    transition:
-      opacity var(--motion-fast),
-      transform var(--motion-fast);
-  }
-  .cover-card:hover .cover-actions,
-  .cover-card:focus-within .cover-actions,
-  .cover-actions:has([aria-expanded="true"]) {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  @media (pointer: coarse) {
-    .cover-actions {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-    }
-  }
-  .cover-actions:not(.cover-actions--row) > .cover-actions__btn {
-    flex: 0 1 var(--control-h);
-    min-height: 0;
-  }
-  /* Beside the art: the column takes the cover's height (size containment stops its own five
-     targets from making the row taller than the cover). */
-  .cover-card[data-actions="beside"] .cover-card__art {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--control-h);
-    align-items: start;
-  }
-  .cover-card[data-actions="beside"] .cover-actions {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    align-self: stretch;
-    contain: size;
-    border: 1px solid var(--color-divider);
-    border-left: 0;
-    border-radius: 0 var(--radius) var(--radius) 0;
-    box-shadow: none;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .cover-actions__btn {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: var(--control-h);
-    min-height: var(--control-h);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--color-text);
-    cursor: pointer;
-  }
-  .cover-actions__btn:hover,
-  .cover-actions__btn[aria-expanded="true"] {
-    background: var(--color-control-active);
-  }
-  .cover-actions__btn:focus-visible {
-    outline: var(--focus-w) solid var(--color-focus);
-    outline-offset: calc(-1 * var(--focus-w));
-  }
-  .cover-actions__btn:disabled,
-  .cover-actions__btn[aria-disabled="true"] {
-    color: var(--color-text-muted);
-    cursor: default;
-  }
-  .cover-actions__btn > svg {
-    width: 18px;
-    height: 18px;
-  }
-  .cover-actions__tick {
-    position: absolute;
-    right: 4px;
-    bottom: 4px;
-    display: grid;
-    place-items: center;
-    width: 16px;
-    height: 16px;
-    background: var(--status-success-fg);
-    color: var(--color-surface-raised);
-  }
-  .cover-actions__tick svg {
-    width: 12px;
-    height: 12px;
-    stroke-width: 3;
-  }
-  /* The hover label: the same words as the name, shown on hover and on keyboard focus. */
-  .cover-actions__tip {
-    position: absolute;
-    z-index: 3;
-    top: 50%;
-    right: calc(100% + 6px);
-    padding: 4px 8px;
-    transform: translateY(-50%);
-    background: var(--color-text);
-    color: var(--color-bg);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-tight);
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-  }
-  .cover-actions__btn:hover .cover-actions__tip,
-  .cover-actions__btn:focus-visible .cover-actions__tip {
-    opacity: 1;
-  }
-  .cover-actions__btn[aria-expanded="true"] .cover-actions__tip {
-    opacity: 0;
-  }
-  .cover-card__status {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    color: var(--color-text-muted);
-    font-size: var(--text-xs);
-  }
-  .cover-card__status svg {
-    flex: none;
-    width: 14px;
-    height: 14px;
-  }
   /* A menu opened from inside a shelf that scrolls sideways sits over the page instead (the app
      sets top and left from the button). */
   .menu[data-fixed] {
     position: fixed;
     right: auto;
-  }
-
-  /* Book row (UX-44 A, 2 November 2026): a book in a list row (a series' Books in order, search
-     results, Following). Pressing anywhere on the row opens the book's Summary. The same five actions
-     as the cover column (Details, Ebook, Audiobook, Add to a list, More) sit in a row at the end,
-     always shown, with the same names, ticks and hover labels. On phones they go under the title.
-     Markup: .book-row (.book-row--lead when a lead column, such as the series position, comes first)
-               > button.book-row__open   named "<title>, details"; it lies under the whole row
-               > [lead], .book-row__art (a small cover), .book-row__text (.book-row__title first),
-                 .cover-actions.cover-actions--row
-     Links, buttons and check boxes inside the text stay pressable; the rest of the row opens the
-     Summary. Set --book-row-art for the cover width (56px by default). */
-  .book-row {
-    --book-row-art: 56px;
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: var(--book-row-art) minmax(0, 1fr) auto;
-    gap: var(--space-2) var(--space-4);
-    align-items: center;
-    padding: var(--space-3) 0;
-  }
-  .book-row--lead {
-    grid-template-columns: auto var(--book-row-art) minmax(0, 1fr) auto;
-  }
-  .book-row__open {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-  }
-  .book-row__open:hover {
-    background: var(--color-control-active);
-  }
-  .book-row__open:focus-visible {
-    outline: var(--focus-w) solid var(--color-focus);
-    outline-offset: calc(-1 * var(--focus-w));
-  }
-  .book-row > :not(.book-row__open, .cover-actions) {
-    pointer-events: none;
-  }
-  .book-row :is(a, button, input, select, textarea, label, summary, [tabindex]) {
-    pointer-events: auto;
-  }
-  .book-row__art {
-    width: var(--book-row-art);
-  }
-  .book-row__art > * {
-    width: 100%;
-  }
-  .book-row__text {
-    display: grid;
-    gap: var(--space-1);
-    min-width: 0;
-  }
-  .book-row__title {
-    margin: 0;
-    font-size: var(--text-md);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-tight);
-    overflow-wrap: anywhere;
-  }
-  .book-row:has(> .book-row__open:hover) .book-row__title {
-    text-decoration: underline;
-  }
-  /* Progress from getting a format shows under the actions. */
-  .book-row > .cover-card__status {
-    grid-column: -2 / -1;
-    justify-self: end;
-  }
-  .cover-actions--row {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    min-height: 0;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .cover-actions--row .cover-actions__tip {
-    top: auto;
-    right: auto;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  @media (max-width: 720px) {
-    .book-row {
-      grid-template-columns: var(--book-row-art) minmax(0, 1fr);
-    }
-    .book-row--lead {
-      grid-template-columns: auto var(--book-row-art) minmax(0, 1fr);
-    }
-    .book-row > .cover-actions--row {
-      grid-column: -2 / -1;
-    }
-  }
-
-  /* Small cover tile (UX-44 B, 2 November 2026): a cover too small for the action column (series
-     gaps, calendar day cards) gets one 44px More button on its corner. Its menu says each action in
-     words: View details, Get the ebook (or "Ebook in library"), Get the audiobook, Add to a list,
-     Open the book page. The cover itself opens the Summary.
-     Markup: .cover-card[data-actions="more"] > .cover-card__art > the cover, then
-             button.cover-card__more (aria-haspopup="menu", named "More for <title>") and its .menu.
-     .cover-card__more also works on its own in any positioned box, such as a calendar day card. */
-  .cover-card__more {
-    position: absolute;
-    z-index: 2;
-    top: 2px;
-    right: 2px;
-    display: grid;
-    place-items: center;
-    width: var(--control-h);
-    height: var(--control-h);
-    margin: 0;
-    padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: 0;
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-    cursor: pointer;
-  }
-  .cover-card__more:hover,
-  .cover-card__more[aria-expanded="true"] {
-    background: var(--color-control-active);
-  }
-  .cover-card__more:focus-visible {
-    outline: var(--focus-w) solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .cover-card__more > svg {
-    width: 18px;
-    height: 18px;
   }
 
   /* Show art (FEAT-R decision 2, fill 4, 2 November 2026): a radio show's square artwork in the 2:3
@@ -3198,6 +2952,7 @@
     background: var(--show-art-bg, var(--color-surface-sunken));
     color: var(--show-art-fg, var(--color-text));
   }
+  /* part: media-extras; css-only: yes */
   .show-art__img,
   .show-art__text {
     display: block;
@@ -3246,6 +3001,7 @@
     line-height: var(--leading-tight);
     overflow-wrap: anywhere;
   }
+  /* /part */
   /* Small show art (under 120px wide): the name alone in the label. */
   @container (max-width: 120px) {
     .show-art__station {
@@ -3290,9 +3046,18 @@
      alone shows there is more.
      Markup: .shelf-scroller > ul.shelf-track, .shelf-edge.shelf-edge--start > button.shelf-arrow
      ("Earlier books in <shelf>"), .shelf-edge.shelf-edge--end > button.shelf-arrow ("More books in
-     <shelf>"). Set --shelf-cover-w to the cover width and --shelf-fade-bg to the colour behind. */
+     <shelf>"). Set --shelf-cover-w to the cover width and --shelf-fade-bg to the colour behind.
+     The fade and the arrows sit on the row's visible edge, which is the track's, so a track that grows past
+     the scroller with a negative margin (to give each cover's card shadow room) says so with --shelf-bleed (how
+     far, each side; the fade then covers that too, and the arrow stays over the first cover) and --shelf-lead
+     (the space above the covers in the track), and a row of square covers sets --shelf-cover-ratio: 1 (height
+     over width, 1.5 by default), so the arrow is halfway down the covers. Both ends follow the reading direction
+     and the scroll position, from left to right and from right to left. */
   .shelf-scroller {
     --shelf-cover-w: var(--cover-w, 148px);
+    --shelf-cover-ratio: 1.5;
+    --shelf-lead: var(--space-1);
+    --shelf-bleed: 0px;
     --shelf-fade: 96px;
     --shelf-fade-bg: var(--color-bg);
     position: relative;
@@ -3329,17 +3094,23 @@
     pointer-events: none;
   }
   .shelf-edge--start {
-    left: 0;
+    inset-inline-start: calc(-1 * var(--shelf-bleed));
     background: linear-gradient(to right, var(--shelf-fade-bg) 20%, transparent);
   }
   .shelf-edge--end {
-    right: 0;
+    inset-inline-end: calc(-1 * var(--shelf-bleed));
     background: linear-gradient(to left, var(--shelf-fade-bg) 20%, transparent);
+  }
+  .shelf-edge--start:dir(rtl) {
+    background: linear-gradient(to left, var(--shelf-fade-bg) 20%, transparent);
+  }
+  .shelf-edge--end:dir(rtl) {
+    background: linear-gradient(to right, var(--shelf-fade-bg) 20%, transparent);
   }
   .shelf-arrow {
     position: absolute;
     /* The middle of the covers; an app can measure it and set --shelf-arrow-top. */
-    top: var(--shelf-arrow-top, calc(var(--space-1) + var(--shelf-cover-w) * 0.75));
+    top: var(--shelf-arrow-top, calc(var(--shelf-lead) + var(--shelf-cover-w) * var(--shelf-cover-ratio) / 2));
     display: grid;
     place-items: center;
     width: var(--control-h);
@@ -3355,10 +3126,10 @@
     pointer-events: auto;
   }
   .shelf-edge--start .shelf-arrow {
-    left: 0;
+    inset-inline-start: var(--shelf-bleed);
   }
   .shelf-edge--end .shelf-arrow {
-    right: 0;
+    inset-inline-end: var(--shelf-bleed);
   }
   .shelf-arrow:hover {
     background: var(--color-surface-sunken);
@@ -3366,6 +3137,9 @@
   .shelf-arrow > svg {
     width: 20px;
     height: 20px;
+  }
+  .shelf-arrow:dir(rtl) > svg {
+    transform: scaleX(-1);
   }
   @media (max-width: 720px) {
     .shelf-scroller {
@@ -3379,17 +3153,10 @@
     :root:not(.pref-motion-off) .shelf-track {
       scroll-behavior: auto;
     }
-    :root:not(.pref-motion-off) .cover-actions {
-      transition: none;
-    }
   }
   :root.pref-motion .shelf-track {
     scroll-behavior: auto;
   }
-  :root.pref-motion .cover-actions {
-    transition: none;
-  }
-
   /* Media row: the list view of the same thing (cover on the left). */
   .media-row {
     display: grid;
@@ -3749,6 +3516,7 @@
     padding: 0;
     list-style: none;
   }
+  /* part: extras; css-only: yes */
   .timeline__item {
     position: relative;
     display: grid;
@@ -3796,6 +3564,7 @@
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
+  /* /part */
 
   /* Icons from the sprite: three sizes. */
   svg.i {
@@ -3906,8 +3675,11 @@
   .copy-btn--label {
     flex: none;
     width: auto;
+    height: auto;
     gap: var(--space-2);
-    padding: 0 var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-color: var(--color-border);
+    background: var(--color-surface-raised);
     color: var(--color-text);
     white-space: nowrap;
   }
@@ -3992,7 +3764,7 @@
   /* The chosen row in a list. */
   .row[aria-current="true"],
   .row[aria-current="page"] {
-    background: var(--color-control-active);
+    background: var(--list-selected-bg);
     box-shadow: inset var(--current-bar-w) 0 0 var(--color-accent);
   }
   /* A row with a checkbox, a cover, the text and the actions (bulk selection). */
@@ -4024,6 +3796,7 @@
     aspect-ratio: 1;
     border-radius: var(--radius-round);
   }
+  /* part: media-extras; css-only: yes */
   .item-header__text {
     display: grid;
     gap: var(--space-3);
@@ -4037,6 +3810,7 @@
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  /* /part */
   /* Solid-colour logo (UX-43, 2 November 2026): any logo image with a transparent background, drawn
      as one solid colour through a CSS mask, so it follows the theme and High contrast. Set --logo to
      url("…") and --logo-ratio to the image's width / height. Text colour by default;
@@ -4127,6 +3901,62 @@
     align-items: center;
     gap: var(--space-2);
   }
+  /* The Following choice in an action row (owner, 26 November 2026): the word and its list in one frame with the same height
+     token, border, corner, text size and weight as a button, and no frame of its own on the list inside, so the row has one
+     height. It takes the whole line on a phone. Markup: label.series-head__follow > span.field__label + select.select
+     (the select keeps its aria-label). */
+  .series-head__follow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--control-h);
+    padding-left: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+  .series-head__follow:hover {
+    background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface-raised));
+  }
+  .series-head__follow:focus-within {
+    outline: var(--focus-w, 3px) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .series-head__follow .field__label {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+  }
+  .series-head__follow .select {
+    inline-size: auto;
+    min-width: 0;
+    align-self: stretch;
+    min-height: 0;
+    border: 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background-color: transparent;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    text-overflow: ellipsis;
+  }
+  .series-head__follow .select:focus-visible {
+    outline: none;
+  }
+  @media (max-width: 560px) {
+    .series-head__follow {
+      flex: 1 1 100%;
+    }
+    .series-head__follow .select {
+      flex: 1 1 0;
+      inline-size: 0;
+    }
+    .series-head__text {
+      min-width: 0;
+    }
+  }
   /* Fan of covers: the first four covers of a series, overlapping and turned a little. Decoration
      only (aria-hidden): the books themselves are listed below. */
   .cover-fan {
@@ -4173,6 +4003,7 @@
     border: 1px solid var(--color-divider);
     background: var(--color-surface);
   }
+  /* part: logo-picker; css-only: yes */
   .logo-saved h3 {
     display: flex;
     align-items: center;
@@ -4261,6 +4092,7 @@
     font-size: var(--text-md);
     font-weight: var(--weight-heading);
   }
+  /* /part */
   /* Find online: a form on one line, then the results with their licence and any warning. */
   .inline-form {
     display: flex;
@@ -4271,6 +4103,7 @@
     flex: 1 1 200px;
     min-width: 0;
   }
+  /* part: logo-picker; css-only: yes */
   .logo-candidates {
     display: grid;
     gap: var(--space-2);
@@ -4297,12 +4130,14 @@
     padding: var(--space-2);
     background: var(--color-surface-sunken);
   }
+  /* /part */
   /* A found file's own picture (another site's image cannot be a mask). */
   .logo-candidate__art > img {
     max-width: 112px;
     max-height: 48px;
     object-fit: contain;
   }
+  /* part: logo-picker; css-only: yes */
   .logo-candidate__art > .logo-mask {
     width: 112px;
     height: 48px;
@@ -4323,6 +4158,7 @@
   .logo-candidate__text b {
     overflow-wrap: anywhere;
   }
+  /* /part */
   .logo-candidate .chip {
     height: auto;
     min-height: 0;
@@ -4367,6 +4203,7 @@
     outline: var(--focus-w) solid var(--color-focus);
     outline-offset: 2px;
   }
+  /* part: logo-picker; css-only: yes */
   .logo-crop {
     display: grid;
     grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
@@ -4396,6 +4233,7 @@
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
   }
+  /* /part */
   /* A slider (input type=range), 44px tall. */
   .range {
     width: 100%;
@@ -4442,6 +4280,7 @@
     padding: var(--space-4);
     border: 2px dashed var(--color-border);
   }
+  /* part: logo-picker; css-only: yes */
   .logo-drop input {
     width: 100%;
     max-width: 100%;
@@ -4462,12 +4301,14 @@
   .logo-drop input::file-selector-button:hover {
     background: var(--color-surface-sunken);
   }
+  /* /part */
   /* The logo on the Light and Dark themes' surfaces, whatever theme is on. */
   .logo-preview {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-2);
   }
+  /* part: logo-picker; css-only: yes */
   .logo-preview > * {
     display: grid;
     gap: var(--space-2);
@@ -4493,6 +4334,7 @@
   .logo-preview small {
     font-size: var(--text-xs);
   }
+  /* /part */
   @media (max-width: 720px) {
     .series-head {
       grid-template-columns: minmax(0, 1fr);
@@ -4553,6 +4395,7 @@
     display: grid;
     gap: var(--space-3);
   }
+  /* part: extras; css-only: yes */
   .shelf__head {
     display: flex;
     flex-wrap: wrap;
@@ -4582,6 +4425,7 @@
   .shelf__track > * {
     scroll-snap-align: start;
   }
+  /* /part */
 
   /* Calendar month: a real table, so screen readers read day by day. */
   .calendar {
@@ -4785,6 +4629,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
     gap: var(--space-3);
   }
+  /* part: wizard-review; css-only: yes */
   .wizard-paths__path {
     display: grid;
     align-content: start;
@@ -4808,6 +4653,7 @@
     padding-left: var(--space-5);
     font-size: var(--text-sm);
   }
+  /* /part */
 
   /* Review aid. What happens next: one item for each choice on this step, the current choice first. */
   .wizard-next {
@@ -4817,6 +4663,7 @@
     padding: 0;
     list-style: none;
   }
+  /* part: wizard-review; css-only: yes */
   .wizard-next li {
     min-width: 0;
     padding: var(--space-3);
@@ -4842,6 +4689,7 @@
     font-size: var(--text-xs);
     font-weight: var(--weight-heading);
   }
+  /* /part */
 
   /* Review aid. Decision tree: the chosen job's stages and steps, and the choices that branch from them. */
   .wizard-tree-toggle > summary {
@@ -4851,6 +4699,7 @@
     cursor: pointer;
     list-style-position: inside;
   }
+  /* part: wizard-review; css-only: yes */
   .wizard-tree-toggle > summary h2 {
     display: inline;
   }
@@ -4883,6 +4732,7 @@
     position: relative;
     padding: 0 0 var(--space-3) calc(var(--mark) + var(--space-3));
   }
+  /* /part */
   /* The line that joins one step to the next. */
   .wizard-tree__step::before {
     content: "";
@@ -4892,6 +4742,7 @@
     bottom: 0;
     border-left: 2px solid var(--color-divider);
   }
+  /* part: wizard-review; css-only: yes */
   .wizard-tree__step:last-child::before {
     display: none;
   }
@@ -4913,10 +4764,12 @@
     width: 60%;
     height: 60%;
   }
+  /* /part */
   /* A decision is a diamond, so it does not rest on colour. */
   .wizard-tree__step[data-kind="decision"] .wizard-tree__mark {
     transform: rotate(45deg) scale(0.8);
   }
+  /* part: wizard-review; css-only: yes */
   .wizard-tree__step[data-kind="decision"] .wizard-tree__mark > * {
     transform: rotate(-45deg);
   }
@@ -4972,7 +4825,7 @@
     grid-template-columns: auto 1fr;
     gap: var(--space-2);
     align-items: start;
-    min-height: 32px;
+    min-height: var(--control-h-compact);
     padding: var(--space-1) var(--space-2);
     cursor: pointer;
     list-style: none;
@@ -4997,6 +4850,7 @@
     padding: 0 var(--space-2) var(--space-2) calc(var(--space-4) + 16px);
     color: var(--color-text-muted);
   }
+  /* /part */
 
   /* "What is…" links at the end of the part of a step they explain; each opens a dialog. */
   .help-links {
@@ -5056,6 +4910,7 @@
     padding: 0;
     list-style: none;
   }
+  /* part: wizard-review; css-only: yes */
   .wizard-summary li {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -5073,9 +4928,438 @@
   .wizard-summary li[data-tone="warning"] {
     border-left: var(--status-edge-w) solid var(--status-warning-fg);
   }
+  /* /part */
   .wizard-summary .small {
     display: block;
   }
+
+  /* Wizard variants and plug-in page parts (28 November 2026, owner, for plug-in settings such as Create your own TV
+     channel). There is one wizard (docs/WIZARD.md, Variants). Its new variants are parts: the steps themselves
+     (wizard-steps: Back link, history, Check your answers, Run again), the preview beside a step (wizard-preview) and a
+     media card inside an option card (option-media). Beside it: a sentence with selects (sentence), more rows
+     behind a switch (more-rows) and a plain notice for pages made for a computer screen (desktop-notice). All of
+     them work at phone width. */
+
+    /* part: wizard-steps */
+  /* The shared wizard's steps, in script (docs/WIZARD.md, Variants): the browser's Back button going step to step (Back stays in the foot, after Continue), a Check your answers page where Change returns to that step and comes back, a question
+     marked (optional), and an error summary. `data-wizard` on .wizard turns it on; without it .wizard is only styles. */
+  .wizard__step[hidden],
+  .wizard__foot [hidden],
+  .wizard__count[hidden] {
+    display: none;
+  }
+  .wizard-mode {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .wizard__count {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .wizard__step {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .wizard__q {
+    margin: 0;
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+  }
+  .wizard__optional {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-regular);
+  }
+  /* How it is now, and what the plug-in or app recommends: words, never colour alone. */
+  .wizard__tag {
+    display: inline-block;
+    margin-left: var(--space-2);
+    padding: 0 var(--space-2);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    vertical-align: middle;
+  }
+  .wizard__tag[data-tag="current"] {
+    border-color: var(--status-info-fg);
+    background: var(--status-info-bg);
+    color: var(--status-info-fg);
+  }
+  .wizard__field {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 28rem;
+  }
+  .wizard__field label {
+    font-weight: var(--weight-strong);
+  }
+  /* Check your answers: one row for each answer, with a Change link that returns to its step. */
+  .wizard-summary--check li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .wizard-summary--check li[data-changed] {
+    border-left: var(--status-edge-w) solid var(--status-info-fg);
+  }
+  .wizard-summary--check b,
+  .wizard-summary--check span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .wizard-summary--check .wizard__was {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .wizard-summary--check a {
+    min-height: 24px;
+    padding: var(--space-1);
+  }
+  .wizard__change {
+    margin: 0;
+    padding: var(--space-3);
+    border-left: var(--status-edge-w) solid var(--status-info-fg);
+    background: var(--status-info-bg);
+    color: var(--color-text);
+  }
+  .wizard__same > summary {
+    min-height: 24px;
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    .wizard__change,
+    .wizard-summary--check li[data-changed] {
+      border-left-color: Highlight;
+    }
+  }
+  /* /part */
+
+  /* part: option-media */
+  /* A media card inside an option card: a small picture (made once and kept), the title, and a preview that plays only when
+     the button is pressed, never by itself, one at a time. The card is a div so it may hold a button; its label is the title. */
+  .option-card--media {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    padding: 0;
+    overflow: hidden;
+    cursor: default;
+  }
+  .option-card--media > .option-card__media {
+    position: relative;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface-sunken);
+  }
+  .option-card__media img,
+  .option-card__media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .option-card__media audio {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    left: var(--space-2);
+    width: calc(100% - 2 * var(--space-2));
+  }
+  .option-card__length {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+  }
+  .option-card--media[data-playing] .option-card__length {
+    display: none;
+  }
+  .option-card--media > input {
+    margin: var(--space-3) 0 0 var(--space-3);
+  }
+  .option-card--media > label {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-3) 0 0;
+    cursor: pointer;
+  }
+  .option-card--media > .option-card__actions,
+  .option-card--media > .option-card__error {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+  .option-card__error {
+    color: var(--status-danger-fg);
+    font-size: var(--text-sm);
+  }
+  /* /part */
+
+  /* part: wizard-preview */
+  /* The preview sits beside the step, as the review aids do: the step first in the reading order. */
+  .wizard-layout:has(> .wizard-preview:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  }
+  /* Preview pane: shows what a choice will look like, with a picture or a drawing made of styles, never a video. The
+     caption is a polite live region, read once when a choice changes and never when the page opens. Nothing moves
+     when less motion is asked for. */
+  .wizard-preview {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+  .wizard-preview__title {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+  .wizard-preview__frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: var(--space-1);
+    aspect-ratio: 16 / 9;
+    padding: var(--space-3);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-text);
+    color: var(--color-bg);
+    text-align: center;
+  }
+  .wizard-preview__frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .wizard-preview__line {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-tight);
+    overflow-wrap: anywhere;
+  }
+  .wizard-preview__line + .wizard-preview__line {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+  }
+  .wizard-preview__corner {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    padding: 0 var(--space-2);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+  }
+  .wizard-preview__strip {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wizard-preview__strip li {
+    flex: 1 1 0;
+    min-width: var(--control-h);
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-top-width: 6px;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .wizard-preview__strip li[data-kind="clip"] {
+    border-top-style: dashed;
+  }
+  .wizard-preview__strip li[data-kind="music"] {
+    border-top-style: double;
+  }
+  .wizard-preview__caption,
+  .wizard-preview__total {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .wizard-preview__total {
+    color: var(--color-text-muted);
+  }
+  .wizard-preview[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wizard-preview__strip li {
+      transition: flex-grow var(--motion-fast);
+    }
+  }
+  /* /part */
+
+  
+
+  /* part: sentence */
+  /* Sentence: a setting read as one sentence, with a select in each gap. The words after it say the same thing in
+     plain words, so a screen reader hears the whole sentence once, after a change. */
+  .sentence {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .sentence__text {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: 2.4;
+  }
+  .sentence__select {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    min-height: var(--control-h-compact);
+    margin: 0 var(--space-1);
+    vertical-align: middle;
+    font-size: var(--text-md);
+  }
+  .sentence__readback {
+    margin: 0;
+    padding: var(--space-3);
+    border-left: var(--status-edge-w) solid var(--status-info-fg);
+    background: var(--status-info-bg);
+    color: var(--color-text);
+  }
+  @media (forced-colors: active) {
+    .sentence__readback {
+      border-left-color: Highlight;
+    }
+  }
+  /* /part */
+
+  /* part: picture-viewer */
+  /* Picture viewer: the dialog that shows one picture of a set larger (DASH-696). */
+  .picture-viewer {
+    width: min(64rem, calc(100vw - 32px));
+    height: min(52rem, calc(100dvh - 32px));
+  }
+  .picture-viewer__body {
+    justify-items: center;
+    align-content: start;
+  }
+  .picture-viewer__figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    max-width: 100%;
+    touch-action: pan-y;
+  }
+  .picture-viewer__figure img {
+    display: block;
+    width: min(100%, 56rem);
+    max-height: 60dvh;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-sunken);
+  }
+  .picture-viewer__caption {
+    color: var(--color-text-muted);
+    max-width: 60ch;
+    text-align: center;
+  }
+  .picture-viewer__full {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .picture-viewer__foot {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .picture-viewer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .picture-viewer__count {
+    margin: 0;
+    flex: 1 1 12rem;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .picture-viewer__strip {
+    display: flex;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: var(--space-1);
+    overflow-x: auto;
+  }
+  .picture-viewer__strip button {
+    display: block;
+    padding: 0;
+    width: 5.5rem;
+    aspect-ratio: 3 / 2;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
+    cursor: pointer;
+    opacity: .7;
+    overflow: hidden;
+  }
+  .picture-viewer__strip button:hover { opacity: 1; border-color: var(--color-hover-edge); }
+  .picture-viewer__strip button[aria-current] { opacity: 1; border-color: var(--color-accent); }
+  .picture-viewer__strip button:focus-visible { opacity: 1; outline: var(--focus-w) solid var(--color-focus); outline-offset: 2px; }
+  .picture-viewer__strip img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  /* The link that opens a picture: its small picture keeps the link's focus ring and a clear edge. */
+  [data-picture-set] a[data-picture] img { border: 1px solid var(--color-border); max-width: 100%; height: auto; }
+  .pref-contrast .picture-viewer__strip button[aria-current] { outline: var(--focus-w) solid var(--color-text); }
+  /* /part */
+  /* part: more-rows */
+  /* More rows: a switch, Show more settings, that shows or hides the rows marked as more, so most people
+     meet only the few that matter. Without script every row shows. The choice is kept for the session. */
+  .more {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .more__switch {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+  .more [data-more][hidden] {
+    display: none;
+  }
+  /* /part */
+
+  /* part: desktop-notice; css-only: yes */
+  /* Desktop notice: a plain line for a page that is made for a computer screen. It shows below 768px and is hidden on
+     a wider window. Use it only on a page that cannot work on a phone; every other page is made to. */
+  .desktop-notice {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .desktop-notice {
+      display: grid;
+    }
+  }
+  /* /part */
 
   /* Footer: on every page, under main. Left: the app's icon, name and version, then Help (when the
      app has a help centre), About and Updates. Right: the maker mark, the T-rex and TheMightyTRexUK,
@@ -5121,7 +5405,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control-h);
     padding-inline: var(--space-2);
     color: var(--color-text-muted);
   }
@@ -5465,6 +5749,7 @@
     .switch input::after { background: CanvasText; }
     .switch input:checked { background: Highlight; border-color: Highlight; }
     .switch input:checked::after { background: HighlightText; }
+    .site-header__tabs .menu-tabs.is-compact a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
     .menu-tabs a[aria-current="page"]::after,
     .rail a[aria-current="page"]::before,
     .logo-tabs > button[aria-selected="true"]::after { background: Highlight; }
@@ -5685,8 +5970,8 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
 .folder-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
 .folder-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--color-border); max-block-size: 60vh; overflow: auto; }
 .folder-list [role="option"] { display: flex; gap: var(--space-2); align-items: center; min-block-size: var(--control-h); padding-inline: var(--space-3); cursor: pointer; overflow-wrap: anywhere; }
-.folder-list [role="option"][aria-selected="true"] { background: var(--color-control-active); outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.folder-list [role="option"]:hover { background: var(--color-hover); }
+.folder-list [role="option"][aria-selected="true"] { background: var(--list-selected-bg); outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.folder-list [role="option"]:hover { background: var(--list-hover-bg); }
 @media (max-width: 560px) { .folder-field { flex-wrap: wrap; } .folder-field .btn { inline-size: 100%; } }
 
 /* The folder picker, Idea A (TheMightyTRexUK, 16 November 2026; Starboard DASH-455): a first screen of places, then one
@@ -5696,7 +5981,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
 .folder-place { display: flex; align-items: center; gap: var(--space-3); inline-size: 100%; min-block-size: 56px;
   padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); background: var(--color-surface);
   color: var(--color-text); font: inherit; text-align: start; cursor: pointer; border-radius: var(--radius); }
-.folder-place:hover { background: var(--color-hover); }
+.folder-place:hover { background: var(--list-hover-bg); }
 .folder-place:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .folder-place__icon { display: grid; place-items: center; inline-size: 36px; block-size: 36px; flex: none;
   background: var(--color-accent-soft); color: var(--color-accent); }
@@ -5768,7 +6053,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
      problem, Developers) as quick links in the header bar. The page's own area has aria-current="page". On phones
      they are hidden and the side menu's Menu button carries them. Markup: nav.top-links > ul > li > a. */
   .top-links ul { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0; list-style: none; }
-  .top-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); color: var(--color-text);
+  .top-links a { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--space-3); color: var(--color-text);
     font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration: none; white-space: nowrap; }
   .top-links a:hover { text-decoration: underline; }
   .top-links a[aria-current] { color: var(--color-accent); box-shadow: inset 0 -3px 0 var(--color-accent); }
@@ -5783,7 +6068,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
      details.side-tree__group > summary (the name, span.side-tree__count, svg.side-tree__chev) > ul > li > a. */
   .side-tree { display: grid; gap: 2px; align-content: start; font-size: var(--text-sm); }
   .side-tree details { margin: 0; }
-  .side-tree summary { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: var(--space-1) var(--space-3);
+  .side-tree summary { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-h); padding: var(--space-1) var(--space-3);
     color: var(--color-text); cursor: pointer; list-style: none; }
   .side-tree summary::-webkit-details-marker { display: none; }
   .side-tree__chev { flex: none; width: 16px; height: 16px; margin-inline-start: auto; transition: transform var(--motion-fast, .15s); }
@@ -5795,15 +6080,15 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .side-tree__tile { display: grid; place-items: center; flex: none; width: 28px; height: 28px; background: var(--color-accent-soft); color: var(--color-accent); }
   .side-tree__tile svg { width: 18px; height: 18px; }
   .side-tree__group { margin-inline-start: 22px; border-inline-start: 1px solid var(--color-divider); }
-  .side-tree__group > summary { min-height: 44px; padding-inline-start: var(--space-3); font-weight: var(--weight-strong); }
+  .side-tree__group > summary { min-height: var(--control-h); padding-inline-start: var(--space-3); font-weight: var(--weight-strong); }
   .side-tree__group > summary .app-icon { width: 24px; height: 24px; font-size: var(--text-xs); }
   .side-tree__count { margin-inline-start: auto; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-regular); }
   .side-tree ul { display: grid; margin: 0 0 var(--space-2); padding: 0 0 0 var(--space-3); list-style: none; }
-  .side-tree li a { display: flex; align-items: center; min-height: 44px; padding: 6px var(--space-3); border-inline-start: 2px solid transparent; color: var(--color-text); text-decoration: none; }
+  .side-tree li a { display: flex; align-items: center; min-height: var(--control-h); padding: 6px var(--space-3); border-inline-start: 2px solid transparent; color: var(--color-text); text-decoration: none; }
   .side-tree li a:hover { text-decoration: underline; }
   .side-tree a[aria-current] { background: var(--color-accent-soft); color: var(--color-accent); font-weight: var(--weight-heading); border-inline-start-color: var(--color-accent); }
   .pref-contrast .side-tree a[aria-current] { color: var(--color-text); }
-  .side-tree__home { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: var(--space-1) var(--space-3);
+  .side-tree__home { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-h); padding: var(--space-1) var(--space-3);
     color: var(--color-text); font-size: var(--text-md); font-weight: var(--weight-heading); text-decoration: none; }
   .side-tree a.side-tree__home[aria-current] { box-shadow: inset 3px 0 0 var(--color-accent); border: 0; }
   .side-tree a.side-tree__home[aria-current]:hover { box-shadow: inset 3px 0 0 var(--color-accent), inset 0 0 0 1px var(--color-hover-edge); }
@@ -6058,10 +6343,45 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* A short code to enter on another device: large, spaced, read out a character at a time by its label. */
   .device-code {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-3);
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+  }
+  /* Older markup (.device-code__value) inside the panel: the panel carries the edge, so the value drops its own. */
+  .device-code > .device-code__value {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .device-code__chars {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+  .device-code__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  /* The card round a sign-in code: roomy, so the code and Copy never collide. Also what a printed card uses. */
+  .device-code__card {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
   }
   .device-code__value {
     padding: var(--space-1) var(--space-3);
@@ -6093,7 +6413,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 32px;
+    min-height: var(--control-h-compact);
   }
   .test-checks li > svg { flex: none; width: 20px; height: 20px; }
   .test-checks li[data-state="done"] > svg { color: var(--status-success-fg); }
@@ -7088,6 +7408,343 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* /part */
 
+
+  /* part: starboard-patterns; css-only: yes */
+  /* Storage share bar and legend: proportional series segments with a legend that names every value (kit of 9 December 2026). */
+  .stacked-bar {
+    display: flex;
+    width: 100%;
+    height: 18px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-divider);
+    background: repeating-linear-gradient(-45deg, var(--series-empty) 0 6px, var(--series-empty-line) 6px 7px);
+  }
+  .stacked-bar__seg {
+    height: 100%;
+    min-width: 2px;
+    border-inline-end: 1px solid var(--color-surface);
+  }
+  .stacked-bar__seg:last-child { border-inline-end: 0; }
+  .stacked-bar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+  .stacked-bar__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .stacked-bar__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-divider);
+    flex: none;
+  }
+
+  /* 24-hour uptime strip: compact status cells with non-colour markers (height/border/pattern) and text summary. */
+  .uptime-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8px, 1fr));
+    gap: 3px;
+    align-items: end;
+    height: 28px;
+    padding: var(--space-1);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+  }
+  .uptime-strip__cell {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--status-success-fg);
+  }
+  .uptime-strip__cell[data-state="warn"] {
+    height: 70%;
+    background: var(--status-warning-fg);
+  }
+  .uptime-strip__cell[data-state="down"] {
+    height: 45%;
+    background: var(--status-danger-fg);
+  }
+  .uptime-strip__cell[data-state="empty"] {
+    height: 30%;
+    background: var(--color-divider);
+  }
+
+  /* Ranked horizontal bar list (disk share, largest folders, library breakdown). */
+  .bar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .bar-list__row {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .bar-list__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .bar-list__name {
+    font-weight: var(--weight-strong);
+  }
+  .bar-list__value {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-list__track {
+    height: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-divider);
+    overflow: hidden;
+  }
+  .bar-list__fill {
+    height: 100%;
+    background: var(--color-accent);
+  }
+
+  /* Live multi-step task list (install, update, backup, verification steps). */
+  .task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .task-list__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .task-list__item[data-state="running"] {
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+  .task-list__item[data-state="done"] {
+    border-left: 4px solid var(--status-success-fg);
+  }
+  .task-list__item[data-state="failed"] {
+    border-left: 4px solid var(--status-danger-fg);
+    background: var(--status-danger-bg);
+  }
+  .task-list__title {
+    font-weight: var(--weight-strong);
+  }
+  .task-list__detail {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  /* /part */
+
+  /* part: file-browser; css-only: yes */
+  /* Multi-filter search card and inline bulk-action bar (tv-station files). */
+  .filter-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    align-items: flex-end;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+  .bulk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    align-items: flex-end;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .bulk-bar__count {
+    font-weight: var(--weight-strong);
+    color: var(--color-text);
+    align-self: center;
+    margin-inline-end: auto;
+  }
+  .pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .row-pick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
+  }
+  /* /part */
+
+  /* part: status-page; css-only: yes */
+  /* Read-only LAN uptime and status page layout with grouped service cards (outside-services). */
+  .status-page {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .status-head {
+    padding-block: var(--space-6) var(--space-2);
+  }
+  .status-head h1 {
+    margin: 0 0 var(--space-1);
+  }
+  .status-summary {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .status-when {
+    color: var(--color-text-muted);
+    margin: var(--space-1) 0 0;
+  }
+  .status-group {
+    padding: var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .status-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .status-group__head h2 {
+    margin: 0;
+  }
+  .status-count {
+    margin: 0;
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .status-note {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .status-kind {
+    display: block;
+    font-weight: var(--weight-regular);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  /* A service in a group: its name and kind, a status chip and its 24-hour uptime strip with the figures in words.
+     The strip always has its 24 cells in one row and the strip never shrinks below 12rem, so large text and a phone
+     stack it under the name instead of squeezing or wrapping it. Read only: nothing here takes focus. */
+  .status-group { container-type: inline-size; }
+  .status-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .status-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14rem) auto minmax(12rem, 1fr);
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--color-divider);
+  }
+  .status-row:first-child { border-top: 0; padding-top: 0; }
+  .status-row__title { display: block; font-weight: var(--weight-strong); color: var(--color-text); }
+  .status-row__strip { display: grid; gap: var(--space-1); min-width: 0; }
+  .status-row__strip p { margin: 0; }
+  .status-row .uptime-strip { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; }
+  @container (max-width: 46rem) {
+    .status-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .status-row__strip { grid-column: 1 / -1; }
+  }
+  @media print {
+    .status-group { box-shadow: none !important; border-color: #000000 !important; break-inside: avoid; }
+  }
+  /* /part */
+
+  /* part: printable-card; css-only: yes */
+  /* A card to print: the credit box, the answer list (a term and its value, with Copy beside it) and the print rules. */
+  .credit-box {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+  .credit-box__lines {
+    white-space: pre-line;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .answer-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .answer-list__row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-divider);
+    align-items: center;
+  }
+  .answer-list__row dt {
+    font-weight: var(--weight-strong);
+  }
+  .answer-list__row dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: space-between;
+    align-items: center;
+  }
+  @media (max-width: 560px) {
+    .answer-list__row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+  @media (forced-colors: active) {
+    .credit-box { border-color: CanvasText; }
+  }
+  @media print {
+    .credit-box, .answer-list {
+      box-shadow: none !important;
+      border-color: #000000 !important;
+      break-inside: avoid;
+    }
+  }
+  /* /part */
+
   /* 10. Starboard patterns, promoted into the library (26 November 2026, owner decision 2 of the design system audit).
      Each was built inside Starboard first. The values are Starboard's own, so an app that adopts a pattern looks as it did.
      The larger ones are styles-only parts (tools/parts.py): an app loads the file only on the pages that use it.
@@ -7095,8 +7752,22 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
 
   /* Plain list: a short list of plain lines inside a slide-out or a card (what moves, what cannot). */
   .plain-list {
+    list-style: none;
     margin: 0;
-    padding-inline-start: 1.2em;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .plain-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
   }
 
   /* Show once: a secret that is shown one time (a first sign-in, an API key, recovery codes, a backup key). The value
@@ -7233,18 +7904,33 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     min-height: var(--control-h);
     padding: var(--space-2) var(--space-3);
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: var(--topic-tab-line) solid transparent;
     border-radius: var(--radius) var(--radius) 0 0;
     background: none;
     color: var(--color-text-muted);
     font: inherit;
     font-weight: var(--weight-strong);
     cursor: pointer;
+    --topic-tab-line: 3px; /* the selected tab's underline; the hover outline reaches down over it */
+    position: relative;
   }
   .topic-tabs__tab:hover {
     background: var(--color-hover);
-    box-shadow: inset 0 0 0 1px var(--color-hover-edge);
     color: var(--color-text);
+  }
+  /* The hover outline is a border on a pseudo-element over the whole tab, bottom border included, so its lower edge sits
+     on the rule under the tabs; the pseudo-element's box starts at the padding box, so it is pulled down over the bottom border.
+     An inset box-shadow stopped at the padding box, 3px short of that rule (issue #366). */
+  .topic-tabs__tab:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--topic-tab-line));
+    border: 1px solid var(--color-hover-edge);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .topic-tabs__tab[aria-selected="true"]:hover::after {
+    border-bottom-width: 0;
   }
   .topic-tabs__tab[aria-selected="true"] {
     background: var(--color-control-active);
@@ -7347,46 +8033,303 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   /* /part */
 
-  /* The update list: one table for each category, each with the same column widths so the columns line up down the page.
-     Below 721px the library stacks each row, so the widths apply only above that. Markup: .table-wrap > table.table.updates-table
-     with a colgroup (col.updates-table__app, __image, __installed, __latest, __status, __actions), a first cell .updates-app
-     (a tick, .app-icon.updates-app__icon, the name and the container line), and a Check now button in the page head. */
-  /* part: updates-table; css-only: yes */
-  .updates-table code {
+  /* Data lists (28 November 2026, owner: plug-in tables and the catalogue looked uneven, with a different hover to the rest).
+     ONE layout for every list that is a table: plug-ins, updates, the catalogue, backups, keys, people, queues. It is
+     .table.table--fixed.table--list in .table-wrap[data-stack], with the same <colgroup> from the documented set
+     (col-name takes the rest; col-tick, col-state, col-version, col-date, col-number, col-actions, col-actions--wide).
+     Rows are one height (--list-row-min), every cell sits on the middle line, the actions are right-aligned and every
+     button in the table has the compact control height. Variants, all on the one class:
+       list with actions         .list-actions > .list-actions__row (buttons), right-aligned, one height
+       status and version        .list-status (chips, one under another, never wrapped), .list-version (+ .list-version__new)
+       summary (key and value)   .table--summary: the row heading is the key, no header, no hover
+       selectable rows           a checkbox in .list-name, tr[aria-selected="true"] takes --list-selected-bg
+       expandable rows           button[data-list-expand][aria-expanded][aria-controls], the detail in tr.list-detail[hidden]
+       empty and loading         tbody tr.list-empty (.empty inside), tbody[aria-busy="true"] with .skeleton cells
+     The hover, selected, focus, divider and header colours are the --list-* tokens in tokens.css, the same in every theme.
+     Checked by tools/check_lists.py: a page may not set its own row colours or use a table class outside this set. */
+  /* part: data-list */
+  .table--list {
+    --list-pad-y: var(--space-3);
+    --list-pad-x: var(--space-3);
+  }
+  .table--list thead th {
+    background: var(--list-head-bg);
+    border-bottom: 1px solid var(--list-rule);
+  }
+  .table--list :is(th, td) {
+    padding: var(--list-pad-y) var(--list-pad-x);
+    vertical-align: middle;
+  }
+  .table--list tbody :is(th, td) {
+    border-top: 1px solid var(--list-rule);
+    border-bottom: 0;
+    height: var(--list-row-min);
+  }
+  .table--list tbody tr:first-child :is(th, td) {
+    border-top: 0;
+  }
+  .table--list tbody tr:hover {
+    background: var(--list-hover-bg);
+  }
+  .table--list tbody tr[aria-selected="true"] {
+    background: var(--list-selected-bg);
+  }
+  .table--list tbody tr[aria-selected="true"]:hover {
+    background: var(--list-selected-bg);
+    box-shadow: inset 0 0 0 1px var(--list-edge);
+  }
+  .table--list tbody tr:focus-within {
+    outline: var(--focus-w) solid var(--color-focus);
+    outline-offset: calc(-1 * var(--focus-w));
+  }
+  .table--list tbody tr.list-detail:hover {
+    background: none;
+  }
+  .table--fixed .col-tick {
+    width: 3rem;
+  }
+  .table--fixed .col-version {
+    width: 6rem;
+  }
+  .table--fixed .col-action {
+    width: 9rem;
+  }
+  .table--fixed .col-actions {
+    width: 13rem;
+  }
+  .table--fixed .col-image {
+    width: 22%;
+  }
+  .table--fixed .col-add {
+    width: 28%;
+  }
+  .table--fixed .col-actions--wide {
+    width: 19rem;
+  }
+  .table--fixed .col-label {
+    width: 14rem;
+  }
+  .table--list .btn {
+    min-height: var(--control-h-compact);
+    padding: 0 var(--space-3);
+    white-space: nowrap;
+  }
+  .table--list .chip {
+    white-space: nowrap;
+  }
+  /* A chip under a name may wrap inside the name column (Jellyfin only, needs Reelix); a status chip never does. */
+  .table--list .list-name__text .chip {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .list-name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .list-name > :is(.app-icon, .app-icon--compact, input, label, svg) {
+    flex: none;
+  }
+  /* The width of a tick, kept empty on a row that has none, so every row's picture lines up. */
+  .list-name__tick {
+    flex: none;
+    inline-size: 1.5rem;
+  }
+  .list-name > input[type="checkbox"] {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+  /* A tick keeps its 24px look but its target is 44px: a label round the tick (DASH-700). The negative margin
+     keeps the row's layout at 24px; the extra target reaches into the row's padding. Clicking anywhere in it ticks the box. */
+  .list-name__pick {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin: -10px;
+    cursor: pointer;
+  }
+  .list-name__pick > input[type="checkbox"] {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+  }
+  .list-name__text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    font-weight: var(--weight-regular);
+  }
+  .list-name__main {
+    overflow-wrap: anywhere;
+    font-weight: var(--weight-strong);
+  }
+  /* A name that is a link is at least 24px tall (WCAG 2.5.8). */
+  a.list-name__main {
+    display: inline-block;
+    min-block-size: 24px;
+    line-height: 24px;
+  }
+  /* The second line is one line, cut with an ellipsis and its whole text in the title. Text a person needs to decide
+     by (a warning, what a plug-in may do) is not cut: use --wrap, or put it in the status cell. */
+  .list-name__sub {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .list-name__sub--wrap {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
     overflow-wrap: anywhere;
   }
-  .updates-app {
+  .list-status {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+  .list-status__note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .list-version {
+    display: grid;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .list-version__new {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .table--list td.list-actions {
+    text-align: right;
+  }
+  .list-actions__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
     gap: var(--space-2);
   }
-  .updates-app__icon {
-    width: auto;
-    height: 2.6rem;
-    aspect-ratio: 1;
+  .table--list [data-list-expand] svg {
+    transition: transform var(--motion-fast, 120ms);
   }
-  .updates-table :is(th, td) {
-    vertical-align: middle;
+  .table--list [data-list-expand][aria-expanded="true"] svg {
+    transform: rotate(180deg);
   }
-  @media (min-width: 721px) {
-    .updates-table {
-      table-layout: fixed;
+  .table--list tr.list-detail > td {
+    background: var(--list-head-bg);
+    height: auto;
+  }
+  .table--list tr.list-empty td {
+    height: auto;
+    padding: var(--space-6) var(--space-4);
+  }
+  .table--list tr.list-empty:hover {
+    background: none;
+  }
+  .table--list tbody[aria-busy="true"] td {
+    height: var(--list-row-min);
+  }
+  .table--summary thead {
+    display: none;
+  }
+  .table--summary tbody th {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-regular);
+  }
+  .table--summary tbody tr:hover {
+    background: none;
+  }
+  .table-wrap--scroll {
+    max-height: 70vh;
+    overflow: auto;
+  }
+  /* Stacks into cards when the list's own box is narrow (a phone, or a wide screen with large text), not by the screen. */
+  .table-wrap:has(.table--list) {
+    container-type: inline-size;
+  }
+  @container (max-width: 50rem) {
+    .table--list {
+      table-layout: auto;
     }
-    .updates-table__app {
-      width: 20%;
+    .table--list thead {
+      display: none;
     }
-    .updates-table__image {
-      width: 28%;
+    .table--list tbody tr {
+      display: grid;
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--list-rule);
     }
-    .updates-table__installed,
-    .updates-table__latest {
-      width: 13%;
+    .table--list tbody tr:first-child {
+      border-top: 0;
     }
-    .updates-table__status {
-      width: 14%;
+    .table--list tbody :is(th, td) {
+      height: auto;
+      padding: 2px var(--space-3);
+      border: 0;
     }
-    .updates-table__actions {
-      width: 12%;
+    .table--list tbody th {
+      padding-bottom: var(--space-2);
+    }
+    .table--list td[data-label]::before {
+      content: attr(data-label) ": ";
+      color: var(--color-text-muted);
+    }
+    .table--list td.list-actions {
+      text-align: left;
+      padding-top: var(--space-2);
+    }
+    .table--list .list-actions__row {
+      justify-content: flex-start;
+    }
+    .table--list td:empty {
+      display: none;
+    }
+    .table--list tr.list-detail > td {
+      padding: var(--space-2) var(--space-3);
+    }
+    .table--list .btn {
+      min-height: var(--control-h);
+      white-space: normal;
+    }
+    .table--list .list-version {
+      white-space: normal;
+    }
+    .table--list .list-name__sub {
+      white-space: normal;
+    }
+    .table--list .list-name__tick {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .table--list tbody tr:hover,
+    .table--list tbody tr[aria-selected="true"] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+      background: none;
+    }
+    .table--list tbody tr[aria-selected="true"] {
+      outline-width: 2px;
+    }
+    .table--list .skeleton {
+      background: GrayText;
+      animation: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .table--list [data-list-expand] svg {
+      transition: none;
+    }
+    .table--list .skeleton {
+      animation: none;
     }
   }
   /* /part */
@@ -7896,6 +8839,9 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .shelf-scroller .group-complete__strip { grid-auto-columns: 96px; }
   .shelf-scroller:has(.group-complete__strip) { --shelf-cover-w: 96px; }
   .shelf-scroller:has(.discover-shelf) { --shelf-cover-w: 140px; }
+  /* The track grows past the scroller by its own negative margin (above), so the fade, the arrows and the arrow's height follow it. */
+  .shelf-scroller:has(.discover-shelf, .group-complete__strip) { --shelf-bleed: var(--space-3); --shelf-lead: var(--space-3); }
+  [data-discover="radio"] .shelf-scroller, [data-discover="music"] .shelf-scroller { --shelf-cover-ratio: 1; }
   /* Discover: Wanted and In your library sit where the Add button does, centred on its height (owner, 12 November 2026). */
   .discover-card__action { min-height: var(--control-h-compact, 32px); display: flex; align-items: center; }
   /* Play in Jellyfin (DASH-480): above the card's stretched title link, so it is its own target; 44px, never compact. */
@@ -7917,5 +8863,824 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   :root.pref-motion .tooltip {
     animation: none;
     transition: none;
+  }
+  /* part: audio-trimmer */
+  /* Audio track picker, waveform segment trimmer and credit/licence box (tv-station music). */
+  .track-list {
+    display: grid;
+    gap: var(--space-3);
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .track-list > legend {
+    font-weight: var(--weight-strong);
+    padding: 0;
+    margin-bottom: var(--space-2);
+  }
+  .track-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .track-row .option-card {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .track-row--missing .option-card {
+    background: var(--color-surface-sunken);
+    color: var(--color-text-muted);
+  }
+  .track-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .track-credit {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .waveform {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .waveform__stage {
+    position: relative;
+    height: 7.5rem;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    overflow: hidden;
+  }
+  .waveform__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .waveform__window {
+    position: absolute;
+    inset-block: 0;
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    border-inline: 2px solid var(--color-accent);
+    pointer-events: none;
+  }
+  .trim-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .range-input {
+    width: 100%;
+    min-height: var(--control-h);
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+  .credit-box {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+  .credit-box__lines {
+    white-space: pre-line;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .plain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .plain-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  @media (max-width: 560px) {
+    .track-row,
+    .trim-times {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (forced-colors: active) {
+    .waveform__stage,
+    .credit-box {
+      border-color: CanvasText;
+    }
+    .waveform__window {
+      border-color: Highlight;
+    }
+  }
+  /* /part */
+
+  /* part: schedule-grid */
+  /* Sticky-axis week/day schedule grid with keyboard pick-and-place slots and hours-range row (tv-station grid). */
+  .schedule-grid-wrap {
+    overflow: auto;
+    max-height: 75vh;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .schedule-grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 44rem;
+    table-layout: fixed;
+  }
+  .schedule-grid th,
+  .schedule-grid td {
+    border-bottom: 1px solid var(--color-surface-sunken);
+    border-right: 1px solid var(--color-surface-sunken);
+    padding: 0;
+    vertical-align: top;
+  }
+  .schedule-grid thead th {
+    position: sticky;
+    top: 0;
+    background: var(--color-surface-sunken);
+    z-index: 2;
+    padding: var(--space-2);
+    text-align: left;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .schedule-grid thead th:first-child,
+  .schedule-grid tbody th {
+    width: 4.5rem;
+  }
+  .schedule-grid tbody th {
+    position: sticky;
+    left: 0;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-2);
+    height: 36px;
+    z-index: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .schedule-grid tbody tr.is-hour th {
+    font-weight: var(--weight-strong);
+    color: var(--color-text);
+  }
+  .schedule-grid tbody tr.is-hour td,
+  .schedule-grid tbody tr.is-hour th {
+    border-top: 1px solid var(--color-divider);
+  }
+  .schedule-grid td.is-today {
+    background: var(--color-accent-soft);
+  }
+  .schedule-cell {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: var(--space-1) var(--space-2);
+    color: transparent;
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+  .schedule-cell:hover,
+  .schedule-cell:focus-visible {
+    background: var(--color-hover);
+    color: var(--color-text);
+  }
+  .schedule-grid-wrap.is-picking .schedule-cell {
+    color: var(--color-text-muted);
+  }
+  .schedule-cell.is-over {
+    background: var(--color-accent-soft);
+    outline: 2px dashed var(--color-accent);
+    outline-offset: -2px;
+  }
+  .schedule-slot {
+    display: block;
+    width: calc(100% - 4px);
+    min-height: var(--control-h);
+    margin: 2px;
+    text-align: left;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-divider);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .schedule-slot--secondary {
+    border-left-color: var(--color-text-muted);
+  }
+  .schedule-slot__title {
+    display: block;
+    font-weight: var(--weight-strong);
+  }
+  .schedule-slot__meta {
+    display: block;
+    color: var(--color-text-muted);
+  }
+  .schedule-slot.is-picked {
+    background: var(--color-accent-soft);
+    outline: 2px dashed var(--color-accent);
+  }
+  .hours-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-2);
+  }
+  @media (max-width: 640px) {
+    .hours-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .hours-row > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (forced-colors: active) {
+    .schedule-slot,
+    .schedule-grid-wrap {
+      border-color: CanvasText;
+    }
+    .schedule-slot.is-picked,
+    .schedule-cell.is-over {
+      outline-color: Highlight;
+    }
+  }
+  /* /part */
+
+  /* part: break-board */
+  /* Break-plan palette + reorderable column board with drag, keyboard pick-up and disclosure fallbacks (tv-station breaks). */
+  .break-layout {
+    display: grid;
+    grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (max-width: 52rem) {
+    .break-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .break-palette,
+  .break-columns {
+    min-width: 0;
+  }
+  .break-palette ul,
+  .break-col ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .break-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-3);
+  }
+  .break-col {
+    padding: var(--space-3);
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius);
+    min-width: 0;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .break-col.is-over {
+    outline: 3px dashed var(--color-accent);
+  }
+  .break-col ol {
+    min-height: 56px;
+  }
+  .break-item {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-surface-raised);
+    border-radius: var(--radius);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .break-item.is-held {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .break-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .break-item__grab {
+    flex: 1 1 8rem;
+    justify-content: flex-start;
+    text-align: left;
+    cursor: grab;
+  }
+  .break-item__grab[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-accent-text);
+    border-color: var(--color-accent);
+  }
+  .break-drop-marker {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--color-accent);
+    list-style: none;
+  }
+  .break-more > summary {
+    min-height: var(--control-h);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    text-decoration: underline;
+    font-weight: var(--weight-strong);
+  }
+  .break-more__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+  }
+  .break-col__warning {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--status-warning-fg);
+    border-radius: var(--radius);
+    background: var(--status-warning-bg);
+    color: var(--status-warning-fg);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+  @media (forced-colors: active) {
+    .break-item,
+    .break-col {
+      border-color: CanvasText;
+    }
+    .break-item__grab[aria-pressed="true"] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .break-item.is-held,
+    .break-col.is-over {
+      outline-color: Highlight;
+    }
+    .break-drop-marker {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+  /* /part */
+
+  /* part: colour-picker; css-only: yes */
+  /* Colour field (the kit's names): a native 44px colour input beside a hex box and a verdict (a .chip). */
+  .colour-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: flex-end;
+  }
+  .colour-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .colour-field input[type="color"] {
+    min-width: 4.5rem;
+    min-height: var(--control-h);
+    padding: var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    cursor: pointer;
+  }
+  /* /part */
+
+  /* part: broadcast-studio */
+  /* Broadcast and studio parts (DASH-699, from the TV channel replacement). The parts the kit lacked: the
+     preview stage, the inheritance row, the live contrast of the colour field, the workspace side tree, the media
+     intake, the schedule tray and the break timeline. They reuse .btn, .chip, .field, .input, .select, .icon-btn,
+     .filter-chip and .side-tree__chev, and add only what those do not cover. */
+  /* Preview stage: a 16:9 monitor. The frame is dark in every theme, as a screen is, so its ink is fixed. */
+  .preview-stage {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .preview-stage__head,
+  .preview-stage__moments,
+  .preview-stage__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+  }
+  .preview-stage__head {
+    justify-content: space-between;
+    background: var(--color-surface-sunken);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .preview-stage__title {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+  .preview-stage__moments {
+    border-top: 1px solid var(--color-divider);
+  }
+  .preview-stage__bar {
+    justify-content: space-between;
+    border-top: 1px solid var(--color-divider);
+    background: var(--color-surface-sunken);
+  }
+  .preview-stage__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .preview-stage__status {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .preview-stage__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #111318;
+    color: #ffffff;
+  }
+  .preview-stage__safe-area {
+    position: absolute;
+    inset: 6%;
+    border: 1px dashed rgb(255 255 255 / 0.55);
+    pointer-events: none;
+  }
+  .preview-stage__corners {
+    position: absolute;
+    inset: 5%;
+    display: grid;
+    grid-template: 1fr 1fr / 1fr 1fr;
+    pointer-events: none;
+  }
+  .preview-stage__corner {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-h);
+    height: var(--control-h);
+    border: 2px solid #ffffff;
+    border-radius: var(--radius);
+    background: rgb(17 19 24 / 0.85);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  .preview-stage__corner[data-corner$="left"] { justify-self: start; }
+  .preview-stage__corner[data-corner$="right"] { justify-self: end; }
+  .preview-stage__corner[data-corner^="bottom"] { align-self: end; }
+  .preview-stage__corner[aria-pressed="true"] {
+    background: #ffffff;
+    color: #111318;
+  }
+  /* A double ring, light inside and dark outside, so the focus shows over any picture. */
+  .preview-stage__corner:focus-visible {
+    outline: var(--focus-w) solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 calc(var(--focus-w) + 2px) #111318;
+  }
+  .preview-stage__logo {
+    position: absolute;
+    top: 14%;
+    right: 14%;
+    padding: var(--space-1) var(--space-3);
+    border: 2px solid #ffffff;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+  }
+  .preview-stage[data-logo-corner="top-left"] .preview-stage__logo { inset: 14% auto auto 14%; }
+  .preview-stage[data-logo-corner="bottom-left"] .preview-stage__logo { inset: auto auto 14% 14%; }
+  .preview-stage[data-logo-corner="bottom-right"] .preview-stage__logo { inset: auto 14% 14% auto; }
+  .preview-stage__caption {
+    position: absolute;
+    inset: auto 6% 22% 6%;
+    width: fit-content;
+    max-width: 60%;
+    padding: var(--space-2) var(--space-4);
+    background: #ffffff;
+    color: #111318;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    animation: preview-stage-in 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes preview-stage-in {
+    from { transform: translateX(-12%); }
+    to { transform: none; }
+  }
+  /* Motion rests on its settled frame when paused or when less motion is asked for. Replay runs one pass. */
+  .preview-stage.is-paused .preview-stage__caption,
+  :root.pref-motion .preview-stage:not(.is-replaying) .preview-stage__caption {
+    animation: none;
+  }
+  .preview-stage.is-replaying .preview-stage__caption {
+    animation: preview-stage-in 1.6s ease-out 1 both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not(.pref-motion-off) .preview-stage:not(.is-replaying) .preview-stage__caption { animation: none; }
+  }
+
+  /* Workspace side tree: branches are buttons that open a list, so it works in a desktop sidebar without role="menu". */
+  .side-tree--workspace .side-tree__group-heading {
+    margin: var(--space-2) var(--space-2) 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+  .side-tree__branch-btn,
+  .side-tree__leaf {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--control-h);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    text-align: start;
+    cursor: pointer;
+  }
+  .side-tree__branch-btn { font-weight: var(--weight-strong); }
+  .side-tree__branch-btn[aria-expanded="true"] > .side-tree__chev { transform: rotate(90deg); }
+  .side-tree__branch-btn:hover,
+  .side-tree__leaf:hover { border-color: var(--color-hover-edge); background: var(--color-surface-sunken); }
+  .side-tree__branch-btn:focus-visible,
+  .side-tree__leaf:focus-visible {
+    outline: var(--focus-w) solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  .side-tree__children {
+    display: grid;
+    gap: 2px;
+    margin: 0 0 var(--space-2) var(--space-4);
+    padding: 0 0 0 var(--space-2);
+    border-inline-start: 1px solid var(--color-divider);
+    list-style: none;
+  }
+  .side-tree__children[hidden] { display: none; }
+  .side-tree__leaf[aria-current="page"] {
+    box-shadow: inset var(--current-bar-w) 0 0 var(--color-accent);
+    background: var(--color-accent-soft);
+    font-weight: var(--weight-strong);
+  }
+
+  /* Media intake and the audio trim row. */
+  .media-intake {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .media-intake__scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .media-intake__scope > label { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+  .media-intake__dropzone {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-4);
+    border: 2px dashed var(--color-border);
+    background: var(--color-surface-raised);
+    text-align: center;
+  }
+  .media-intake__dropzone > p { margin: 0; }
+  .media-intake__dropzone.is-dragover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+  .media-intake__mount {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-3);
+    align-items: end;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-divider);
+  }
+  /* Colour field: live contrast on top of the colour-picker part. */
+  .colour-field__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .colour-field__hex {
+    width: 8rem;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .colour-field input[type="color"]:focus-visible {
+    outline: var(--focus-w) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  /* Schedule grid: a tray of shows to place, and the status line for a placement. */
+  .schedule-tray {
+    padding: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .schedule-tray .schedule-slot { width: auto; min-width: 10rem; }
+  /* Break timeline: a picture of the order and length. The list and the legend say the same in words. */
+  .break-timeline {
+    display: flex;
+    height: 28px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--series-empty);
+  }
+  .break-timeline__segment {
+    min-width: 6px;
+    border-inline-end: 1px solid var(--color-surface);
+  }
+  .break-timeline__segment[data-kind="bumper"] { background: var(--series-1); }
+  .break-timeline__segment[data-kind="promo"] { background: var(--series-2); }
+  .break-timeline__segment[data-kind="ident"] { background: var(--series-3); }
+  .break-timeline__segment[data-kind="advert"] { background: var(--series-4); }
+  .break-timeline__segment[data-kind="filler"] { background: var(--series-5); }
+  .break-timeline__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: decimal inside;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  /* /part */
+
+  /* part: settings-patterns */
+  /* Settings patterns (DASH-701): the parts every settings page that has levels shares. An origin badge says where a
+     value comes from, one Reset (named for its field) puts it back, a level hides until it is needed, a sticky
+     preview shows the result, and a workspace layout holds task-named sections. They build on .chip, .btn, .field,
+     .side-tree and the toast, and add only what those lack. LIBRARY.md, Settings patterns, has the rules. */
+  /* Origin badge: a .chip with data-origin. The words carry the level; the shape and colour repeat it. */
+  .chip[data-origin="default"] { --chip-tone: var(--status-neutral-fg); }
+  .chip[data-origin="group"] { --chip-tone: var(--status-muted-fg); }
+  .chip[data-origin="group"]::before { background: transparent; border: 2px solid currentColor; }
+  .chip[data-origin="override"] { --chip-tone: var(--status-info-fg); }
+  .chip[data-origin="override"]::before { border-radius: 0; }
+
+  /* Inheritance row: the label on the left, the origin badge and the Reset on the right. */
+  .inherit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .inherit-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .inherit-reset[hidden] { display: none; }
+  .inherit-undo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .inherit-undo[hidden] { display: none; }
+
+  /* Settings layout: the form, and a result preview beside it that stays in view. Two columns on a wide page, one
+     on a narrow page (the preview then follows the form and does not stick). */
+  .settings-layout { display: grid; gap: var(--space-5); align-items: start; }
+  .settings-layout__form { display: grid; gap: var(--space-4); min-width: 0; }
+  .settings-preview {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .settings-preview__title { margin: 0; font-size: var(--text-md); }
+  .settings-preview__body {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: 1px solid var(--color-divider);
+    background: var(--color-surface-sunken);
+    overflow-wrap: anywhere;
+  }
+  .settings-preview__body[data-size="large"] { font-size: var(--text-lg, 1.25em); }
+  .settings-preview__body[data-tone="warning"] { border-inline-start: 4px solid var(--status-warning-fg); }
+  .settings-preview__body[data-tone="info"] { border-inline-start: 4px solid var(--status-info-fg); }
+  @media (min-width: 52rem) {
+    .settings-layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem); }
+    .settings-layout__aside { position: sticky; top: var(--space-4); }
+  }
+  /* A region that scrolls inside a page or a slide-out; the sticky preview then sticks to its top. */
+  .settings-scroll { max-height: 28rem; overflow: auto; padding: var(--space-3); border: 1px solid var(--color-divider); }
+
+  /* Settings level: a level that shows only when more than one exists (data-level-min on the part). */
+  .settings-level[hidden] { display: none; }
+
+  /* Settings workspace: a side tree of task-named sections, and the section beside it. A narrow page folds the tree
+     into a Sections button. */
+  .settings-workspace { display: grid; gap: var(--space-4); align-items: start; }
+  .settings-workspace__main { min-width: 0; display: grid; gap: var(--space-4); }
+  .settings-workspace__panel:focus-visible { outline: var(--focus-w) solid var(--color-focus); outline-offset: 2px; }
+  .settings-workspace__menu > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  .settings-workspace__menu > summary:focus-visible { outline: var(--focus-w) solid var(--color-focus); outline-offset: 2px; }
+  a.side-tree__leaf { text-decoration: none; }
+  @media (min-width: 52rem) {
+    .settings-workspace { grid-template-columns: 15rem minmax(0, 1fr); }
+    .settings-workspace__menu > summary { display: none; }
+  }
+  /* /part */
+  /* 12. Print (owner, 9 December 2026, DASH-716, UX proposal U6) -------------------------------------------
+     Help, release notes, a slide-out and any content page print as a plain document: the side menu, header, footer,
+     page topics, banner, toasts, the slide-out's backdrop, Close and its footer buttons are left out, a slide-out
+     opens out of its fixed box so its text flows across as many pages as it needs, and the colours are the Light
+     neutrals whatever theme is on screen (no dark page, no ink wasted). Web addresses of links in a slide-out or a
+     .prose document are written after the link text, so a paper copy keeps them. Mark anything else that should not
+     print with .no-print. This is the one print section: the kit's card and table rules (DASH-700) are in it. A slide-out must be a child of body (the library's own openers make it one). */
+  @media print {
+    :root:root:root:root {
+      color-scheme: light;
+      --color-bg: #fff !important; --color-header: #fff !important; --color-surface: #fff !important;
+      --color-surface-raised: #fff !important; --color-surface-sunken: #fff !important; --color-panel-header: #fff !important;
+      --color-slide-header: #fff !important; --color-accent-soft: #fff !important; --color-control-active: #fff !important;
+      --color-text: #000 !important; --color-text-muted: #333 !important; --color-accent: #003d7a !important;
+      --color-border: #555 !important; --color-divider: #777 !important; --color-hover: transparent !important;
+      --shadow-raised: none !important; --shadow-card: none !important; --glass-filter: none !important;
+    }
+    .skip-link, .rail, .site-header, .site-footer, .menu-tabs, .topic-tabs, .page-banner, .toast-region, .toasts, .save-bar,
+    .selection-bar, .phone-menu, .no-print,
+    .side-panel-backdrop, .side-panel .panel-header .icon-btn, .side-panel__foot { display: none !important; }
+    body:has(.side-panel-layer:not([hidden])) > :not(.side-panel-layer, script, style) { display: none !important; }
+    html, body { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; }
+    .with-rail { padding-left: 0 !important; }
+    .side-panel-layer:not([hidden]) { position: static !important; display: block !important; height: auto !important; overflow: visible !important; }
+    .side-panel { position: static !important; width: auto !important; height: auto !important; border: 0 !important; background: #fff !important; animation: none !important; display: block !important; }
+    .side-panel__body, .panel-header { position: static !important; overflow: visible !important; background: #fff !important; }
+    main, .prose { max-width: none !important; overflow: visible !important; }
+    .table-wrap { overflow: visible !important; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    figure, pre, tr, .panel, .card, .device-code__card, .table-wrap, .notice { break-inside: avoid; }
+    .card, .device-code__card, .table-wrap { box-shadow: none !important; border-color: #000 !important; }  /* a sign-in card and tables print in black on white (DASH-700) */
+    thead { display: table-header-group; }
+    :is(.side-panel, .prose) a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; overflow-wrap: anywhere; }
+    * { animation: none !important; transition: none !important; }
   }
 }
