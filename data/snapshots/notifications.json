@@ -1,7 +1,7 @@
 {
  "id": "notifications",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/notifications/starboard-plugin.json",
- "fetched_at": "2026-11-30T13:17Z",
+ "fetched_at": "2026-12-08T16:44Z",
  "sha256": "d797092799abcd0d4f08e0a49305a9d3165dd997f96951fbbbaa6732389c42d6",
  "starboard_check": "v0.29.0",
  "problems": [],
