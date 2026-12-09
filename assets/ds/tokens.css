@@ -25,6 +25,11 @@
   /* For code, addresses and keys: the system's own monospace face, so nothing more is downloaded. */
   --font-mono: ui-monospace, monospace;
   --text-scale: 1;
+  /* Controls and space grow with the words (DASH-716, 9 December 2026): at the larger text sizes the heights and the
+     gaps follow 60 percent of the text step, so a button stays in proportion with its label (at 175 percent text,
+     1.45 times: a 44px control becomes 64px, a 16px gap 23px). At 100 percent it is 1, so 44px stays the least
+     control height and the touch target. The words themselves still follow the full step. */
+  --size-scale: calc(1 + (var(--text-scale) - 1) * 0.6);
   --text-xs: calc(0.75rem * var(--text-scale));
   --text-sm: calc(0.875rem * var(--text-scale));
   --text-md: calc(1rem * var(--text-scale));
@@ -40,20 +45,20 @@
   --weight-heading: 600;
 
   /* Space: a 4px scale. */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
+  --space-1: calc(4px * var(--size-scale));
+  --space-2: calc(8px * var(--size-scale));
+  --space-3: calc(12px * var(--size-scale));
+  --space-4: calc(16px * var(--size-scale));
+  --space-5: calc(20px * var(--size-scale));
+  --space-6: calc(24px * var(--size-scale));
+  --space-8: calc(32px * var(--size-scale));
+  --space-10: calc(40px * var(--size-scale));
+  --space-12: calc(48px * var(--size-scale));
 
   /* Size. 44px is the control height and the touch target everywhere; 32px only inside dense tables,
      never for the only way to do something. */
-  --control-h: 44px;
-  --control-h-compact: 32px;
+  --control-h: calc(44px * var(--size-scale));
+  --control-h-compact: calc(32px * var(--size-scale));
   --icon-sm: 16px;
   --icon-md: 18px;
   --icon-lg: 20px;
@@ -68,8 +73,8 @@
      set these two to --status-success-fg and --status-danger-fg, which pass contrast on every surface. */
   --color-success-text: var(--color-text);
   --color-danger-text: var(--color-text);
-  --header-h: 64px;
-  --tabs-h: 48px;
+  --header-h: calc(64px * var(--size-scale));
+  --tabs-h: calc(48px * var(--size-scale));
   /* The side menu grows with the text, so its names never break in the middle of a word or run past its edge
      (DASH-437): room for the widest one-word name (Feedback, Starboard) at --text-xs, plus the menu's padding,
      its border and a thin scroll bar for short windows. Never narrower than 88px. Wider spacing needs more room. */
@@ -119,6 +124,14 @@
      so the edge is at least 3:1 against whatever the item sits on, in every theme and with every accent. */
   --color-hover: color-mix(in srgb, var(--color-text) 7%, transparent);
   --color-hover-edge: var(--color-border);
+  /* Table and list rows (28 November 2026, owner: one hover for every list): hover, chosen, the edge on a chosen row that
+     is hovered, the header band, the rule between rows and the least row height. Every table and list row uses these. */
+  --list-hover-bg: var(--color-hover);
+  --list-selected-bg: var(--color-control-active);
+  --list-edge: var(--color-hover-edge);
+  --list-head-bg: var(--color-surface-sunken);
+  --list-rule: var(--color-divider);
+  --list-row-min: 3.5rem;
   /* Glass (owner, 18 November 2026: "keep some of the transparency effects and a bit more glass effect"): the header,
      side menu, menus, slide-outs and dialogs are frosted layers. --glass-alpha is how much of the surface colour
      shows: the least that still gives secondary text 4.5:1 with black (or, in dark, white) right behind the glass,
@@ -209,6 +222,32 @@
   --status-muted-bg: #262a33;
   --status-muted-fg: #b3b9c5;
   color-scheme: dark;
+}
+
+/* Soft dark (owner, 9 December 2026, DASH-716, UX proposal U3): a second dark appearance beside Dark, for people who find
+   near-black pages and pure white text too harsh. Blue-grey surfaces and soft white text (11.5:1 on the page, against
+   16.3:1 in Dark), edges still 3:1 or more. Dark stays as it was. It is Dark with data-dark="soft" on <html>
+   (data-theme stays "dark", so every dark rule in components.css and in an app still applies; applyTheme("soft-dark")
+   sets both). It sets the neutrals and the Blue accent; each accent in palettes/ has its own Soft dark rule that sets
+   only its accent colours, so the surfaces are the same with every accent. High contrast keeps its own colours.
+   Specificity is one step above a palette's own dark surfaces, so Soft dark wins them. tools/check_accents.py checks
+   every pair in it, with every accent. */
+:root[data-theme="dark"][data-dark="soft"]:not(.pref-contrast) {
+  --color-bg: #2a2d33;
+  --color-header: #2a2d33;
+  --color-surface: #33373e;
+  --color-surface-raised: #3b4048;
+  --color-surface-sunken: #24272c;
+  --color-text: #e8eaee;
+  --color-text-muted: #c0c6d0;
+  --color-border: #a4acb8;
+  --color-divider: #7d8593;
+  --color-accent: #7fcfff;
+  --color-accent-soft: #2e4a63;
+  --color-panel-header: #3b4048;
+  --color-focus: #ffffff;
+  --color-hover: color-mix(in srgb, var(--color-text) 5%, transparent); /* a lighter fill than Dark's 9%, so every accent keeps 4.5:1 on a hovered item */
+  --glass-alpha: 96%; /* the glass shows less of what is behind it, so accents keep 4.5:1 on it when white is behind */
 }
 
 /* High contrast: stronger text, borders and focus; borders instead of shadows. */
@@ -321,4 +360,12 @@
 [data-shadows="off"] {
   --shadow-raised: none;
   --shadow-card: none;
+}
+
+/* Reduce transparency: solid surfaces and no backdrop blur when the device asks for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-alpha: 100%;
+    --glass-filter: none;
+  }
 }

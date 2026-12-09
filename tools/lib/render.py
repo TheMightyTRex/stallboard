@@ -182,7 +182,7 @@ def display_panel():
   <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="display-h">
     <div class="panel-header"><h2 class="panel-header__title" id="display-h">Display and accessibility</h2><button class="icon-btn" type="button" data-closes aria-label="Close display and accessibility">{icon("x")}</button></div>
     <form class="side-panel__body" id="display-form" data-display-save="stallboard-display">
-      {seg("theme", "Theme", [("system", "Match device"), ("light", "Light"), ("dark", "Dark")], "light")}
+      {seg("theme", "Theme", [("system", "Match device"), ("light", "Light"), ("dark", "Dark"), ("soft-dark", "Soft dark")], "light")}
       {seg("text", "Text size", [("100", "100%"), ("125", "125%"), ("150", "150%"), ("175", "175%")], "100")}
       {seg("motion", "Reduce motion", [("device", "Match device"), ("on", "Active"), ("off", "Inactive")], "device")}
       <label class="switch"><span>High contrast</span><input type="checkbox" role="switch" data-display="contrast"></label>
@@ -642,7 +642,7 @@ def plugin_page(p, sb, plugins=()):
     if p["older_versions"]:
         old = f'<p class="muted">Older versions Starboard can fall back to: {esc(", ".join(v["version"] for v in p["older_versions"]))}.</p>'
     same = [x for x in sorted(plugins, key=lambda x: x["name"].lower()) if x["kind"] == p["kind"] and x["id"] != p["id"]][:4]
-    more_html = f'<section class="wrap more" aria-labelledby="more-h"><h2 id="more-h">More in {esc(p["kind"])}</h2><ul class="grid tiles">{"".join(tile(x, 1, data=False) for x in same)}</ul></section>' if same else ""
+    more_html = f'<section class="wrap more-in" aria-labelledby="more-h"><h2 id="more-h">More in {esc(p["kind"])}</h2><ul class="grid tiles">{"".join(tile(x, 1, data=False) for x in same)}</ul></section>' if same else ""
     body = f'''
 <main id="main"><div id="plugin">
     <header class="phead kind-{KINDS[p["kind"]][0]}"><div class="wrap">

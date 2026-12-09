@@ -130,8 +130,8 @@ class Shelf(unittest.TestCase):
             self.assertIn(f"<dt>{w}</dt>", strip)
         self.assertEqual(len(re.findall(r'<li class="tile ', page.split('id="more-h"', 1)[1])), 4)
 
-    def test_the_spacing_tokens_are_defined(self):
+    def test_the_store_uses_the_design_system_spacing(self):
         import helpers as h
         css = (h.ROOT / "assets" / "store.css").read_text()
-        for i in range(1, 10):
-            self.assertIn(f"--sp-{i}:", css)
+        self.assertNotIn("--sp-", css)
+        self.assertIn("var(--space-4)", css)

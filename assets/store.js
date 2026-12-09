@@ -19,7 +19,7 @@
     const form = $("#display-form"), say = $("#display-status");
     if (!form || !say) return;
     const names = { theme: "Theme", text: "Text size", motion: "Reduce motion", contrast: "High contrast", underline: "Underline links", spacing: "Wider text spacing", shadows: "Remove drop shadows" };
-    const words = { system: "Match device", light: "Light", dark: "Dark", device: "Match device", on: "Active", off: "Inactive" };
+    const words = { system: "Match device", light: "Light", dark: "Dark", "soft-dark": "Soft dark", device: "Match device", on: "Active", off: "Inactive" };
     form.addEventListener("change", (e) => {
       const el = e.target.closest("[data-display]"); if (!el) return;
       const k = el.dataset.display;

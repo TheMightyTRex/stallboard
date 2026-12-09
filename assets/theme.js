@@ -10,9 +10,10 @@
     if (!p.theme) { var old = localStorage.getItem("stallboard-theme"); if (old === "dark" || old === "light") p.theme = old; }  /* the old colour switch */
   } catch (e) { /* storage may be blocked */ }
   var dark = false;
-  if (p.theme === "dark") dark = true;
+  if (p.theme === "dark" || p.theme === "soft-dark") dark = true;
   if (p.theme === "system") { try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { /* fine */ } }
   if (p.theme) h.dataset.theme = dark ? "dark" : "light";
+  if (p.theme === "soft-dark") h.dataset.dark = "soft";
   if (p.text === "125" || p.text === "150" || p.text === "175") h.classList.add("pref-text-" + p.text);
   if (p.motion === "on") h.classList.add("pref-motion");
   if (p.motion === "off") h.classList.add("pref-motion-off");
