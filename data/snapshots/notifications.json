@@ -1,14 +1,14 @@
 {
  "id": "notifications",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/notifications/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "d797092799abcd0d4f08e0a49305a9d3165dd997f96951fbbbaa6732389c42d6",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/notifications/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "79291fb1325a7062c3900411d793e87d10ea367d491208be1407f1c769e8d37e",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "notifications",
   "name": "Notifications",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "Sends Starboard's events to email, Telegram, Discord, Signal, Pushover, ntfy or a webhook, in plain words, and a weekly New this week.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -42,6 +42,26 @@
    }
   },
   "versions": [
+   {
+    "version": "1.5.0",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Added",
+      [
+       "One choice for what to send: Recommended, Only what needs you now, Everything or Custom. New installs start on Recommended, which sends what the switches sent before."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "The What to send switches are used only on Custom. If you are updating, Custom is chosen for you, so nothing changes until you pick another.",
+       "Ways to send are labelled optional and listed from the quickest to set up (ntfy, Telegram, Discord) to the longest (email). A way stays off until you turn on its Send by switch.",
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.4.2",
     "date": "2026-11-28",

@@ -1,14 +1,14 @@
 {
  "id": "direct-play",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/direct-play/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "3ed1328764d59126354717408bb40be3b4d441fd613cb2c094b8f2d53a84aefd",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/direct-play/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:12Z",
+ "sha256": "9cd463aa526ec4a9d59a7b53a7fdf9cf95201ad1db1d6e750fb85811c5975287",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "direct-play",
   "name": "Direct play",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Makes your films and series play directly on the devices you choose, so Jellyfin does not convert them as they play. It works on one file at a time, in the hours you choose.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-direct-play@sha256:a9a64c3d866b79639012cf343148a3da2c1f837aed3d3bce5db7c58a52fc0ae4",
+    "image": "ghcr.io/themightytrex/starboard-plugin-direct-play@sha256:13f64127fe7d23212db94d8edf12b38897c40e137b129fb565481e23f5efc02c",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -43,13 +43,33 @@
   },
   "versions": [
    {
+    "version": "1.0.5",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer settings: devices are in two groups (streaming boxes and sticks, televisions and browsers), the slow work is in Re-encode large files, and each setting says whether it only repackages a file or re-encodes the picture.",
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version."
+      ]
+     ],
+     [
+      "Fixed",
+      [
+       "A full disk: when the disk has no room to write its progress, it no longer stops working until it is restarted. The progress is kept and written as soon as there is room, a file that ran out of room is not marked as failed, and half-written files are removed. The page says the disk is full."
+      ]
+     ]
+    ]
+   },
+   {
     "version": "1.0.4",
     "date": "2026-11-26",
     "groups": [
      [
       "Changed",
       [
-       "Plainer wording in the text and help pages. How it works has not changed."
+       "Plainer wording in the text and help pages. How it works has not changed.",
+       "Clearer settings: devices are in two groups (streaming boxes and sticks, televisions and browsers), the slow work is in Re-encode large files, and each setting says whether it only repackages a file or re-encodes the picture. How it works has not changed."
       ]
      ]
     ]

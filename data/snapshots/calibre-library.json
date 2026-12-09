@@ -1,14 +1,14 @@
 {
  "id": "calibre-library",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/calibre-library/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "955af21e43440fcf10158728f85c01fb7e50440248c426d19e44ac59f349547c",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/calibre-library/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:12Z",
+ "sha256": "a54b5cbe74ab70713b2c6eb2f8109192c5feaf30be33d8200d769a921d29c494",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "calibre-library",
   "name": "Calibre library maker",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Makes a Calibre library from the books in your books folder, in a new folder beside it, so Calibre-Web has something to open. Your own books are never changed.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -20,7 +20,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-calibre-library@sha256:169cd8b2df2ee4d6483a914ede50cee6b3980dabbea25cae59624a654324b250",
+    "image": "ghcr.io/themightytrex/starboard-plugin-calibre-library@sha256:a80e219f0e355ff0d290cf8d91194f6907344676829d29a79bb7135add705697",
     "port": 8080,
     "network": "default",
     "start": "when_needed",
@@ -36,6 +36,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.2",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.1",
     "date": "2026-11-26",

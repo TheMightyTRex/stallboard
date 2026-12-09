@@ -1,14 +1,14 @@
 {
  "id": "audio-description",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/audio-description/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "32c113493e1d0e6910625ef89855152c5a1ebf09fe22fdbcce3d2a4079855209",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/audio-description/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:12Z",
+ "sha256": "afbcd0a2704f4e025efd221e28fb6533f34bbceb5ba31f4e5adaaedf0dcbdd76",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "audio-description",
   "name": "Audio description",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Finds films and series in Jellyfin that have a described sound track for blind and partially sighted people, and tags them. Plays it for people who choose it. Prefers releases with one.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -43,6 +43,19 @@
    }
   },
   "versions": [
+   {
+    "version": "1.5.3",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer about what it changes: the collection setting says it is the only change made in Jellyfin, that files are never touched, and how long the daily check can take.",
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.5.2",
     "date": "2026-11-28",

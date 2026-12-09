@@ -1,14 +1,14 @@
 {
  "id": "library-cleanup",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/library-cleanup/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "05709f403672e19c6d9343b431c9b46e296f52e747867458d1bf8b79f2afa6c9",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/library-cleanup/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "23f281216026b363349c944b9b7e323ebfc970137535b7ba4fcdf20e52f496d2",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "library-cleanup",
   "name": "Library clean-up",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Moves films and series to the holding folder when everyone has watched them, or nobody has for a long time. This stops your disks filling up. It never deletes, and each can be put back.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-library-cleanup@sha256:af34a463bd0fd8620b8dfdeded5bf39f240ec9419a809be31ebe2cd7db0c7db2",
+    "image": "ghcr.io/themightytrex/starboard-plugin-library-cleanup@sha256:f9394f00548920683a781197b5b29a8a7fe7d5966845c9f1d0f7eb71bdf75a99",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -43,6 +43,19 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.0",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Preview first: the daily move waits until you have opened Preview with the rules as they are now, and again after you change a rule. The turn on switch is the last setting, and the card and Preview say Nothing is deleted. A plug-in that has already moved items carries on as before.",
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.5",
     "date": "2026-11-28",

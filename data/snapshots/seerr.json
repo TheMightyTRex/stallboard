@@ -1,9 +1,9 @@
 {
  "id": "seerr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/seerr/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/seerr/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
  "sha256": "4102c4fb50e76d1b050a5fa1c3bd88e80cc2a0c9c191b160cf5064b048cd0506",
- "starboard_check": "v0.29.0",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "seerr",

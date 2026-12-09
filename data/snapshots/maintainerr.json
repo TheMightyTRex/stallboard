@@ -1,9 +1,9 @@
 {
  "id": "maintainerr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/maintainerr/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/maintainerr/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
  "sha256": "749a91e5c45f204a9138d25702a481367db91ee09280cd7b6860579159c9a4f6",
- "starboard_check": "v0.29.0",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "maintainerr",
