@@ -268,10 +268,12 @@ class Hostile(unittest.TestCase):
 
     def test_a_stale_snapshot_is_left_out_and_said(self):
         d = scratch_root(["direct-play", "kavita"])
-        plugins, warnings, files = build.build(d / "site", TODAY + dt.timedelta(days=20), root=d)
+        # Dated from the snapshots themselves, so a refresh of them does not break the test.
+        fetched = max(dt.date.fromisoformat(json.loads(f.read_text())["fetched_at"][:10]) for f in (d / "data" / "snapshots").glob("*.json"))
+        plugins, warnings, files = build.build(d / "site", fetched + dt.timedelta(days=20), root=d)
         self.assertEqual(plugins, [])
         self.assertTrue(any("LEFT OUT" in w and "20 days old" in w for w in warnings))
-        _, warnings, _ = build.build(d / "site", TODAY + dt.timedelta(days=10), root=d)
+        _, warnings, _ = build.build(d / "site", fetched + dt.timedelta(days=10), root=d)
         self.assertEqual([w for w in warnings if "LEFT OUT" in w], [])
         shutil.rmtree(d)
 
