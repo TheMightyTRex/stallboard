@@ -1,0 +1,45 @@
+{
+ "id": "style-eras",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/60addb76b28f0958b81eca9d441b328d47fdb49b/style-eras/starboard-plugin.json",
+ "fetched_at": "2026-12-09T17:53Z",
+ "sha256": "9b2af402f967a31b3ed815e181f529c00267e7c246a3287baafe4a2378703d5d",
+ "starboard_check": "v0.41.0",
+ "problems": [],
+ "manifest_data": {
+  "id": "style-eras",
+  "name": "Style eras",
+  "version": "0.1.0",
+  "description": "18 styles for Display from the history of desktop and phone design, retro to recent, each checked for contrast.",
+  "author": "TheMightyTRexUK",
+  "licence": "MIT",
+  "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/style-eras",
+  "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
+  "starboard_api": ">=1.14 <2.0",
+  "permissions": [
+   "appearance:styles"
+  ],
+  "needs": [],
+  "containers": [],
+  "resources": {},
+  "versions": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Added",
+      [
+       "18 styles from three design histories, with light and dark sets for each."
+      ]
+     ]
+    ]
+   }
+  ],
+  "logo": {
+   "file": "logo.svg",
+   "alt": "Style eras logo"
+  }
+ },
+ "logo": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5TdHlsZSBlcmFzIGxvZ288L3RpdGxlPjxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjExIiBmaWxsPSIjMGI1Y2FkIiAvPjxwYXRoIGQ9Ik0yNCAxMGExNCAxNCAwIDEgMCAwIDI4YzIuMyAwIDMuMi0xLjcgMi4zLTMuNC0uOS0xLjguMy0zLjkgMi40LTMuOUgzMmE2IDYgMCAwIDAgNi02YzAtOC4yLTYuMy0xNC43LTE0LTE0Ljd6IiBmaWxsPSIjZmZmZmZmIiAvPjxjaXJjbGUgY3g9IjE2LjUiIGN5PSIyMyIgcj0iMi42IiBmaWxsPSIjMGI1Y2FkIiAvPjxjaXJjbGUgY3g9IjIxLjUiIGN5PSIxNi41IiByPSIyLjYiIGZpbGw9IiMwYjVjYWQiIC8+PGNpcmNsZSBjeD0iMjkuNSIgY3k9IjE3IiByPSIyLjYiIGZpbGw9IiMwYjVjYWQiIC8+PC9zdmc+",
+ "logo_note": ""
+}
