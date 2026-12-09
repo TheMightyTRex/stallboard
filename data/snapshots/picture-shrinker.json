@@ -1,14 +1,14 @@
 {
  "id": "picture-shrinker",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/picture-shrinker/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "bc8e4ccdb080c995c452349f0a66c26e75ec912c9f2f62f06c64543d999b8cbc",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/picture-shrinker/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "86da2266f61a81517f3aa0093265662f26ee862ca7ce211d533ed6a9ff4fd16f",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "picture-shrinker",
   "name": "Picture shrinker",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Shrinks the posters and photos of people Jellyfin keeps, so they take less space. You choose: keep a backup of each original, or shrink without a backup.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-picture-shrinker@sha256:aec654578cb99b6aabd564c1e1642b230859d300d0b48e12c71fc0100bdbe041",
+    "image": "ghcr.io/themightytrex/starboard-plugin-picture-shrinker@sha256:9b9e879e294b99714550cef0219d3d1512ded1ed529872348b4317793de64989",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -42,6 +42,27 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.5",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Added",
+      [
+       "One choice for sizes and quality: Balanced, Gentle, Maximum saving or Custom. New installs start on Balanced, which is the same as the old defaults."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "Cannot be held up at start: setting the disk priority now gives up after 10 seconds instead of waiting.",
+       "Reaches Starboard through its socket: when Starboard gives one (Starboard 0.22 and later), the plug-in uses it, so it works on its own network.",
+       "The nine size and quality numbers are now in Custom sizes and quality and are used only when you choose Custom. If you are updating, Custom is chosen for you, so nothing changes until you pick another.",
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.2.4",
     "date": "2026-11-28",

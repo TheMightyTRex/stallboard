@@ -1,14 +1,14 @@
 {
  "id": "checkrr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/checkrr/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "a5528d0795b81dc12711e1b81c7aeeb567f943b81104b9b403c9ddda371dac11",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/checkrr/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:12Z",
+ "sha256": "659b32aca4046f92d3d203c869b5b441a8ccd63cbc822a55a2b906d46b181a1c",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "checkrr",
   "name": "Checkrr",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Checkrr checks your films and series for damaged files each Sunday night and lists them. It only reports: it never deletes, moves or replaces a file, and reads your media read only.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -53,6 +53,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.2",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: the helper refuses a request with a bad length, so it cannot be held up. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.1",
     "date": "2026-11-26",

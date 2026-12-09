@@ -1,14 +1,14 @@
 {
  "id": "remote-access",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/remote-access/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "fd7b38f636eba9a581483fcc330c8c21a0de35cf163c27500161f6cc7aa03fb1",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/remote-access/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "c1b503020f9a367711f2cad6148ea41cff301fae617a1ed7189a8737c1b73862",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "remote-access",
   "name": "Remote access",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Starboard, Jellyfin and Audiobookshelf away from home through Tailscale or Cloudflare Tunnel, with no port opened on your router.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -23,7 +23,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-remote-access@sha256:adba82f2f4227dd1475cf7972b052180abb81dddc6b36b386b143a1118a18f63",
+    "image": "ghcr.io/themightytrex/starboard-plugin-remote-access@sha256:c7f67eadd96cf659c2b246654d88c7667ab73de886cf7816aaed8d823d7ab300",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -39,6 +39,19 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.6",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safe to update: an update waits for a connection test or a restart that is running, and the card builds its status the same way as the other plug-ins. Reaches Starboard through its socket when Starboard gives one.",
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.5",
     "date": "2026-11-26",

@@ -1,14 +1,14 @@
 {
  "id": "tv-station",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/tv-station/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "f5450f5079bab5612db9027c20a38e32c176d1f3f52d714fe9efd6b767b9d612",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/tv-station/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "1bf45d0b8021144fe5d02b253c5343602b46b43f2a4d9bacc2febd98d5b99cc7",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "tv-station",
   "name": "Create your own TV channel",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "description": "Your own TV channels in Jellyfin's Live TV, made from your films and series. Add your own branding with an corner logo, short title clips, transitions, Coming up next cards and coming-up trailers.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:ba24d37b2448da6883a7ff76b2dc40b8a0094b26c407b625b3213af5c4d47137",
+    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:a9395a1a482e8ebf6f11d54a222a42bd3d045e0872f7ec555a3be6bde5e795dc",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -43,6 +43,19 @@
    }
   },
   "versions": [
+   {
+    "version": "0.21.1",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version.",
+       "Design system copy updated: it uses the latest shared styles (the copy button, 24 pixel tick boxes, a clearer focus ring on tables, controls that stay in proportion at large text, Soft dark and a print rule)."
+      ]
+     ]
+    ]
+   },
    {
     "version": "0.21.0",
     "date": "2026-11-30",
@@ -320,18 +333,6 @@
       "Fixed",
       [
        "Moving a programme with the keyboard on the schedule grid: focus goes straight to the programme at its new time, so a screen reader no longer reads the old time first, and the reason a move cannot be made is said once the actions have closed."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.6",
-    "date": "2026-11-20",
-    "groups": [
-     [
-      "Changed",
-      [
-       "Busy buttons on the schedule grid show a turning ring while Starboard works, such as Suggest a week, the same as the rest of Starboard."
       ]
      ]
     ]

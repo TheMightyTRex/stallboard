@@ -1,14 +1,14 @@
 {
  "id": "outside-services",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/outside-services/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "f3c95dcd36629c4a7f3562678d5c33c8de2628653277eef4b406d3b35bea9dd0",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/outside-services/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "df35fd9180c91fde262cbe11e7618f7e84dd88a0939dcc7e22ad61cc94fb3731",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "outside-services",
   "name": "Uptime and status",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Checks your router, NAS, websites and more by address, port, ping, DNS or heartbeat. It keeps 90 days of response times, and has certificates, maintenance windows and a status page.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -24,7 +24,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-outside-services@sha256:27bfe3da0a4cbd9e0ea5b1e1c46f48b5ab4fa672992adbafa1e6a014e52621aa",
+    "image": "ghcr.io/themightytrex/starboard-plugin-outside-services@sha256:4f87c4f11323c6d16a5f43b5d0fa7bd783f4d400272409d7a1b45ef010fec382",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -40,6 +40,19 @@
    }
   },
   "versions": [
+   {
+    "version": "2.1.2",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version.",
+       "Design system copy updated: it uses the latest shared styles (the copy button, 24 pixel tick boxes, a clearer focus ring on tables, controls that stay in proportion at large text, Soft dark and a print rule)."
+      ]
+     ]
+    ]
+   },
    {
     "version": "2.1.1",
     "date": "2026-11-26",

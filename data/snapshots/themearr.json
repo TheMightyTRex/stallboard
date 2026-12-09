@@ -1,14 +1,14 @@
 {
  "id": "themearr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/themearr/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "151611835ad7772028fb487d91a15bd4a469bbdb0f3fb5052fec4eec93d8ec06",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/themearr/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:13Z",
+ "sha256": "c12c2deb7f77376e91645b1e2d4dd2b7cf78ddadb4ef68ab778507fed0f47d92",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "themearr",
   "name": "Themearr",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Themearr puts a theme tune, theme.mp3, in the folder of each film Reelix has, and Jellyfin plays it on the film's page. It needs a RapidAPI key to fetch the tunes.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -57,6 +57,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.3",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: the helper refuses a request with a bad length, so it cannot be held up. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.2",
     "date": "2026-11-28",
