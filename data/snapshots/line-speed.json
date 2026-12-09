@@ -1,14 +1,14 @@
 {
  "id": "line-speed",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/line-speed/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "bf0b58f418cd450513b375e483bcc6cb1b2098aa6ed8e8f3eff249e74d79f896",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/line-speed/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:49Z",
+ "sha256": "7078f0ee9c54265c15a9aed4c35348f6e11d8b537af0262109af4d95451a73fe",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "line-speed",
   "name": "Line speed",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Tests your internet download speed once a night, outside download hours, and keeps a week of results.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -38,6 +38,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.6",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.5",
     "date": "2026-11-26",

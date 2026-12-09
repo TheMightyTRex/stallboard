@@ -1,0 +1,33 @@
+{
+ "summary": "A first version of single sign-on: an on and off switch and the Tailscale name the sign-in provider will use.",
+ "does": [
+  "Single sign-on is planned to give your apps and the people who use them one sign-in. This first version has no sign-in provider yet. It holds an on and off switch and the Tailscale name of your server, which ends in .ts.net, and checks that the name is written correctly.",
+  "It keeps the first valid name, because passkeys are tied to that address for ever. If the name in the settings later differs, the card says so, and Use the new address asks before it changes the kept name. It makes no network call and never asks Tailscale. It is off until you turn it on."
+ ],
+ "for": "People who want to prepare their server's sign-in address now. Anyone who needs a working single sign-on today should wait for a later version.",
+ "needs": "Your server's Tailscale name, found in Tailscale's admin page under Machines. Tailscale needs MagicDNS and HTTPS certificates turned on for the provider to have a secure address later. Needs plug-in API 1.21 or later.",
+ "shows": "One dashboard card, Single sign-on, with a status of Off, Needs a name, Waiting for provider or Name changed. Its settings are Use single sign-on and This server's Tailscale name, with two buttons, Check the name and Use the new address. It asks for no permission.",
+ "tags": [
+  "single sign-on",
+  "sign in",
+  "login",
+  "passkey",
+  "tailscale",
+  "accounts",
+  "security"
+ ],
+ "unclear": [],
+ "sources": [
+  "single-sign-on/README.md",
+  "single-sign-on/starboard-plugin.json",
+  "help/plugins/single-sign-on/dashboard-card.md",
+  "help/plugins/single-sign-on/settings.md",
+  "help/plugins/single-sign-on/install.md"
+ ],
+ "media_servers": [
+  "jellyfin",
+  "plex",
+  "emby"
+ ],
+ "media_servers_basis": "none"
+}

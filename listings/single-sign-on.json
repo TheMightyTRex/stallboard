@@ -1,0 +1,16 @@
+{
+ "id": "single-sign-on",
+ "name": "Single sign-on",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/single-sign-on/starboard-plugin.json",
+ "maker": "TheMightyTRexUK",
+ "listed_at": "2026-12-09",
+ "reviewed": {
+  "by": "TheMightyTRexUK",
+  "at": "2026-12-09",
+  "version": "0.1.2"
+ },
+ "kind": "System",
+ "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/single-sign-on/index.html",
+ "pitch": "One sign-in for your apps. First version: the switch and the name.",
+ "own": true
+}

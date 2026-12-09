@@ -1,0 +1,121 @@
+{
+ "id": "ups-power",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/ups-power/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:49Z",
+ "sha256": "981c3e1cd2a9005b6818e51c4d73c97bfc3180ced977509c9ce67848e1d02d6a",
+ "starboard_check": "v0.41.0",
+ "problems": [],
+ "manifest_data": {
+  "id": "ups-power",
+  "name": "UPS and power",
+  "version": "0.2.2",
+  "description": "Load, battery and time left of your UPS on a card, and an alert when the mains power is lost, read from NUT or PeaNUT.",
+  "author": "TheMightyTRexUK",
+  "licence": "MIT",
+  "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/ups-power",
+  "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
+  "starboard_api": ">=1.24 <2.0",
+  "permissions": [
+   "network:lan",
+   "alerts:send",
+   "power:hold"
+  ],
+  "needs": [],
+  "containers": [
+   {
+    "name": "main",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "port": 8080,
+    "network": "lan",
+    "start": "always",
+    "idle_stop_minutes": null,
+    "publish": null
+   }
+  ],
+  "resources": {
+   "main": {
+    "memory": 32,
+    "cpus": 0.1,
+    "pids": null
+   }
+  },
+  "versions": [
+   {
+    "version": "0.2.2",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-11-27",
+    "groups": [
+     [
+      "Added",
+      [
+       "Heavy jobs held on battery: while the UPS is on battery, Starboard holds its background jobs, scheduled backups and downloads, and starts them again when the mains power is back. A job you start yourself still runs. You can turn this off in Settings.",
+       "The card says so: the Power card says when Starboard's heavy jobs are held."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "It needs Starboard 0.40.0 or later (plug-in API 1.24). It asks for one more permission: to hold Starboard's heavy jobs."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-11-25",
+    "groups": [
+     [
+      "Added",
+      [
+       "One card for your UPS: it says whether you are on mains power or battery, and shows the battery charge, the time left and the load. A list has the voltage and power used.",
+       "Alerts: through Starboard, once when the mains power is lost, the battery is low, it needs replacing or the UPS cannot be reached. You get one more when each is over.",
+       "NUT or PeaNUT: it reads NUT's own protocol, or PeaNUT's web address; you choose, and the UPS if there is more than one.",
+       "Light: one small question a minute, about 32 MB of memory at most, and a short history kept for the sparkline."
+      ]
+     ]
+    ]
+   }
+  ],
+  "logo": {
+   "file": "logo.svg",
+   "alt": "UPS and power logo"
+  }
+ },
+ "logo": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5VUFMgYW5kIHBvd2VyIGxvZ288L3RpdGxlPjxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjExIiBmaWxsPSIjOWE0ZDBiIiAvPjxyZWN0IHg9IjkiIHk9IjE2IiB3aWR0aD0iMjgiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik00MSAyMnY2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTI0LjUgMTlsLTYgOGg2bC0yIDYgNy05aC02eiIgZmlsbD0iI2ZmZmZmZiIgLz48L3N2Zz4=",
+ "logo_note": ""
+}

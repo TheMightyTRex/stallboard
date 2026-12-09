@@ -1,0 +1,107 @@
+{
+ "id": "immich",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/immich/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:49Z",
+ "sha256": "ddd88beda93b2162e664960b92e83c3ef0a8b5f321305894d4f1a50fef1983a9",
+ "starboard_check": "v0.41.0",
+ "problems": [],
+ "manifest_data": {
+  "id": "immich",
+  "name": "Immich",
+  "version": "0.2.1",
+  "description": "Photo and video counts, storage used and the job queues of your Immich server on cards, and a page to pause, resume and clear them.",
+  "author": "TheMightyTRexUK",
+  "licence": "MIT",
+  "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/immich",
+  "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
+  "starboard_api": ">=1.17 <2.0",
+  "permissions": [
+   "network:lan"
+  ],
+  "needs": [],
+  "containers": [
+   {
+    "name": "main",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "port": 8080,
+    "network": "lan",
+    "start": "when_needed",
+    "idle_stop_minutes": 5,
+    "publish": null
+   }
+  ],
+  "resources": {
+   "main": {
+    "memory": 32,
+    "cpus": 0.1,
+    "pids": null
+   }
+  },
+  "versions": [
+   {
+    "version": "0.2.1",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-11-27",
+    "groups": [
+     [
+      "Added",
+      [
+       "A page for the job queues: in Settings, Plug-ins, Immich, each queue has a switch to pause or resume it and a choice to clear its failed jobs, so you do not need Immich's own pages, which are hard to use with a keyboard or a screen reader.",
+       "Only when open: Starboard asks Immich for the queues only while the page is open."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "To pause, resume or clear a queue, give the API key the permission queue.update (job.create on an older Immich). The cards work as before without it."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-11-26",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Plainer wording in the text and help pages. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-11-25",
+    "groups": [
+     [
+      "Added",
+      [
+       "Three cards for Immich: the photos and videos, where the space goes, how full the disk is, and what the job queues are doing.",
+       "Failed jobs are said on the jobs card, so a stuck queue does not hide.",
+       "Light: it runs only when a card asks, keeps each answer for a minute, and rests five minutes after; nothing at rest.",
+       "You choose the address and an API key with only the permissions it needs."
+      ]
+     ]
+    ]
+   }
+  ],
+  "logo": {
+   "file": "logo.svg",
+   "alt": "Immich logo"
+  }
+ },
+ "logo": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5JbW1pY2ggbG9nbzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTEiIGZpbGw9IiMzYTRmYjAiIC8+PHJlY3QgeD0iOCIgeT0iMTEiIHdpZHRoPSIzMiIgaGVpZ2h0PSIyNiIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjE5IiByPSIzIiBmaWxsPSIjZmZmZmZmIiAvPjxwYXRoIGQ9Ik05IDMzbDktOSA2IDYgNS01IDEwIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjwvc3ZnPg==",
+ "logo_note": ""
+}

@@ -1,0 +1,37 @@
+{
+ "summary": "Shows your UPS load, battery and time left, and alerts you when the mains power is lost.",
+ "does": [
+  "UPS and power asks your UPS once a minute, through NUT or through PeaNUT, and keeps a short history. It shows whether you are on mains power or on battery, the battery charge, the time left and the load, with a small chart for the last 8 hours.",
+  "It sends an alert through Starboard once when the mains power is lost, the battery is low, the battery needs replacing or the UPS cannot be reached, and once more when each is over. While the UPS is on battery it also asks Starboard to hold its background jobs, scheduled backups and downloads, and to start them again when the power returns. You can turn that off. It only reads from the UPS and never shuts anything down."
+ ],
+ "for": "People who run their server on a UPS and want to know when the power goes, how long the battery will last, and to stop heavy jobs from running down the battery.",
+ "needs": "A UPS that NUT reads, or PeaNUT in front of NUT, and its address. NUT must allow this computer to read. For PeaNUT, a user name and password if it asks. Alerts go where Starboard sends its own. Needs plug-in API 1.24 or later (Starboard 0.40.0).",
+ "shows": "Three dashboard cards: Power, UPS details and Load and battery. Status shows On mains power, On battery, Low battery or Replace the battery. Settings include how to read the UPS, its address, Send alerts through Starboard, Hold Starboard's heavy jobs on battery and the low battery limits. Check now reads the UPS at once.",
+ "tags": [
+  "ups",
+  "power",
+  "battery",
+  "nut",
+  "peanut",
+  "power cut",
+  "alerts",
+  "backup power",
+  "monitoring"
+ ],
+ "unclear": [
+  "The plug-in's install help says plug-in API 1.17 or later, but its file asks for 1.24 or later because of the power:hold permission. The file is followed here."
+ ],
+ "sources": [
+  "ups-power/README.md",
+  "ups-power/starboard-plugin.json",
+  "help/plugins/ups-power/dashboard-card.md",
+  "help/plugins/ups-power/settings.md",
+  "help/plugins/ups-power/install.md"
+ ],
+ "media_servers": [
+  "jellyfin",
+  "plex",
+  "emby"
+ ],
+ "media_servers_basis": "none"
+}

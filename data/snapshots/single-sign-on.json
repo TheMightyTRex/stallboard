@@ -1,0 +1,86 @@
+{
+ "id": "single-sign-on",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/single-sign-on/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:49Z",
+ "sha256": "0b8a8466607e12b7676cb4f80ef623a2d07fbc6d284755bc61e8d50f6856add2",
+ "starboard_check": "v0.41.0",
+ "problems": [],
+ "manifest_data": {
+  "id": "single-sign-on",
+  "name": "Single sign-on",
+  "version": "0.1.2",
+  "description": "One sign-in for your apps and the people who use them. This first version holds the on and off switch and the Tailscale name the provider will live at.",
+  "author": "TheMightyTRexUK",
+  "licence": "MIT",
+  "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/single-sign-on",
+  "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
+  "starboard_api": ">=1.21 <2.0",
+  "permissions": [],
+  "needs": [],
+  "containers": [
+   {
+    "name": "main",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "port": 8080,
+    "network": "default",
+    "start": "when_needed",
+    "idle_stop_minutes": 5,
+    "publish": null
+   }
+  ],
+  "resources": {
+   "main": {
+    "memory": 32,
+    "cpus": 0.1,
+    "pids": null
+   }
+  },
+  "versions": [
+   {
+    "version": "0.1.2",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-11-28",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Turn on and turn off: the text and the help pages now say turn on and turn off. How it works has not changed."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-11-27",
+    "groups": [
+     [
+      "Added",
+      [
+       "An on and off switch: off means nothing runs for single sign-on. If other plug-ins need it, Starboard names them and asks before it turns them off too (plug-in API 1.21).",
+       "The provider's address: the Tailscale name of your server, checked, and kept the first time it is valid, because passkeys are tied to it for ever.",
+       "A warning if the name changes: the card says passkeys made at the old name will not work, and Use the new address asks before it changes.",
+       "No provider yet: this version only holds the settings. It makes no network call and starts only when a card asks."
+      ]
+     ]
+    ]
+   }
+  ],
+  "logo": {
+   "file": "logo.svg",
+   "alt": "Single sign-on logo"
+  }
+ },
+ "logo": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5TaW5nbGUgc2lnbi1vbiBsb2dvPC90aXRsZT48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzJmNGY4ZiIgLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjI0IiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTI0IDI0aDE1TTM0IDI0djZNMzkgMjR2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjwvc3ZnPg==",
+ "logo_note": ""
+}

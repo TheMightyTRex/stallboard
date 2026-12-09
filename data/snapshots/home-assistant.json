@@ -1,14 +1,14 @@
 {
  "id": "home-assistant",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/4aeb26ea5203d7fe56ddf691cd89a3097d6c63d7/home-assistant/starboard-plugin.json",
- "fetched_at": "2026-12-08T16:44Z",
- "sha256": "69a1a3ec0d5497aceb45dbe5c715da83a5079e57169f20ecd702cb987396a962",
- "starboard_check": "v0.29.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/home-assistant/starboard-plugin.json",
+ "fetched_at": "2026-12-09T16:49Z",
+ "sha256": "2510dd8c811f28fc4d85a7a4af8bfd67a5c5997c26bc7f87c35672c1742faab3",
+ "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "home-assistant",
   "name": "Home Assistant",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Your house in one sentence on the dashboard: the things you choose from Home Assistant.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:6daece30f4020674b7d8b66c7f07f8b5e2b1c8e316257e590df43b372e2732a5",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -38,6 +38,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.6",
+    "date": "2026-12-09",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Safer requests: it refuses a request that is too large or has a bad length, and a sender that stalls cannot hold it up. Its base image is pinned to an exact version. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.5",
     "date": "2026-11-26",
