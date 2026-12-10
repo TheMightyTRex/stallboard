@@ -18,9 +18,7 @@
   "backup power",
   "monitoring"
  ],
- "unclear": [
-  "The plug-in's install help says plug-in API 1.17 or later, but its file asks for 1.24 or later because of the power:hold permission. The file is followed here."
- ],
+ "unclear": [],
  "sources": [
   "ups-power/README.md",
   "ups-power/starboard-plugin.json",

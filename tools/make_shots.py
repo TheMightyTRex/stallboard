@@ -50,7 +50,9 @@ def main():
         row = {"file": f"{kind}.webp", "alt": alt.format(name=cat[pid], action=action), "caption": cap, "w": w, "h": h, "kind": kind}
         items = [x for x in data["plugins"].get(pid, []) if x.get("kind") != kind and not x["file"].startswith("help-")]
         keep_help = [x for x in data["plugins"].get(pid, []) if x["file"].startswith("help-")]
-        data["plugins"][pid] = sorted(items + [row], key=lambda x: 0 if x["kind"] == "catalogue" else 1) + keep_help
+        running = [x for x in items if x.get("kind") == "running"]
+        rest = [x for x in items if x.get("kind") != "running"]
+        data["plugins"][pid] = running + keep_help + sorted(rest + [row], key=lambda x: 0 if x["kind"] == "catalogue" else 1)
         names[pid] = 1
     DATA.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     print(f"Wrote pictures for {len(names)} plug-ins")

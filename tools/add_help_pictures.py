@@ -15,7 +15,7 @@ data = json.loads((ROOT / "data" / "shots.json").read_text()) if (ROOT / "data" 
 out = ROOT / "assets" / "shots" / pid
 out.mkdir(parents=True, exist_ok=True)
 rows = []
-for s in sorted(shots, key=lambda s: (["install", "settings", "dashboard-card"].index(s["topic"]) if s["topic"] in ("install", "settings", "dashboard-card") else 9, s["file"])):
+for s in sorted([s for s in shots if s.get("plugin", "library-cleanup") == pid], key=lambda s: (["install", "settings", "dashboard-card"].index(s["topic"]) if s["topic"] in ("install", "settings", "dashboard-card") else 9, s["file"])):
     src = repo / "help" / "images" / folder / s["file"]
     if not src.exists():
         continue
@@ -27,6 +27,7 @@ for s in sorted(shots, key=lambda s: (["install", "settings", "dashboard-card"].
     cap = s["alt"].split(", with")[0].split(" (step")[0].rstrip(".") + "."
     rows.append({"file": name, "alt": s["alt"], "caption": cap, "w": im.width, "h": im.height, "kind": "help"})
 keep = [x for x in data["plugins"].get(pid, []) if not x["file"].startswith("help-")]
-data["plugins"][pid] = keep + rows
+running = [x for x in keep if x.get("kind") == "running"]
+data["plugins"][pid] = running + rows + [x for x in keep if x.get("kind") != "running"]
 (ROOT / "data" / "shots.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 print(f"{len(rows)} help pictures for {pid}")
