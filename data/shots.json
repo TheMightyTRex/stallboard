@@ -2,14 +2,6 @@
  "plugins": {
   "library-cleanup": [
    {
-    "file": "catalogue.webp",
-    "alt": "The Catalogue in Starboard, showing the Library clean-up row with its logo, a one-line description, its version and an Added mark. The data is made up.",
-    "caption": "In the Catalogue",
-    "w": 1100,
-    "h": 120,
-    "kind": "catalogue"
-   },
-   {
     "file": "help-install-1-catalogue.webp",
     "alt": "The Catalogue under Jellyfin, with Install… beside Library clean-up (step 2) outlined",
     "caption": "The Catalogue under Jellyfin.",
@@ -96,25 +88,81 @@
     "w": 1100,
     "h": 688,
     "kind": "help"
+   },
+   {
+    "file": "catalogue.webp",
+    "alt": "The Catalogue in Starboard, showing the Library clean-up row with its logo, a one-line description, its version and an Added mark. The data is made up.",
+    "caption": "In the Catalogue",
+    "w": 1100,
+    "h": 126,
+    "kind": "catalogue"
    }
   ],
   "audio-description-tracks": [
+   {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Audio description tracks on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Audio description tracks in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Audio description tracks's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
    {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Audio description tracks row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 104,
     "kind": "catalogue"
    }
   ],
   "audio-description": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Audio description on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Audio description in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Audio description's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Audio description row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 125,
     "kind": "catalogue"
    },
    {
@@ -128,11 +176,35 @@
   ],
   "backups-watch": [
    {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The Backups card in the light theme: the band with Backups watch's logo and OK, and All 3 backed up with the last run 6 hours ago",
+    "caption": "The Backups card in the light theme: the band with Backups watch's logo and OK, and All 3 backed up with the last run 6 hours ago.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-1-backup-tool.webp",
+    "alt": "Backups watch's The backup tool settings, with Its address outlined",
+    "caption": "Backups watch's The backup tool settings.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-3-sizes.webp",
+    "alt": "The Backup sizes card: a sparkline for each backup, with a gap where a run failed",
+    "caption": "The Backup sizes card: a sparkline for each backup.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Backups watch row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 104,
     "kind": "catalogue"
    },
    {
@@ -146,11 +218,35 @@
   ],
   "calibre-web": [
    {
+    "file": "help-first-sign-in-2.webp",
+    "alt": "The Show the first sign-in dialog, with Your Starboard password filled in and Show it once (step 3) outlined",
+    "caption": "The Show the first sign-in dialog.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-first-sign-in-1.webp",
+    "alt": "Calibre-Web's Its first sign-in, with Show the password… (step 2) outlined",
+    "caption": "Calibre-Web's Its first sign-in.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-1-catalogue.webp",
+    "alt": "The Catalogue under Apps you can add, with Install… beside Calibre-Web (step 2) outlined",
+    "caption": "The Catalogue under Apps you can add.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Calibre-Web row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 125,
     "kind": "catalogue"
    },
    {
@@ -164,11 +260,35 @@
   ],
   "checkrr": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Checkrr on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Checkrr in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Checkrr's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Checkrr row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 141,
+    "h": 126,
     "kind": "catalogue"
    },
    {
@@ -182,21 +302,69 @@
   ],
   "direct-play": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Direct play on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Direct play in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Direct play's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Direct play row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 149,
+    "h": 131,
     "kind": "catalogue"
    }
   ],
   "disk-forecast": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Disk forecast on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Disk forecast in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Disk forecast's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Disk forecast row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 107,
+    "h": 90,
     "kind": "catalogue"
    },
    {
@@ -210,11 +378,35 @@
   ],
   "dns-blocking": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Ad blocking on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Ad blocking in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Ad blocking's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Ad blocking row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 83,
     "kind": "catalogue"
    },
    {
@@ -228,11 +420,35 @@
   ],
   "download-summary": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Download summary on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Download summary in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Download summary's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Download summary row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 104,
     "kind": "catalogue"
    },
    {
@@ -246,11 +462,35 @@
   ],
   "home-assistant": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Home Assistant on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Home Assistant in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Home Assistant's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Home Assistant row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 104,
     "kind": "catalogue"
    },
    {
@@ -264,21 +504,53 @@
   ],
   "jellystat": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Jellystat on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Jellystat in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Jellystat's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Jellystat row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 141,
+    "h": 105,
     "kind": "catalogue"
    }
   ],
   "kavita": [
    {
+    "file": "run-page.webp",
+    "alt": "Kavita's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Kavita row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 141,
+    "h": 126,
     "kind": "catalogue"
    },
    {
@@ -292,11 +564,35 @@
   ],
   "library-health": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Library health on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Library health in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Library health's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Library health row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -310,11 +606,35 @@
   ],
   "line-speed": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Line speed on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Line speed in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Line speed's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Line speed row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -328,11 +648,19 @@
   ],
   "maintainerr": [
    {
+    "file": "run-page.webp",
+    "alt": "Maintainerr's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Maintainerr row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -346,11 +674,35 @@
   ],
   "most-watched": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Most watched on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Most watched in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Most watched's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Most watched row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 84,
     "kind": "catalogue"
    },
    {
@@ -364,11 +716,19 @@
   ],
   "navidrome": [
    {
+    "file": "run-page.webp",
+    "alt": "Navidrome's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Navidrome row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -382,21 +742,69 @@
   ],
   "notifications": [
    {
+    "file": "help-settings-1-new-this-week.webp",
+    "alt": "Notifications' What to send, with When to send New this week, Monday at 09:00, outlined",
+    "caption": "Notifications' What to send.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-3-send-now.webp",
+    "alt": "Notifications' Actions, with Send New this week now outlined",
+    "caption": "Notifications' Actions.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-4-quiet-hours.webp",
+    "alt": "Notifications' Quiet hours, with Quiet hours start at, every day at 22:00, outlined",
+    "caption": "Notifications' Quiet hours.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Notifications row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 107,
+    "h": 102,
     "kind": "catalogue"
    }
   ],
   "outside-services": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Uptime and status on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Uptime and status in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Uptime and status's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Uptime and status row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 125,
     "kind": "catalogue"
    },
    {
@@ -410,11 +818,59 @@
   ],
   "philips-hue": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Philips Hue on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Philips Hue in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Philips Hue's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
+    "file": "help-add-1-catalogue.webp",
+    "alt": "The Catalogue under Home, with Install… beside Philips Hue (step 2) outlined",
+    "caption": "The Catalogue under Home.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-add-2-what-it-may-do.webp",
+    "alt": "The Install Philips Hue? slide-out, with what it can read and change, and It can reach (step 3) outlined",
+    "caption": "The Install Philips Hue? slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-add-3-password.webp",
+    "alt": "The foot of the install slide-out, with Your Starboard password filled in and Install Philips Hue (step 4) outlined",
+    "caption": "The foot of the install slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Philips Hue row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 125,
     "kind": "catalogue"
    },
    {
@@ -428,21 +884,69 @@
   ],
   "picture-shrinker": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Picture shrinker on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Picture shrinker in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Picture shrinker's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Picture shrinker row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 141,
+    "h": 126,
     "kind": "catalogue"
    }
   ],
   "remote-access": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Remote access on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Remote access in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Remote access's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Remote access row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -456,11 +960,19 @@
   ],
   "seerr": [
    {
+    "file": "run-page.webp",
+    "alt": "Seerr's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Seerr row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -474,31 +986,71 @@
   ],
   "styles": [
    {
+    "file": "run-page.webp",
+    "alt": "Styles's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Styles row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 104,
     "kind": "catalogue"
    }
   ],
   "tdarr": [
    {
+    "file": "run-page.webp",
+    "alt": "Tdarr's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Tdarr row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 105,
     "kind": "catalogue"
    }
   ],
   "themearr": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Themearr on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Themearr in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Themearr's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Themearr row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 141,
+    "h": 126,
     "kind": "catalogue"
    },
    {
@@ -516,7 +1068,7 @@
     "alt": "The Catalogue in Starboard, showing the Create your own TV channel row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 141,
+    "h": 125,
     "kind": "catalogue"
    },
    {
@@ -530,11 +1082,19 @@
   ],
   "uptime-kuma": [
    {
+    "file": "run-page.webp",
+    "alt": "Uptime Kuma's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Uptime Kuma row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 105,
     "kind": "catalogue"
    },
    {
@@ -548,11 +1108,35 @@
   ],
   "vpn-check": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from VPN check on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from VPN check in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "VPN check's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the VPN check row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 104,
     "kind": "catalogue"
    },
    {
@@ -566,21 +1150,69 @@
   ],
   "watch-stats": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Watch statistics on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Watch statistics in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Watch statistics's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Watch statistics row with its logo, a one-line description, its version and an Added mark. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 105,
     "kind": "catalogue"
    }
   ],
   "watching-now": [
    {
+    "file": "run-card-light.webp",
+    "alt": "The dashboard card from Watching now on the Starboard dashboard, in the light theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, light theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-card-dark.webp",
+    "alt": "The same dashboard card from Watching now in the dark theme, with made-up figures. The card is outlined in red with an arrow pointing to it.",
+    "caption": "On the dashboard, dark theme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "run-page.webp",
+    "alt": "Watching now's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Watching now row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 99,
+    "h": 83,
     "kind": "catalogue"
    },
    {
@@ -594,16 +1226,210 @@
   ],
   "wizarr": [
    {
+    "file": "run-page.webp",
+    "alt": "Wizarr's own page in Starboard, under Settings, then Plug-ins, with its heading outlined in red and an arrow pointing to it.",
+    "caption": "Its own page in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Wizarr row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
     "w": 1100,
-    "h": 120,
+    "h": 104,
     "kind": "catalogue"
    },
    {
     "file": "install.webp",
     "alt": "The panel Starboard opens before it adds Wizarr: what the plug-in may read and change, and a password box to confirm. The data is made up.",
+    "caption": "Before it is added",
+    "w": 1100,
+    "h": 859,
+    "kind": "install"
+   }
+  ],
+  "calibre-library": [
+   {
+    "file": "help-make-3-books.webp",
+    "alt": "Calibre library maker's page, with Your books folder, the number of book files found, outlined",
+    "caption": "Calibre library maker's page.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-make-1-plan.webp",
+    "alt": "Calibre library maker's page, with What Make the library will do, the number of books, the room needed and the time (step 1), outlined",
+    "caption": "Calibre library maker's page.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-make-2-button.webp",
+    "alt": "Calibre library maker's Actions, with Make the library (step 2) outlined",
+    "caption": "Calibre library maker's Actions.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "catalogue.webp",
+    "alt": "The Catalogue in Starboard, showing the Calibre library maker row with its logo, a one-line description, its version and an Install button. The data is made up.",
+    "caption": "In the Catalogue",
+    "w": 1100,
+    "h": 125,
+    "kind": "catalogue"
+   },
+   {
+    "file": "install.webp",
+    "alt": "The panel Starboard opens before it adds Calibre library maker: what the plug-in may read and change, and a password box to confirm. The data is made up.",
+    "caption": "Before it is added",
+    "w": 1100,
+    "h": 859,
+    "kind": "install"
+   }
+  ],
+  "immich": [
+   {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The Immich library card in the light theme: the band with Immich's logo and OK, and the number of photos and videos",
+    "caption": "The Immich library card in the light theme: the band with Immich's logo and OK, and the number of photos and videos.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-1-address.webp",
+    "alt": "Immich's settings, with Immich's address outlined",
+    "caption": "Immich's settings.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-3-storage.webp",
+    "alt": "The Immich storage card: photos and videos with their space, and the disk",
+    "caption": "The Immich storage card: photos and videos with their space, and the disk.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "catalogue.webp",
+    "alt": "The Catalogue in Starboard, showing the Immich row with its logo, a one-line description, its version and an Install button. The data is made up.",
+    "caption": "In the Catalogue",
+    "w": 1100,
+    "h": 104,
+    "kind": "catalogue"
+   },
+   {
+    "file": "install.webp",
+    "alt": "The panel Starboard opens before it adds Immich: what the plug-in may read and change, and a password box to confirm. The data is made up.",
+    "caption": "Before it is added",
+    "w": 1100,
+    "h": 859,
+    "kind": "install"
+   }
+  ],
+  "single-sign-on": [
+   {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The Single sign-on card in the light theme: the band with its logo and Waiting for provider, and the address",
+    "caption": "The Single sign-on card in the light theme: the band with its logo and Waiting for provider, and the address.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-1-switch.webp",
+    "alt": "Single sign-on's settings, with Use single sign-on outlined",
+    "caption": "Single sign-on's settings.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-3-dark.webp",
+    "alt": "The Single sign-on card in the dark theme: the same band and address",
+    "caption": "The Single sign-on card in the dark theme: the same band and address.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "catalogue.webp",
+    "alt": "The Catalogue in Starboard, showing the Single sign-on row with its logo, a one-line description, its version and an Install button. The data is made up.",
+    "caption": "In the Catalogue",
+    "w": 1100,
+    "h": 126,
+    "kind": "catalogue"
+   },
+   {
+    "file": "install.webp",
+    "alt": "The panel Starboard opens before it adds Single sign-on: what the plug-in may read and change, and a password box to confirm. The data is made up.",
+    "caption": "Before it is added",
+    "w": 1100,
+    "h": 859,
+    "kind": "install"
+   }
+  ],
+  "style-eras": [
+   {
+    "file": "catalogue.webp",
+    "alt": "The Catalogue in Starboard, showing the Style eras row with its logo, a one-line description, its version and an Install button. The data is made up.",
+    "caption": "In the Catalogue",
+    "w": 1100,
+    "h": 104,
+    "kind": "catalogue"
+   },
+   {
+    "file": "install.webp",
+    "alt": "The panel Starboard opens before it adds Style eras: what the plug-in may read and change, and a password box to confirm. The data is made up.",
+    "caption": "Before it is added",
+    "w": 1100,
+    "h": 859,
+    "kind": "install"
+   }
+  ],
+  "ups-power": [
+   {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The Power card in the light theme: the band with UPS and power's logo and On mains power, and the battery, time left and load",
+    "caption": "The Power card in the light theme: the band with UPS and power's logo and On mains power, and the battery, time left and load.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-1-ups.webp",
+    "alt": "UPS and power's The UPS settings, with NUT server outlined",
+    "caption": "UPS and power's The UPS settings.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-3-history.webp",
+    "alt": "The Load and battery card: a line for the load and one for the battery",
+    "caption": "The Load and battery card: a line for the load and one for the battery.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "catalogue.webp",
+    "alt": "The Catalogue in Starboard, showing the UPS and power row with its logo, a one-line description, its version and an Install button. The data is made up.",
+    "caption": "In the Catalogue",
+    "w": 1100,
+    "h": 104,
+    "kind": "catalogue"
+   },
+   {
+    "file": "install.webp",
+    "alt": "The panel Starboard opens before it adds UPS and power: what the plug-in may read and change, and a password box to confirm. The data is made up.",
     "caption": "Before it is added",
     "w": 1100,
     "h": 859,

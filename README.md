@@ -7,7 +7,9 @@
 
 The site is static: pages built from data in this repository, hosted on GitHub Pages at <https://themightytrex.github.io/stallboard/>. There is no server, no database, no account, no analytics and no request to any other site when a page loads. Every page reads without JavaScript.
 
-![The home page: a yellow block, then Starboard, the categories and the plug-ins](docs/screenshots/home-light-1280.jpg)
+![The home page: the heading and search box, the categories and filters on the left, and the first plug-in cards](docs/screenshots/home-light-1280.jpg)
+
+![Searching for backup on the home page: two plug-ins stay, Backups watch and UPS and power, and the count says so](docs/screenshots/search-light-1280.jpg)
 
 ## What is in it
 
@@ -17,7 +19,7 @@ The site is static: pages built from data in this repository, hosted on GitHub P
 - **Categories:** each category has a page, and there is an index of them. They are linked from the home page, the menu and every plug-in page. Each has breadcrumbs and a search of its own.
 - **Search** on the home page and on each category page: type words, and only plug-ins whose name, summary, category or tags hold every word stay. It runs in the page, needs no library, makes no request and tracks nothing. The count is in a live region.
 - **Storefront text** for every plug-in (`data/storefront/<id>.json`). It says what the plug-in does, who it is for, what you will see and what it needs. It comes from the plug-in's own README and help pages. `python3 tools/open_questions.py` lists what the owner still has to confirm.
-- **Pictures**: real screenshots from a test Starboard with made-up data, shown as a gallery on each plug-in page. The pictures are in `assets/shots/<id>/` and the alt text is in `data/shots.json`. `tools/plugin-shots.sh` takes them. Plug-ins with no screenshots yet show drawings and say so.
+- **Pictures**: real screenshots from a test Starboard with made-up data, shown as a gallery on each plug-in page. The pictures are in `assets/shots/<id>/` and the alt text is in `data/shots.json`. `tools/plugin-shots.sh` takes them. Each plug-in has pictures of it running (its card on the dashboard in light and dark, and its own page), then its help pictures where it has them, its Catalogue row and the panel Starboard opens before adding it. They are small WebP files, sized in the page and loaded lazily. `tools/add_run_pictures.py` adds the running ones. `tools/store-shots.sh` takes the store's own pages for `docs/screenshots/`. A plug-in with no screenshots yet shows drawings and says so.
 - **Display and accessibility** in the menu of every page, phones included. This is the design system's own panel. It has Theme (match device, light, dark), Text size up to 175%, Reduce motion, High contrast, Underline links, Wider text spacing and Remove drop shadows. Choices apply at once and stay in this browser only (`localStorage` under `stallboard-display`, no cookie).
 
   The page works without them. The design system has no colour-blind, style or font choice, so there is none here. Atkinson Hyperlegible Next is used throughout.

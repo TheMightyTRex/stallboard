@@ -137,7 +137,7 @@ def accessibility_page(axe_version, today=STATEMENT_DATE):
 <section aria-labelledby="a2"><h2 id="a2">How it is checked</h2>
 <p>Every change is checked automatically before it is merged. The checks are axe-core {esc(axe_version)} at WCAG 2.2 AA plus best practice, in light, dark, forced colours and on a 375 pixel wide phone. They also cover a keyboard walk of each page, 175% text, 200% and 400% zoom, and the size of every target. The colour pairs are measured by a test. The checks must find no violations. Automatic checks find only some problems, so a person also tries the pages with a keyboard.</p></section>
 <section aria-labelledby="a3"><h2 id="a3">Known limits</h2>
-<ul><li>The pictures on a plug-in's page are drawings of its screens, not screenshots, and say so.</li>
+<ul><li>The pictures on a plug-in's page are screenshots from a test Starboard with made-up data, each with a text alternative and a caption. A plug-in with none yet shows drawings of its screens and says so.</li>
 <li>The Send feedback button is Snaglist, made by the same owner. It follows its own accessibility checks: keyboard first, 44 pixel targets and forced colours.</li>
 <li>Text from a plug-in's maker, such as its description and notes, is shown as written. We do not rewrite it.</li>
 <li>Links to the Starboard and plug-in help centres, and to GitHub, are other people's pages with their own statements.</li></ul></section>

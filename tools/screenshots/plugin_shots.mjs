@@ -24,7 +24,7 @@ for (const p of plugins) {
   try {
     await page.goto(`${base}/settings-plugins-catalogue.html`, { waitUntil: "networkidle" });
     await page.waitForTimeout(1500);
-    const find = () => page.locator("main li.row", { has: page.locator(`text="${p.name}"`) }).first();
+    const find = () => page.locator("main tbody tr, main li.row", { has: page.locator(`text="${p.name}"`) }).first();
     let row = find();
     await row.waitFor({ timeout: 10000 });
     const btn = row.locator("button", { hasText: /^Install/ }).first();
