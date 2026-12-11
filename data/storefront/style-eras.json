@@ -1,12 +1,12 @@
 {
- "summary": "Your dashboard, in the style of another era: 18 styles for Display, each with a light and a dark set.",
+ "summary": "Your dashboard, in the style of another era: 32 styles for Display, each with a light and a dark set.",
  "does": [
-  "Pick from 18 styles inspired by about 40 years of computer design, from black-and-white desktop screens to tonal and expressive designs. Each has a light and a dark set, 44 pixel controls and a visible focus ring, and is checked for contrast. Choose one in Display. Nothing runs in the background and nothing is sent anywhere.",
-  "Colours, corners, fonts, shadows and textures only. Era motion is not applied, because Starboard's styles API has no motion fields. Not made or endorsed by any company whose design history inspired these styles."
+  "Pick from 32 styles inspired by about 40 years of computer, phone and games console design, from Apple, Google and Microsoft to Amiga, Atari, DOS, Nokia, Nintendo and Sega. Version 0.2.0 made each style bolder, with heavy frames, strong palettes and a style you can recognise at a glance. Each has a light and a dark set and is checked for contrast. Choose one in Display. Nothing runs in the background and nothing is sent anywhere.",
+  "Colours, corners, fonts, shadows and textures only. Era motion is not applied, because Starboard's styles API has no motion fields. Each style is original and only inspired by a system; none uses a logo, icon, artwork or font from any company, and none is made or endorsed by the companies whose design history inspired them."
  ],
  "for": "People who like a dashboard that looks like a computer from another time, or want a different feel from the styles that come with Starboard. Your Display choices for text size, high contrast and reduced motion still win.",
  "needs": "Starboard with plug-in API 1.14 or later. It needs no container, no network access and no other plug-in, and it asks only to add styles to Display.",
- "shows": "No dashboard card and no settings of its own. A Style list in Display gains 18 more styles while the plug-in is active, and Reset style goes back to the standard. Your choice is kept per browser, so choose it again on each device.",
+ "shows": "No dashboard card and no settings of its own. A Style list in Display gains 32 more styles while the plug-in is active, and Reset style goes back to the standard. Your choice is kept per browser, so choose it again on each device.",
  "tags": [
   "themes",
   "theme",
