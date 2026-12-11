@@ -259,6 +259,13 @@
    "date": "2026-12-09",
    "api": "1.26.0",
    "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.43.0"
+  },
+  {
+   "version": "0.44.0",
+   "tag": "v0.44.0",
+   "date": "2026-12-11",
+   "api": "1.26.0",
+   "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.44.0"
   }
  ]
 }
