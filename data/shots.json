@@ -1064,6 +1064,62 @@
   ],
   "tv-station": [
    {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The What is on now card in the light theme: the band with Create your own TV channel's logo and 1 channel playing, the programme on now with its progress, and what is next",
+    "caption": "The What is on now card in the light theme: the band with Create your own TV channel's logo and 1 channel playing, the programme on now with its progress, and what is next.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "help-dashboard-card-3-dark.webp",
+    "alt": "The What is on now card in the dark theme: the same band, programme and next programme",
+    "caption": "The What is on now card in the dark theme: the same band, programme and next programme.",
+    "w": 1100,
+    "h": 688,
+    "kind": "running"
+   },
+   {
+    "file": "help-settings-1-station.webp",
+    "alt": "Create your own TV channel's settings in Starboard, with Station name outlined (step 1)",
+    "caption": "Create your own TV channel's settings in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
+    "file": "help-install-1-catalogue.webp",
+    "alt": "The Catalogue under System, with Install… beside Create your own TV channel (step 2) outlined",
+    "caption": "The Catalogue under System.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-2-what-it-may-do.webp",
+    "alt": "The Install Create your own TV channel? slide-out, with its list of what it may do (step 3) outlined",
+    "caption": "The Install Create your own TV channel? slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-3-password.webp",
+    "alt": "The foot of the install slide-out, with Your Starboard password filled in and Install Create your own TV channel (step 4) outlined",
+    "caption": "The foot of the install slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-1-add.webp",
+    "alt": "Edit dashboard, with What is on now (Create your own TV channel) chosen in Add a card (step 2) and Save (step 3) outlined",
+    "caption": "Edit dashboard.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Create your own TV channel row with its logo, a one-line description, its version and an Install button. The data is made up.",
     "caption": "In the Catalogue",
@@ -1377,6 +1433,46 @@
    }
   ],
   "style-eras": [
+   {
+    "file": "help-settings-1-display.webp",
+    "alt": "The Display slide-out with the Style list, and Desktop classic (1984 style) from Style eras outlined (step 1)",
+    "caption": "The Display slide-out with the Style list, and Desktop classic (1984 style) from Style eras outlined.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
+    "file": "help-settings-2-era-light-dark.webp",
+    "alt": "The page in Platinum (1997 style) with the dark theme chosen in Display, and the Theme choice outlined (step 2)",
+    "caption": "The page in Platinum (1997 style) with the dark theme chosen in Display, and the Theme choice outlined.",
+    "w": 1100,
+    "h": 773,
+    "kind": "running"
+   },
+   {
+    "file": "help-install-1-catalogue.webp",
+    "alt": "The Catalogue under System, with Install… beside Style eras (step 2) outlined",
+    "caption": "The Catalogue under System.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-2-what-it-may-do.webp",
+    "alt": "The Install Style eras? slide-out, with its list of what it may do (step 3) outlined",
+    "caption": "The Install Style eras? slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-3-password.webp",
+    "alt": "The foot of the install slide-out, with Your Starboard password filled in and Install Style eras (step 4) outlined",
+    "caption": "The foot of the install slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
    {
     "file": "catalogue.webp",
     "alt": "The Catalogue in Starboard, showing the Style eras row with its logo, a one-line description, its version and an Install button. The data is made up.",

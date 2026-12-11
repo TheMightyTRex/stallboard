@@ -1,16 +1,16 @@
 {
  "id": "style-eras",
  "name": "Style eras",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/60addb76b28f0958b81eca9d441b328d47fdb49b/style-eras/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/0d931c1339cdbe3864a0af20152a85ddad92fbef/style-eras/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-12-09",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-09",
-  "version": "0.1.0"
+  "at": "2026-12-11",
+  "version": "0.2.0"
  },
  "kind": "Appearance",
  "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/style-eras/index.html",
- "pitch": "18 styles inspired by 40 years of computer design.",
+ "pitch": "32 styles inspired by 40 years of computer and games design.",
  "own": true
 }
