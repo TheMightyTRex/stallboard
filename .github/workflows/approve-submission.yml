@@ -41,6 +41,8 @@ jobs:
           gh api "repos/$GH_REPO/issues/$NUMBER/comments" --paginate --slurp > reports/comments.json
       - name: Approve, if a maintainer added the label
         id: approve
+        env:
+          GH_TOKEN: ${{ github.token }}  # permission_of() calls `gh api`; without this the maintainer check always fails
         run: python3 tools/submission.py approve
       - name: Say why nothing happened, and take the label off
         if: failure() && steps.approve.outcome == 'failure'
