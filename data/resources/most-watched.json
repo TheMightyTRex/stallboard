@@ -1,0 +1,11 @@
+{
+ "plugin": "most-watched",
+ "measured_at": "2026-12-11",
+ "how": "Starboard 0.44.0, idle, empty data, no API keys, so real use is higher. Median of 5 samples 30 seconds apart after 2 minutes idle, in an isolated container run from the manifest; memory is the working set that docker stats shows.",
+ "containers": [
+  {
+   "container": "plugin-most-watched-main",
+   "memory_mib_median": 12.1
+  }
+ ]
+}

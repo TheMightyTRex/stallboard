@@ -222,10 +222,10 @@ except ValueError as err:
         self.assertIn("not measured by the reviewer", t2)
 
     def test_the_page_for_a_plugin_nobody_measured_invents_nothing(self):
-        t = (self.out / "plugins" / "audio-description.html").read_text()
+        t = (self.out / "plugins" / "styles.html").read_text()
         self.assertIn("Not measured yet", t)
         self.assertIn("Memory use not measured yet", t)  # nothing from a real server
-        self.assertIn("Measured on a test server with made-up data", t)  # the test-server figures are labelled as such
+        self.assertIn("No container.", t)  # a styles-only plug-in runs nothing, so nothing is measured
 
     def test_page_weight(self):
         import gzip
