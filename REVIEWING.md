@@ -51,3 +51,11 @@ It could not be tested before the repository had labels and settings. Test it on
 6. Close the test pull request without merging, and delete the branch.
 
 Also check that the run logs show no secret and that the `open-pr` job is the only one with write access.
+
+### What the first real run showed (12 December 2026, issue #32, DASH-562)
+
+- The check comment and labels (`checks-failed`, then `checks-passed` after an edit) worked, and a maker name containing the owner's name was refused as designed.
+- The approve job refused the owner's own label because the step had no `GH_TOKEN` (fixed in #33). A refused approval removes the label and comments.
+- The pull request the workflow opens gets no CI run, as expected, so nothing tests it before merge.
+- Merging a listing broke the deploy: tests hard-code 38 plug-ins, need two pictures for every listing, and expect the reviewer to be `TheMightyTRexUK` while the listing records the GitHub login `TheMightyTRex`. See issue #35.
+- The test listing was taken off by deleting its two files in a pull request.
