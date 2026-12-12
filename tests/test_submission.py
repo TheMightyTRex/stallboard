@@ -169,7 +169,7 @@ class Approval(unittest.TestCase):
         self.assertIsNone(sub.latest_marker([]))
         self.assertEqual(sub.flatten([[bot], [stranger]]), [bot, stranger])
 
-    def run_approve(self, role_user, label="approved", issue_body=None, marker_sha=None, manifest=RAW):
+    def run_approve(self, role_user, label="approved", issue_body=None, marker_sha=None, manifest=RAW, gh=None):
         """Runs `approve` in a scratch copy of the repository with a recorded event."""
         issue_body = issue_body or body()
         sha = sub.run_checks(sub.parse_body(issue_body), None, fetch=fetcher(manifest))["sha256"]
@@ -181,10 +181,14 @@ class Approval(unittest.TestCase):
             (d / "comments.json").write_text(json.dumps(comments))
             env = dict(os.environ, GITHUB_EVENT_PATH=str(d / "event.json"), COMMENTS_FILE=str(d / "comments.json"), GITHUB_REPOSITORY="TheMightyTRex/stallboard")
             old = (sub.ROOT, sub.permission_of, sub.run_checks)
+            real_permission = sub.permission_of
             real_checks = sub.run_checks
             sub.ROOT = d
             (d / "listings").mkdir()
-            sub.permission_of = lambda login, repo, runner=None: "admin" if login == "maintainer" else "read"
+            if gh:  # the real permission_of, answered by a fake `gh api` (no network, no account)
+                sub.permission_of = lambda login, repo, runner=None: real_permission(login, repo, gh)
+            else:
+                sub.permission_of = lambda login, repo, runner=None: "admin" if login == "maintainer" else "read"
             sub.run_checks = lambda fields, listings_dir=None, fetch=None, now=None: real_checks(fields, listings_dir, fetch=fetcher(manifest))
             os.environ.update(env)
             try:
@@ -213,6 +217,26 @@ class Approval(unittest.TestCase):
             self.assertNotEqual(code, 0)
             self.assertNotIn("listing.json", files)
             self.assertIn("refused.md", files)
+
+    def test_the_real_permission_check_refuses_every_role_below_maintain(self):
+        """The label path with the real `permission_of`, a fake `gh api` and made-up logins: only the roles that may approve get a listing."""
+        class R:
+            def __init__(self, out, code=0):
+                self.stdout, self.returncode = out, code
+        roles = {"someone-triage": "triage", "someone-read": "read", "someone-write": "write", "someone-admin": "admin", "someone-maintain": "maintain"}
+
+        def gh(args):
+            login = args[2].split("/collaborators/")[1].split("/")[0]
+            return R(roles[login] + "\n") if login in roles else R("", 1)  # the API refuses a login that is not a collaborator
+        for login in ("someone-triage", "someone-read", "not-a-collaborator"):
+            code, files = self.run_approve(login, gh=gh)
+            self.assertNotEqual(code, 0, login)
+            self.assertNotIn("listing.json", files, login)
+            self.assertIn("refused.md", files, login)
+        for login in ("someone-admin", "someone-maintain"):
+            code, files = self.run_approve(login, gh=gh)
+            self.assertEqual(code, 0, (login, files))
+            self.assertEqual(json.loads(files["listing.json"])["reviewed"]["by"], login)
 
     def test_a_fake_label_name_does_nothing(self):
         code, files = self.run_approve("maintainer", label="approved-by-owner")

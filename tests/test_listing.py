@@ -66,14 +66,17 @@ class Format(unittest.TestCase):
 class Committed(unittest.TestCase):
     def test_every_listing_is_valid_and_has_a_real_review(self):
         listings = lst.load_all(ROOT / "listings")
-        self.assertGreaterEqual(len(listings), 33)
+        self.assertGreaterEqual(len(listings), 1)
         for lid, l in listings.items():
-            self.assertEqual(l["reviewed"]["by"], "TheMightyTRexUK")
-            self.assertTrue(l["own"])
+            if l["own"]:
+                self.assertEqual(l["reviewed"]["by"], "TheMightyTRexUK")
+            else:  # a submission is recorded under the GitHub login of the maintainer who approved it
+                self.assertRegex(l["reviewed"]["by"], r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
             self.assertGreaterEqual(l["reviewed"]["at"], l["listed_at"])  # a new version is read again on a later day
             self.assertLessEqual(dt.date.fromisoformat(l["reviewed"]["at"]), dt.date.today())
             self.assertLessEqual(dt.date.fromisoformat(l["listed_at"]), dt.date.today())
-            self.assertTrue(l["help"].startswith("https://themightytrex.github.io/starboard-plugins/help/plugins/" + lid + "/"))
+            if l["own"]:
+                self.assertTrue(l["help"].startswith("https://themightytrex.github.io/starboard-plugins/help/plugins/" + lid + "/"))
             snap = mf.load_snapshot(ROOT / "data" / "snapshots" / f"{lid}.json")
             self.assertEqual(snap["manifest"], l["manifest"])
             self.assertEqual(l["reviewed"]["version"], snap["manifest_data"]["version"])

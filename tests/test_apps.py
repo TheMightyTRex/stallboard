@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 import helpers  # noqa: F401
-from helpers import ROOT
+from helpers import ROOT, listed_ids
 import apps
 import build
 from test_build import TODAY, scratch_root
@@ -76,7 +76,7 @@ class Site(unittest.TestCase):
         self.assertEqual([a["id"] for a in cat["apps"]], ["reelix"])
         self.assertEqual(cat["apps"][0]["kind"], "app")
         self.assertNotIn("reelix", [p["id"] for p in cat["plugins"]])
-        self.assertEqual(len(cat["plugins"]), 38)
+        self.assertEqual(len(cat["plugins"]), len(listed_ids()))
 
     def test_a_second_app_is_just_another_file(self):
         def mutate(d):
