@@ -57,5 +57,5 @@ Also check that the run logs show no secret and that the `open-pr` job is the on
 - The check comment and labels (`checks-failed`, then `checks-passed` after an edit) worked, and a maker name containing the owner's name was refused as designed.
 - The approve job refused the owner's own label because the step had no `GH_TOKEN` (fixed in #33). A refused approval removes the label and comments.
 - The pull request the workflow opens gets no CI run, as expected, so nothing tests it before merge.
-- Merging a listing broke the deploy: tests hard-code 38 plug-ins, need two pictures for every listing, and expect the reviewer to be `TheMightyTRexUK` while the listing records the GitHub login `TheMightyTRex`. See issue #35.
+- Merging a listing broke the deploy because tests hard-coded 38 plug-ins, two pictures and one reviewer name. Fixed in issue #35: the tests now follow the number of listings.
 - The test listing was taken off by deleting its two files in a pull request.

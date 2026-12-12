@@ -3,6 +3,9 @@ import json
 import pathlib
 import unittest
 
+import helpers  # noqa: F401
+import listing as lst
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_FILE = 120 * 1024          # one picture
 MAX_TOTAL = 900 * 1024         # all of a plug-in's pictures (Library clean-up has 12 help pictures and is the largest)
@@ -14,8 +17,15 @@ class Pictures(unittest.TestCase):
         self.listed = sorted(p.stem for p in (ROOT / "listings").glob("*.json"))
 
     def test_every_listing_has_at_least_two_pictures(self):
+        """The owner's own listings need two or more. A listing from a submission has none when it arrives (the approval workflow cannot add
+        pictures) and shows drawings until some are added, so for it none is allowed, but never exactly one."""
+        listings = lst.load_all(ROOT / "listings")
         for pid in self.listed:
-            self.assertGreaterEqual(len(self.shots.get(pid, [])), 2, f"{pid} has fewer than two pictures")
+            n = len(self.shots.get(pid, []))
+            if listings[pid].get("own"):
+                self.assertGreaterEqual(n, 2, f"{pid} has fewer than two pictures")
+            else:
+                self.assertNotEqual(n, 1, f"{pid} has one picture; add a second or remove it")
 
     def test_each_picture_has_a_file_alt_text_caption_and_size(self):
         for pid, rows in self.shots.items():

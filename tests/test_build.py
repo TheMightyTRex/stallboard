@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 import helpers  # noqa: F401
-from helpers import ROOT
+from helpers import ROOT, listed_ids
 import build
 import manifest as mf
 
@@ -37,6 +37,32 @@ def scratch_root(ids, mutate=None):
     return d
 
 
+class OneMoreListing(unittest.TestCase):
+    """A listing the approval workflow makes: a different reviewer login, not own, no pictures, no storefront text. The site must still build and
+    every count must follow the number of listings, so a merged approval pull request never breaks the deploy (issue #35)."""
+
+    def test_a_dummy_extra_listing_in_a_copy_builds_with_one_more_page(self):
+        ids = listed_ids()
+        d = scratch_root(ids)
+        new = "zz-dummy-listing"
+        src = json.loads((ROOT / "listings" / "direct-play.json").read_text())
+        src.update(id=new, name="Dummy listing", maker="Example Maker", reviewed=dict(src["reviewed"], by="SomeReviewer"))
+        src.pop("own", None)
+        (d / "listings" / f"{new}.json").write_text(json.dumps(src))
+        shutil.copy(ROOT / "data" / "snapshots" / "direct-play.json", d / "data" / "snapshots" / f"{new}.json")
+        snap = json.loads((d / "data" / "snapshots" / f"{new}.json").read_text())
+        snap["id"] = snap["manifest_data"]["id"] = new
+        (d / "data" / "snapshots" / f"{new}.json").write_text(json.dumps(snap))
+        shutil.copy(ROOT / "data" / "shots.json", d / "data" / "shots.json")
+        out = pathlib.Path(tempfile.mkdtemp()) / "site"
+        plugins, warnings, files = build.build(out, TODAY, root=d)
+        self.assertEqual(len(plugins), len(ids) + 1, warnings)
+        self.assertIn(f"plugins/{new}.html", files)
+        cat = json.loads((out / "catalogue.json").read_text())
+        self.assertEqual(len(cat["plugins"]), len(ids) + 1)
+        self.assertEqual(len(re.findall(r'<li class="tile ', files["index.html"].split('id="all-list"', 1)[1])), len(ids) + 1)
+
+
 class RealSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -44,7 +70,7 @@ class RealSite(unittest.TestCase):
         cls.plugins, cls.warnings, cls.files = build.build(cls.out, TODAY)
 
     def test_every_page_is_made(self):
-        self.assertEqual(len(self.plugins), 38)
+        self.assertEqual(len(self.plugins), len(listed_ids()))
         for name in ("index.html", "starboard.html", "reelix.html", "submit.html", "what-reviewed-means.html", "accessibility.html", "privacy.html", "404.html",
                      "catalogue.json", "sitemap.xml", "robots.txt"):
             self.assertTrue((self.out / name).exists(), name)
@@ -100,7 +126,7 @@ class RealSite(unittest.TestCase):
 
     def test_the_home_page_lists_everything_without_a_script(self):
         t = (self.out / "index.html").read_text()
-        self.assertEqual(len(re.findall(r'<li class="tile ', t.split('id="all-list"', 1)[1])), 38)
+        self.assertEqual(len(re.findall(r'<li class="tile ', t.split('id="all-list"', 1)[1])), len(listed_ids()))
         self.assertIn("Start here", t)
         self.assertNotIn("data:image", t)
 
@@ -137,7 +163,7 @@ class RealSite(unittest.TestCase):
     def test_the_catalogue_has_starboards_schema(self):
         cat = json.loads((self.out / "catalogue.json").read_text())
         self.assertEqual((cat["catalogue_version"], cat["name"]), (1, "Stallboard"))
-        self.assertEqual(len(cat["plugins"]), 38)
+        self.assertEqual(len(cat["plugins"]), len(listed_ids()))
         ref = json.loads(PLUGINS_CATALOGUE.read_text()) if PLUGINS_CATALOGUE.exists() else None
         for e in cat["plugins"]:
             self.assertRegex(e["id"], r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$")
@@ -175,7 +201,7 @@ print(json.dumps({{"name": got["name"], "n": len(got["items"]), "logos": sum(1 f
         r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr[-800:])
         got = json.loads(r.stdout.strip().splitlines()[-1])
-        self.assertEqual((got["name"], got["n"], got["logos"]), ("Stallboard", 38, 38))  # the apps array and the starboard key are ignored, not installed as plug-ins
+        self.assertEqual((got["name"], got["n"], got["logos"]), ("Stallboard", len(listed_ids()), len(listed_ids())))  # the apps array and the starboard key are ignored, not installed as plug-ins
         self.assertTrue(got["versions"])
         self.assertLess(got["size"], 256 * 1024)
 
