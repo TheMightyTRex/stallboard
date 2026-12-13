@@ -119,11 +119,11 @@ if (MODE === "check") {
           const back = await page.evaluate(() => ({ id: document.activeElement.id, role: document.getElementById("filters").getAttribute("role"), shown: getComputedStyle(document.getElementById("filters")).display }));
           if (back.id !== "filters-open" || back.role || back.shown !== "none") fail(`${cname}: Escape did not close the filter sheet and return focus ${JSON.stringify(back)}`);
           await page.click("#filters-open"); await page.waitForTimeout(100);
-          await page.getByLabel("Plex", { exact: true }).check(); await page.waitForTimeout(100);
+          await page.locator("input[name=media][value=plex]").check(); await page.waitForTimeout(100);
           await page.click("#filters-close"); await page.waitForTimeout(150);
           if ((await page.evaluate(() => document.activeElement.id)) !== "filters-open") fail(`${cname}: Show results did not return focus to Filters`);
         } else {
-          await page.getByLabel("Jellyfin", { exact: true }).check(); await page.waitForTimeout(100);
+          await page.locator("input[name=media][value=jellyfin]").check(); await page.waitForTimeout(100);
         }
         const shownMedia = await page.evaluate(() => [...document.querySelectorAll("#all-list > li:not([hidden])")].every((l) => l.dataset.media.split(" ").includes(document.querySelector('input[name=media]:checked').value)));
         if (!shownMedia) fail(`${cname}: the Works with filter shows a plug-in that does not work with it`);
