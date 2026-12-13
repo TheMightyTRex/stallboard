@@ -352,7 +352,8 @@ def rail(plugins, releases, current, depth, with_test_sort):
     for k in KINDS:
         if counts[k]:
             items.append(f'<li><a href="{cat_href(k)}"{" aria-current=\"page\"" if current == k else ""}>{esc(k)} <span class="n">{counts[k]}</span></a></li>')
-    media = "".join(f'<label class="seg__o"><input type="radio" name="media" value="{v}"{" checked" if v == "" else ""}><span>{t}</span></label>' for v, t in [("", "Any"), ("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")])
+    media = "".join(f'<label class="seg__o"><input type="radio" name="media" value="{v}"{" checked" if v == "" else ""}><span>{t}</span></label>' for v, t in [("", "Everything"), ("mine", "What I use"), ("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")])
+    mine = '<fieldset class="seg" id="mine-box" hidden><legend>The media servers I use</legend><div class="seg__row">' + "".join(f'<label class="seg__o"><input type="checkbox" name="mine" value="{v}"><span>I use {t}</span></label>' for v, t in [("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")]) + '</div><p class="small muted">Kept in this browser only. Plug-ins that name no media server always show.</p></fieldset>'
     sbs = "".join(f'<option value="{esc(r["version"])}">Starboard {esc(r["version"])}</option>' for r in sorted(releases, key=lambda r: rl.ver(r["version"]), reverse=True)[:12])
     sorts = '<option value="name">Name, A to Z</option><option value="mem">Memory use, lowest first</option>' + ('<option value="testmem">Memory on the test server, lowest first</option>' if with_test_sort else "") + '<option value="new">Newest first</option>'
     return f'''<div class="store-layout__rail">
@@ -360,6 +361,7 @@ def rail(plugins, releases, current, depth, with_test_sort):
     <section class="filters js-only" id="filters" aria-labelledby="filters-h" hidden>
       <div class="filters__head"><h2 id="filters-h" tabindex="-1">Filters</h2><button class="btn btn--quiet filters__done" type="button" id="filters-close">Show results</button></div>
       <fieldset class="seg"><legend>Works with</legend><div class="seg__row">{media}</div></fieldset>
+      {mine}
       <div class="field"><label class="field__label" for="mysb">The Starboard you have</label><select class="select" id="mysb"><option value="">Any, do not mark plug-ins</option>{sbs}</select></div>
       <div class="field"><label class="field__label" for="sort">Sort by</label><select class="select" id="sort">{sorts}</select></div>
       <button class="btn" type="button" id="clear-filters">Clear the filters</button>
@@ -677,6 +679,7 @@ def plugin_page(p, sb, plugins=()):
           <div class="rw"><div><h3>{icon("eye")} It can read</h3>{"<ul>" + "".join(f'<li>{esc(x["t"])}</li>' for x in perm_items if x["lv"] != "change") + "</ul>" if any(x["lv"] != "change" for x in perm_items) else "<p>Nothing.</p>"}</div><div><h3>{icon("pencil")} It can change</h3>{"<ul>" + "".join(f'<li>{esc(x["t"])}</li>' for x in perm_items if x["lv"] != "read") + "</ul>" if any(x["lv"] != "read" for x in perm_items) else "<p>Nothing.</p>"}</div></div></section>
         <section id="needs" aria-labelledby="needs-h"><h2 id="needs-h">What it needs</h2><dl class="spec">
           <div><dt>Starboard</dt><dd><a href="../starboard.html#plugin-api">{esc(sb_text)}</a>{f". {esc(sb_upto)}" if sb_upto else ""}. Its manifest asks for {api_words(m["starboard_api"])}.</dd></div>
+          <div><dt>Media server</dt><dd>{esc(media_label(p)) + ". It waits, and is never stopped, when the media server it needs is not in use." if p["media"] else "None. It works whichever media server you use."}</dd></div>
           <div><dt>Other apps</dt><dd>{esc(join_words(apps)) + ", already set up." if apps else "Nothing else."}</dd></div>{needs_extra}
           <div><dt>A web page</dt><dd>{"It opens its own page on your server." if web else "No. It shows on the Starboard dashboard."}</dd></div></dl></section>
         {use_section(p)}
