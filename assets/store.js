@@ -48,6 +48,16 @@
     const text = new Map(items.map((li) => [li, words(li)]));
     const media = () => (radios.find((r) => r.checked) || { value: "" }).value;
     const mediaName = () => { const r = radios.find((x) => x.checked); return r && r.value ? r.nextElementSibling.textContent : ""; };
+    // What I use (DASH-567): the media servers the visitor ticks, kept in this browser only. A plug-in that names no server always shows.
+    const mineBox = $("#mine-box"), mineBoxes = $$('input[name="mine"]');
+    try { const saved = JSON.parse(localStorage.getItem("stallboard-mine") || "[]"); mineBoxes.forEach((b) => { b.checked = saved.includes(b.value); }); } catch (e) { /* no storage: fine */ }
+    const mineList = () => mineBoxes.filter((b) => b.checked).map((b) => b.value);
+    const fits = (li, m) => {
+      const have = li.dataset.media.split(" ").filter(Boolean);
+      if (!m) return true;
+      if (m !== "mine") return have.includes(m);
+      return !have.length || have.some((x) => mineList().includes(x));
+    };
 
     const mark = () => {
       const mine = mySb.value;
@@ -73,7 +83,7 @@
       const t = q.value.trim(), m = mediaName(), s = mySb.value;
       const c = [];
       if (t) c.push(["q", `Search: ${t}`]);
-      if (m) c.push(["media", `Works with ${m}`]);
+      if (m) c.push(["media", media() === "mine" ? "What I use" : `Works with ${m}`]);
       if (s) c.push(["sb", `Starboard ${s}`]);
       active.innerHTML = c.map(([k, w]) => `<li><button type="button" data-clear="${k}" aria-label="Remove filter: ${esc(w)}">${esc(w)} ${X}</button></li>`).join("");
       active.hidden = !c.length;
@@ -83,9 +93,9 @@
     const run = (announceSort) => {
       const t = q.value.trim().toLowerCase(), m = media();
       let n = 0;
-      items.forEach((li) => { const hit = matches(text.get(li), t) && (!m || li.dataset.media.split(" ").includes(m)); li.hidden = !hit; if (hit) n++; });
+      items.forEach((li) => { const hit = matches(text.get(li), t) && fits(li, m); li.hidden = !hit; if (hit) n++; });
       const on = chips();
-      const where = m ? ` that work with ${mediaName()}` : "";
+      const where = m === "mine" ? " that suit the media servers you use" : m ? ` that work with ${mediaName()}` : "";
       status.textContent = (on ? (n ? `Showing ${n} of ${total} plug-ins${where}${t ? ` matching "${q.value.trim()}"` : ""}.` : `No plug-ins${where} match${t ? ` "${q.value.trim()}"` : ""}. Clear the search or the filters.`) : `Showing all ${total} plug-ins.`) + (announceSort ? sortWords[sortBox.value] : "");
       none.hidden = n > 0;
       if (closeBtn) closeBtn.textContent = n ? `Show ${n} plug-in${n === 1 ? "" : "s"}` : "Show results";
@@ -142,7 +152,13 @@
       const next = $("button", active); (next || heading).focus();
     });
     q.addEventListener("input", () => run());
-    radios.forEach((r) => r.addEventListener("change", () => run()));
+    const showMine = () => { if (mineBox) mineBox.hidden = media() !== "mine"; };
+    radios.forEach((r) => r.addEventListener("change", () => { showMine(); run(); }));
+    mineBoxes.forEach((b) => b.addEventListener("change", () => {
+      try { localStorage.setItem("stallboard-mine", JSON.stringify(mineList())); } catch (e) { /* no storage: fine */ }
+      run();
+    }));
+    showMine();
     sortBox.addEventListener("change", () => { order(); run(true); });
     mySb.addEventListener("change", () => { mark(); run(); status.textContent = mySb.value ? `Plug-ins that need a newer Starboard than ${mySb.value} are marked in words.` : "The marks for Starboard versions are off."; });
     $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); run(); heading.scrollIntoView(); heading.focus(); });

@@ -124,6 +124,23 @@ class Shelf(unittest.TestCase):
         self.assertIn('id="filters-open"', self.files["index.html"])
         self.assertIn('id="active"', self.files["category/jellyfin.html"])
 
+    def test_works_with_has_everything_and_what_i_use(self):
+        f = self.files["index.html"].split('id="filters"', 1)[1].split("Sort by", 1)[0]
+        self.assertIn("<span>Everything</span>", f)
+        self.assertIn("<span>What I use</span>", f)
+        self.assertNotIn("<span>Any</span>", f)
+        self.assertIn('id="mine-box" hidden', f)
+        for w in ("Jellyfin", "Plex", "Emby"):
+            self.assertIn(f'name="mine" value="{w.lower()}"', f)
+        js = (ROOT / "assets" / "store.js").read_text() if "ROOT" in globals() else ""
+        if js:
+            self.assertIn("stallboard-mine", js)
+
+    def test_what_it_needs_names_the_media_server(self):
+        page = self.files["plugins/direct-play.html"].split('id="needs-h"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("<dt>Media server</dt>", page)
+        self.assertIn("never stopped", page)
+
     def test_the_plugin_page_has_a_facts_strip_and_more_in_the_category(self):
         page = self.files["plugins/direct-play.html"]
         strip = page.split('class="strip"', 1)[1].split("</dl>", 1)[0]
