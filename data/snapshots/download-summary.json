@@ -1,8 +1,8 @@
 {
  "id": "download-summary",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/download-summary/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:49Z",
- "sha256": "c8be838f5846510d42bc42dbd9cbfeeb439502d2c5e3c2fac90600965d38274c",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/download-summary/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "c62bedc016701df076a4117f6bfca5d9726ad54358ae03e469f5d5365d9c7c12",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
     "port": 8080,
     "network": "default",
     "start": "always",

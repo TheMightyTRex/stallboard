@@ -1,8 +1,8 @@
 {
  "id": "disk-forecast",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/disk-forecast/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:49Z",
- "sha256": "180a6fba195bb664f22b59c7313d2bbbe0f7b26bb93dc7ff2bacf6bf4dd28a10",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/disk-forecast/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "fe931913b8752209e6109d2fba0671fa1700dec26993b81f8440f67b5c3e2422",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
     "port": 8080,
     "network": "default",
     "start": "always",

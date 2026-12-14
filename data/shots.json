@@ -1064,41 +1064,17 @@
   ],
   "tv-station": [
    {
-    "file": "help-dashboard-card-2-light.webp",
-    "alt": "The What is on now card in the light theme: the band with Create your own TV channel's logo and 1 channel playing, the programme on now with its progress, and what is next",
-    "caption": "The What is on now card in the light theme: the band with Create your own TV channel's logo and 1 channel playing, the programme on now with its progress, and what is next.",
-    "w": 1100,
-    "h": 688,
-    "kind": "running"
-   },
-   {
-    "file": "help-dashboard-card-3-dark.webp",
-    "alt": "The What is on now card in the dark theme: the same band, programme and next programme",
-    "caption": "The What is on now card in the dark theme: the same band, programme and next programme.",
-    "w": 1100,
-    "h": 688,
-    "kind": "running"
-   },
-   {
-    "file": "help-settings-1-station.webp",
-    "alt": "Create your own TV channel's settings in Starboard, with Station name outlined (step 1)",
-    "caption": "Create your own TV channel's settings in Starboard.",
-    "w": 1100,
-    "h": 773,
-    "kind": "running"
-   },
-   {
     "file": "help-install-1-catalogue.webp",
-    "alt": "The Catalogue under System, with Install… beside Create your own TV channel (step 2) outlined",
-    "caption": "The Catalogue under System.",
+    "alt": "The Catalogue under Settings, with Install… beside Create your own TV channel (step 2) outlined",
+    "caption": "The Catalogue under Settings.",
     "w": 1100,
     "h": 688,
     "kind": "help"
    },
    {
     "file": "help-install-2-what-it-may-do.webp",
-    "alt": "The Install Create your own TV channel? slide-out, with its list of what it may do (step 3) outlined",
-    "caption": "The Install Create your own TV channel? slide-out.",
+    "alt": "The Install Create your own TV channel? slide-out, High risk, with the first line under It can read, about everything in Jellyfin (step 3), outlined",
+    "caption": "The Install Create your own TV channel? slide-out, High risk.",
     "w": 1100,
     "h": 773,
     "kind": "help"
@@ -1112,9 +1088,33 @@
     "kind": "help"
    },
    {
+    "file": "help-settings-1-station.webp",
+    "alt": "Create your own TV channel's settings in Starboard, with Station name outlined (step 1)",
+    "caption": "Create your own TV channel's settings in Starboard.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
     "file": "help-dashboard-card-1-add.webp",
     "alt": "Edit dashboard, with What is on now (Create your own TV channel) chosen in Add a card (step 2) and Save (step 3) outlined",
     "caption": "Edit dashboard.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The What is on now card in the light theme: the band with Create your own TV channel's logo and 1 channel playing, the programme on now with its progress, and what is next",
+    "caption": "The What is on now card in the light theme: the band with Create your own TV channel's logo and 1 channel playing, the programme on now with its progress, and what is next.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-3-dark.webp",
+    "alt": "The What is on now card in the dark theme: the same band, programme and next programme",
+    "caption": "The What is on now card in the dark theme: the same band, programme and next programme.",
     "w": 1100,
     "h": 688,
     "kind": "help"
