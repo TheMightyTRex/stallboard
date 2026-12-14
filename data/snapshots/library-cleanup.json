@@ -1,8 +1,8 @@
 {
  "id": "library-cleanup",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/library-cleanup/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:13Z",
- "sha256": "23f281216026b363349c944b9b7e323ebfc970137535b7ba4fcdf20e52f496d2",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/library-cleanup/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "3a7e5cdcc1a7c273fa7e784830f37185e78c30746d81bcaafa75edc20f29147c",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-library-cleanup@sha256:f9394f00548920683a781197b5b29a8a7fe7d5966845c9f1d0f7eb71bdf75a99",
+    "image": "ghcr.io/themightytrex/starboard-plugin-library-cleanup@sha256:110d0870be8fba69abe3662f20902eac8489733182af2f94a335ce5f9e2475ad",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",

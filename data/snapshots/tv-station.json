@@ -1,15 +1,15 @@
 {
  "id": "tv-station",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/tv-station/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:13Z",
- "sha256": "1bf45d0b8021144fe5d02b253c5343602b46b43f2a4d9bacc2febd98d5b99cc7",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/tv-station/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "1a6cdb9b3d82409614dbaf61c9c1edc67c4243a90c4be54975091416c96db6e2",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
   "id": "tv-station",
   "name": "Create your own TV channel",
-  "version": "0.21.1",
-  "description": "Your own TV channels in Jellyfin's Live TV, made from your films and series. Add your own branding with an corner logo, short title clips, transitions, Coming up next cards and coming-up trailers.",
+  "version": "1.0.0",
+  "description": "Your own TV channels in Jellyfin's Live TV, made from your films and series. Add your own branding with a corner logo, short title clips, transitions, Coming up next cards and coming-up trailers.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/tv-station",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:a9395a1a482e8ebf6f11d54a222a42bd3d045e0872f7ec555a3be6bde5e795dc",
+    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:b0af8645482fd569fd2fa50b0fae4c3e869f2d6bfa2b0de4e083f0030bebe1f3",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -43,6 +43,42 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.0",
+    "date": "2026-12-14",
+    "groups": [
+     [
+      "Added",
+      [
+       "The studio is the one place for everything about your channels: add, name, number, order, turn off and remove channels, choose what each shows, the week grid, breaks, broadcast packs, the media library and 210 designs drawn on air. It opens from Starboard's page for this plug-in.",
+       "Manage channels in the studio: put channels in order with Move up and Move down or by dragging, turn each on or off air, give it a colour and its own logo, and choose what it shows from your library by series, film, collection, playlist, genre or decade.",
+       "Add a pack from a zip in Broadcast packs, for the station or one channel, after a check you can read. The template, the placement guides and the example pack download from the same place.",
+       "Back up and go back: the first start moves your station into a new file and keeps a backup of the old one. Roll back in Starboard puts the old version and its settings back."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "The plug-in's page in Starboard has one page, Studio, with a link that opens the studio. Your channels, schedules, branding, files and settings are kept exactly as they were.",
+       "The image is built on Alpine 3.25, with the base images pinned by digest."
+      ]
+     ],
+     [
+      "Removed",
+      [
+       "The older pages are gone: Channels, What plays between programmes, What plays when, Branding and Choose a style in Starboard, and the web pages for the schedule grid, set times, break grids, files, styles and music. The studio does all of it on the same files.",
+       "Nothing you made is removed. An update from 0.21.1 keeps every channel and value, and Roll back in Starboard restores the old version."
+      ]
+     ],
+     [
+      "Security",
+      [
+       "Safer file paths: a file name that arrives in a request, an upload or a zip is kept inside the folder it belongs to, in one shared check.",
+       "Safer requests: the base images are pinned by digest and the Youtarr download key is kept in its own file, readable by the plug-in only, and never sent back to a page."
+      ]
+     ]
+    ]
+   },
    {
     "version": "0.21.1",
     "date": "2026-12-09",
@@ -321,18 +357,6 @@
        "Language (English unless changed): the words drawn on the picture and in the guide, such as Coming up next, Series and episode and the day and time, in English, French, German, Spanish, Italian, Portuguese, Dutch, Swedish, Danish or Norwegian.",
        "Sound track in your language: a programme with more than one sound track plays the one in the station's language, else its default track.",
        "Titles in your language: film and series titles, and film descriptions, are read in the station's language from the film database for programmes about to be shown, a few each hour, and kept. Episode names stay as Jellyfin has them."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.5.7",
-    "date": "2026-11-21",
-    "groups": [
-     [
-      "Fixed",
-      [
-       "Moving a programme with the keyboard on the schedule grid: focus goes straight to the programme at its new time, so a screen reader no longer reads the old time first, and the reason a move cannot be made is said once the actions have closed."
       ]
      ]
     ]

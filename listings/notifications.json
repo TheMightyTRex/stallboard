@@ -1,12 +1,12 @@
 {
  "id": "notifications",
  "name": "Notifications",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/notifications/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/notifications/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-11-23",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-09",
+  "at": "2026-12-14",
   "version": "1.5.0"
  },
  "kind": "System",

@@ -1,8 +1,8 @@
 {
  "id": "library-health",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/library-health/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:49Z",
- "sha256": "f91ff49b9de2452daeabb02ffe9661aaa20ae0b7a6a11815d984423280337c12",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/library-health/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "7fce9b5c7ef332c6b4c9755aad33a68f9e73ff4ee5a464970838bc2158cab95f",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
@@ -23,7 +23,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
     "port": 8080,
     "network": "lan",
     "start": "always",

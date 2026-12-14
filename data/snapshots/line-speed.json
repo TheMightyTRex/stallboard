@@ -1,8 +1,8 @@
 {
  "id": "line-speed",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/881140239920a21b98ee4f8b4273986ec1fdadfc/line-speed/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:49Z",
- "sha256": "7078f0ee9c54265c15a9aed4c35348f6e11d8b537af0262109af4d95451a73fe",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/line-speed/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "eda5b11fb9cae0718dafc970de1cdba1f5830a8c9dfb5e1d14c69a5a6756af06",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:d17861624b22bc09dc409ab5209100c201f853fa435d649e886015daa183eddf",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
     "port": 8080,
     "network": "lan",
     "start": "always",

@@ -1,8 +1,8 @@
 {
  "id": "picture-shrinker",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/picture-shrinker/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:13Z",
- "sha256": "86da2266f61a81517f3aa0093265662f26ee862ca7ce211d533ed6a9ff4fd16f",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/picture-shrinker/starboard-plugin.json",
+ "fetched_at": "2026-12-14T23:33Z",
+ "sha256": "1ac82c7facf5009e1ec07aaf831f6b5df0a2ca556f6fb16dcfd148afedd5ec28",
  "starboard_check": "v0.41.0",
  "problems": [],
  "manifest_data": {
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-picture-shrinker@sha256:9b9e879e294b99714550cef0219d3d1512ded1ed529872348b4317793de64989",
+    "image": "ghcr.io/themightytrex/starboard-plugin-picture-shrinker@sha256:d76a9612281c4fe8ab35289def51a8f136d83241c771302fa27559d321ce9b94",
     "port": 8080,
     "network": "lan",
     "start": "always",
