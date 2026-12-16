@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The behaviour check no longer hard-codes 38 listings when it removes the Works with filter chip; it compares with the number of listed plug-ins, as the unit tests already do (found when Soulseek made 39).
 - Soulseek 0.1.0 is listed in Downloads (DASH-785), read on 16 December 2026 by the owner and pinned to commit c52b439 of starboard-plugins. It runs slskd 0.26.2 (pinned by digest) and a small helper inside your VPN, for Reelix. It asks for network:vpn and network:port only, adds no `media_types`, shares nothing unless you choose one folder, and needs your own free Soulseek account. Its memory figure was measured on 16 December 2026: about 110 MiB idle with empty data and no account (slskd 98, helper 12). Seven help pictures. Uptime and status 2.1.3 and Create your own TV channel 1.0.1 move to their published versions at the same commit, with no permission added.
 - The design system copy in `assets/ds` matches the library again (DASH-833), including the keyboard stop on tables that scroll sideways. It was synced with `tools/sync.py` from design-system main (77ae353).
 - The reviewing checklist now covers `media_types`, the media types a plug-in can add from plug-in API 1.28 (Starboard DASH-836). A reviewer checks that a type is honestly named and offers only what the plug-in does.
