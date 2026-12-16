@@ -16,6 +16,7 @@ Never run anything from the submission on your own computer. Read it on GitHub.
 6. **Its help and where to report problems.** The home page and `support_url` work. The plug-in has help a person can follow. A page "Report a problem with this plug-in" needs somewhere to go.
 7. **The logo and words.** The logo has a description. The name and description say what it does, in plain words, and do not claim more than it does.
 8. **The listing and snapshot in the pull request.** Read `listings/<id>.json` (who reviewed it, the category) and the snapshot. The Reviewed mark names you and the date, so only approve what you read.
+9. **Media types it adds.** If the manifest has `media_types` (plug-in API 1.28), each type is honest about what it is. Its label and plural describe the thing it holds, and it does not copy the look of Starboard's own types (Films, TV, Music, Radio, Books, Audiobooks), which Starboard will not let a plug-in replace. The capabilities it lists are things the plug-in really offers.
 
 ## After you approve
 
