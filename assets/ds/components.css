@@ -1247,8 +1247,8 @@
     appearance: none;
     position: relative;
     flex: none;
-    width: 48px;
-    height: 28px;
+    width: var(--switch-w);
+    height: var(--switch-h);
     margin: 0;
     border: 2px solid var(--color-border);
     background: var(--color-surface-sunken);
@@ -1257,10 +1257,10 @@
   .switch input::after {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 18px;
-    height: 18px;
+    top: calc(3px * var(--size-scale));
+    left: calc(3px * var(--size-scale));
+    width: calc(var(--switch-h) - 10px * var(--size-scale));
+    height: calc(var(--switch-h) - 10px * var(--size-scale));
     background: var(--color-text-muted);
     transition: transform var(--motion-fast);
   }
@@ -1269,8 +1269,13 @@
     background: var(--color-accent);
   }
   .switch input:checked::after {
-    transform: translateX(20px);
+    transform: translateX(calc(var(--switch-w) - var(--switch-h)));
     background: var(--color-accent-text);
+  }
+  /* A smaller switch, for a heading's line (Starboard's Advanced settings): scaled like the standard one. */
+  .switch--compact input {
+    --switch-w: calc(40px * var(--size-scale));
+    --switch-h: calc(24px * var(--size-scale));
   }
   /* Segmented control: radios that look like joined buttons (theme, text size, view). */
   .segmented {
@@ -1636,6 +1641,84 @@
     font-size: var(--text-xs);
     font-weight: var(--weight-strong);
   }
+  /* part: media-types; css-only: yes */
+  /* Media type tag (DASH-755, 12 December 2026): the tag with the type's icon first and its word in the body colour,
+     so the type of each result reads at a glance (Film, Series, Music artist, Album, Book, Audiobook, Radio show).
+     Icon and word always, never colour alone; the icon is hidden from screen readers. */
+  .tag--type {
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+  .tag--type .i {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .row__meta .tag--type {
+    margin-inline-end: var(--space-2);
+    vertical-align: middle;
+  }
+  /* Type group: one media type in a list of several (Search, All wanted). Its head has the heading (icon, the type and
+     a count) and a short note of where that type goes; a Show all button or a link to the full list closes it. */
+  .type-group {
+    margin-block-start: var(--space-5);
+  }
+  .type-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    margin-block-end: var(--space-2);
+  }
+  .type-group__head :is(h2, h3) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .type-group__note {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .type-group__more {
+    margin-block-start: var(--space-2);
+  }
+  /* Type cards: a card for each media type with its count, its facts, a note and one action (All wanted). The standard
+     .cards with five rows from the grid (subgrid), so the counts, facts, notes and buttons line up across the row. */
+  .cards.type-cards {
+    --card-rows: 5;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  }
+  .type-card__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-md);
+  }
+  .type-card__count {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .type-card__facts {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .type-card__facts dt {
+    font-size: var(--text-xs);
+  }
+  .type-card__facts dd {
+    margin: 0 0 var(--space-1);
+    color: var(--color-text);
+  }
+  .type-card__note {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  /* /part */
   /* Avatar: initials in a circle (the only round shape apart from dots). */
   .avatar {
     display: inline-grid;
@@ -1652,8 +1735,8 @@
   .app-icon {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: var(--app-icon-size);
+    height: var(--app-icon-size);
     flex: none;
     border: 1px solid var(--color-divider);
     background: var(--color-accent-soft);
@@ -1672,8 +1755,8 @@
   /* A smaller icon (32px) for a card's band and dense rows (Starboard DASH-428, 14 November 2026). Initials keep
      the tile and shrink with it. */
   .app-icon--compact {
-    width: 32px;
-    height: 32px;
+    width: var(--app-icon-size-compact);
+    height: var(--app-icon-size-compact);
     font-size: var(--text-sm);
   }
   /* Card band (Starboard DASH-428, design 2 "band with status", TheMightyTRexUK, 14 November 2026): a grey band
@@ -2003,8 +2086,90 @@
     align-items: center;
     gap: var(--space-2);
   }
-  .row .progress {
+  /* Rows with columns (DASH-793, TheMightyTRexUK, 15 December 2026, option D): a list of things that each have a name and a
+     progress bar, such as the download queue. The list is one grid and every row is a subgrid of it, so the bars start
+     and end in the same place and the columns line up from row to row. The columns are optional: a lead (a tick box),
+     a name, a bar, the done percentage, the size, the speed, the time left and the state. A column nobody fills takes no
+     width (:has). The semantics are a table (role="table", "row", "columnheader", "cell") so a screen reader reads the
+     column names. On a phone the heads go and each row stacks: the name and state, then the bar with its percentage,
+     then the facts in one line. Built on .rows, .row and .progress; nothing else draws a bar in a row. */
+  .rows--grid {
+    --grid-lead: 0px;
+    --grid-speed: 0px;
+    --grid-size: 0px;
+    --grid-time: 0px;
+    --grid-done: 0px;
+    display: grid;
+    border-top: 0;
+    grid-template-columns: var(--grid-lead) minmax(9rem, 1.4fr) minmax(5rem, 1fr) var(--grid-done) var(--grid-size) var(--grid-speed) var(--grid-time) minmax(8.5rem, auto);
+  }
+  .rows--grid:has(.row__lead) { --grid-lead: var(--control-h); }
+  .rows--grid:has(.row__done) { --grid-done: 3.5rem; }
+  .rows--grid:has(.row__size) { --grid-size: 5rem; }
+  .rows--grid:has(.row__speed) { --grid-speed: 5.5rem; }
+  .rows--grid:has(.row__time) { --grid-time: 6rem; }
+  .rows--grid > .rows__head,
+  .rows--grid > .row--grid {
+    display: grid;
     grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: 0;
+  }
+  .rows--grid > .rows__head {
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid var(--color-divider);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+  .rows--grid > .rows__head > *,
+  .rows--grid > .row--grid > * {
+    min-width: 0;
+    padding-inline: var(--space-2);
+  }
+  .rows--grid > .rows__head > :first-child,
+  .rows--grid > .row--grid > :first-child { padding-inline-start: 0; }
+  /* Each cell sits in its own column, whichever columns the list has. */
+  .rows--grid .row__lead { grid-column: 1; }
+  .rows--grid .row__name { grid-column: 2; }
+  .rows--grid .row__bar { grid-column: 3; }
+  .rows--grid .row__done { grid-column: 4; text-align: right; }
+  .rows--grid .row__size { grid-column: 5; text-align: right; }
+  .rows--grid .row__speed { grid-column: 6; text-align: right; }
+  .rows--grid .row__time { grid-column: 7; text-align: right; }
+  .rows--grid .row__state { grid-column: 8; }
+  .rows--grid .row__facts { display: contents; }
+  .rows--grid .row__bar > .progress { width: 100%; }
+  @media (max-width: 720px) {
+    .rows--grid { display: block; border-top: 1px solid var(--color-divider); }
+    .rows--grid > .rows__head { display: none; }
+    .rows--grid > .row--grid {
+      grid-template-columns: var(--control-h) minmax(0, 1fr) auto;
+      grid-template-areas: "lead name state" "lead bar done" "lead facts facts";
+      row-gap: var(--space-1);
+      column-gap: var(--space-3);
+    }
+    .rows--grid:not(:has(.row__lead)) > .row--grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name state" "bar done" "facts facts";
+    }
+    .rows--grid > .row--grid > * { padding-inline: 0; }
+    .rows--grid .row__lead { grid-area: lead; }
+    .rows--grid .row__name { grid-area: name; }
+    .rows--grid .row__bar { grid-area: bar; }
+    .rows--grid .row__done { grid-area: done; }
+    .rows--grid .row__state { grid-area: state; }
+    .rows--grid .row__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-2);
+      grid-area: facts;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+    .rows--grid .row__facts > * { grid-column: auto; text-align: left; padding: 0; }
+    .rows--grid .row__facts > :empty { display: none; }
   }
   /* A row that opens a slide-out: the title is the link, the whole row is the target. */
   .row--opens {
@@ -2838,6 +3003,35 @@
   .card__actions {
     position: relative;
     z-index: 1;
+  }
+  /* Cards in a row line up (owner, 9 December 2026: "everything needs to align as much as possible"): in one row of
+     .cards (or .stats), the band, picture, title, description and meta of every card start at the same height, and the
+     card's action (.card__actions, a closing .card__meta, or .card-foot) sits on the same line at the foot of every
+     card. Each card takes its rows from the grid (subgrid), so the rows are shared across the row. Set --card-rows on
+     the grid to the most parts any card has (default 4; .stats 5); a card with fewer parts leaves spare rows empty, and
+     its action still takes the last row. Without subgrid the card is a column and its action is pushed to the foot.
+     Do not set a card's height or its parts' margins to line them up. tools/check_card_align.mjs measures it. */
+  :where(.cards, .stats) { --card-rows: 4; --card-gap: var(--space-2); }
+  :where(.stats) { --card-rows: 5; --card-gap: var(--space-1); }
+  :where(.cards > .card, .stats > .stat) {
+    grid-row: span var(--card-rows);
+    grid-template-rows: subgrid;
+    row-gap: var(--card-gap);
+  }
+  :where(.cards > .card, .stats > .stat) > * { align-self: start; }
+  :where(.cards > .card, .stats > .stat) > :where(.card-band, .card__top:first-child, .card-foot) { align-self: stretch; }
+  :where(.cards > .card, .stats > .stat) > :where(.card__actions, .card__meta, .card-foot, .stat__trend):where(:last-child:not(:first-child)) {
+    grid-row: -2 / -1;
+    align-self: end;
+  }
+  /* A stat's parts keep their own rows, so a tile without a status chip still lines up with one that has it. */
+  .stats > .stat > .stat__value { grid-row: 1; }
+  .stats > .stat > .stat__label { grid-row: 2; }
+  .stats > .stat > :is(.sparkline, .gauge) { grid-row: 4; }
+  .stats > .stat > span:not([class]) { grid-row: 3; }
+  @supports not (grid-template-rows: subgrid) {
+    :where(.cards > .card, .stats > .stat) { grid-row: auto; display: flex; flex-direction: column; gap: var(--card-gap); }
+    :where(.cards > .card, .stats > .stat) > :where(.card__actions, .card__meta, .card-foot, .stat__trend):last-child { margin-block-start: auto; }
   }
   .card[data-tone] {
     border-left-width: var(--status-edge-w);
@@ -7478,6 +7672,8 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     background: var(--color-divider);
   }
 
+  /* /part */
+  /* part: bar-list; css-only: yes */
   /* Ranked horizontal bar list (disk share, largest folders, library breakdown). */
   .bar-list {
     list-style: none;
@@ -7515,7 +7711,90 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     height: 100%;
     background: var(--color-accent);
   }
+  .bar-list__fill[data-tone="warning"] {
+    background: var(--status-warning-fg);
+  }
+  .bar-list__fill[data-tone="danger"] {
+    background: var(--status-danger-fg);
+  }
+  /* A mark on the track, such as a limit: .bar-list__limit with style left in per cent. */
+  .bar-list__limit {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    background: var(--color-text);
+  }
+  /* A name that opens something (a disk's details) is a button that reads as a row title. */
+  button.bar-list__name {
+    min-height: var(--control-h);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: var(--weight-strong);
+    text-align: start;
+    cursor: pointer;
+  }
+  button.bar-list__name:hover {
+    text-decoration: underline;
+  }
+  /* One line per row: name, bar, value (--inline). Set --bar-list-name and --bar-list-value for the two text columns.
+     The track has no frame, so a limit mark can stand out of it; --free stripes the part not used. */
+  .bar-list--inline .bar-list__row {
+    grid-template-columns: minmax(0, var(--bar-list-name)) minmax(0, 1fr) var(--bar-list-value);
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  .bar-list--inline .bar-list__head {
+    display: contents;
+  }
+  .bar-list--inline .bar-list__name {
+    grid-column: 1;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+  }
+  .bar-list--inline .bar-list__track {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    height: calc(16px * var(--size-scale));
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+  .bar-list--inline .bar-list__fill {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .bar-list--inline .bar-list__value {
+    grid-column: 3;
+    grid-row: 1;
+    color: var(--color-text);
+    text-align: end;
+  }
+  .bar-list--inline .bar-list__track--free {
+    border-radius: var(--radius-sm);
+    background: repeating-linear-gradient(45deg, var(--color-surface-sunken) 0 3px, var(--color-divider) 3px 5px);
+    overflow: hidden;
+  }
+  @media (max-width: 719px) {
+    .bar-list--inline .bar-list__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .bar-list--inline .bar-list__value {
+      grid-column: 2;
+    }
+    .bar-list--inline .bar-list__track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
 
+  /* /part */
+  /* part: starboard-patterns; css-only: yes */
   /* Live multi-step task list (install, update, backup, verification steps). */
   .task-list {
     list-style: none;
@@ -8259,6 +8538,10 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     .table--list {
       table-layout: auto;
     }
+    /* A stacked row is one grid, not a row of cells: the colgroup's widths would squeeze it into the first column. */
+    .table--list colgroup {
+      display: none;
+    }
     .table--list thead {
       display: none;
     }
@@ -8351,6 +8634,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   }
   .place-adds {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    grid-auto-rows: 1fr;  /* every add button in a row is as tall as the tallest */
   }
   .place {
     display: grid;
@@ -8380,8 +8664,8 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     flex: none;
     display: inline-grid;
     place-items: center;
-    inline-size: 36px;
-    block-size: 36px;
+    inline-size: calc(36px * var(--size-scale));
+    block-size: calc(36px * var(--size-scale));
     color: var(--color-text);
   }
   .place-logo__img {
@@ -8408,6 +8692,7 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     align-items: flex-start;
     gap: var(--space-3);
     inline-size: 100%;
+    block-size: 100%;
     padding: var(--space-3);
     border: 1px solid var(--color-divider);
     border-radius: var(--radius-md);
@@ -8741,6 +9026,14 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .collection-card { position: relative; display: grid; border: 1px solid var(--color-divider); border-radius: var(--radius);
     overflow: hidden; background: var(--color-surface-raised, var(--color-surface)); }
   .collection-card:hover { border-color: var(--color-border); }
+  /* Group variant (DASH-825, 15 December 2026): the same card for a folder of series (Big Finish: 60 series). A Group chip and
+     counts take the place of the completion ring, and two stacked edges show there is more inside. Same height and parts as a series card. */
+  .collection-card--group { margin-bottom: var(--space-1, 4px);
+    box-shadow: 0 var(--space-1, 4px) 0 -1px var(--color-surface-raised, var(--color-surface)), 0 calc(var(--space-1, 4px) + 1px) 0 -1px var(--color-divider); }
+  .collection-card--group .collection-card__body { min-height: calc(46px + 2 * var(--space-3, 12px)); }  /* as tall as a card with the ring */
+  .collection-card--group .collection-card__body > .chip { flex: none; }
+  :root[data-shadows="off"] .collection-card--group { box-shadow: none; }
+  @media (forced-colors: active) { .collection-card--group { border-width: 2px; box-shadow: none; } }
   .collection-card__art { position: relative; height: 128px; overflow: hidden; background: var(--color-surface-sunken); }
   /* The posters sit on the darkened backdrop in every theme, so their outlines and shadow use the dark scheme's
      canvas colours rather than written-out ones. */

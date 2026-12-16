@@ -59,6 +59,12 @@
      never for the only way to do something. */
   --control-h: calc(44px * var(--size-scale));
   --control-h-compact: calc(32px * var(--size-scale));
+  --app-icon-size: calc(40px * var(--size-scale));
+  --app-icon-size-compact: calc(32px * var(--size-scale));
+  --switch-w: calc(48px * var(--size-scale));
+  --switch-h: calc(28px * var(--size-scale));
+  --bar-list-name: 12em;
+  --bar-list-value: 6.5em;
   --icon-sm: 16px;
   --icon-md: 18px;
   --icon-lg: 20px;
