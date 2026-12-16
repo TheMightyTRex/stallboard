@@ -1,0 +1,16 @@
+{
+ "id": "soulseek",
+ "name": "Soulseek",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/c52b4399fa1a63d9900705e77e814520fef6a2da/soulseek/starboard-plugin.json",
+ "maker": "TheMightyTRexUK",
+ "listed_at": "2026-12-16",
+ "reviewed": {
+  "by": "TheMightyTRexUK",
+  "at": "2026-12-16",
+  "version": "0.1.0"
+ },
+ "kind": "Downloads",
+ "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/soulseek/index.html",
+ "pitch": "Music, books and audiobooks from Soulseek for Reelix, through your VPN.",
+ "own": true
+}

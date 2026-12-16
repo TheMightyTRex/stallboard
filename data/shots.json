@@ -1531,6 +1531,64 @@
     "h": 859,
     "kind": "install"
    }
+  ],
+  "soulseek": [
+   {
+    "file": "help-install-1-catalogue.webp",
+    "alt": "The Catalogue under Downloads, with Install… beside Soulseek (step 2) outlined",
+    "caption": "The Catalogue under Downloads.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-2-what-it-may-do.webp",
+    "alt": "The Install Soulseek? slide-out, with the line about sharing files over the internet (step 3) outlined",
+    "caption": "The Install Soulseek? slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-3-password.webp",
+    "alt": "The foot of the install slide-out, with Your Starboard password filled in and Install Soulseek (step 4) outlined",
+    "caption": "The foot of the install slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-1-account.webp",
+    "alt": "Soulseek's settings, with Soulseek name outlined",
+    "caption": "Soulseek's settings.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-2-sharing.webp",
+    "alt": "Soulseek's settings, with What you share outlined",
+    "caption": "Soulseek's settings.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-1-add.webp",
+    "alt": "Edit dashboard, with Soulseek library (Soulseek) chosen in Add a card (step 2) and Save (step 3) outlined",
+    "caption": "Edit dashboard.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-2-light.webp",
+    "alt": "The Soulseek library card in the light theme: the band with Soulseek's logo and OK, and the number of photos and videos",
+    "caption": "The Soulseek library card in the light theme: the band with Soulseek's logo and OK, and the number of photos and videos.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   }
   ]
  }
 }

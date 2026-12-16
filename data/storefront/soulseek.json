@@ -1,0 +1,36 @@
+{
+ "summary": "Music, books and audiobooks from Soulseek for Reelix, through your VPN.",
+ "does": [
+  "Soulseek runs slskd, a Soulseek client, inside your VPN with a small helper that gives it your settings. You use your own free Soulseek account, which you type in once. It saves downloads to media/music/slskd.",
+  "It shares nothing unless you choose one folder, and it tells Reelix nothing by itself: it shows what to enter in Reelix. Soulseek is a network where people share files, and other users can tell your Soulseek name. Downloading music or books you have no right to may be against the law where you live. You choose what you download, and Starboard warns that the plug-in shares files with other people over the internet."
+ ],
+ "for": "People who use Reelix for music, books or audiobooks and already have, or are happy to make, a free Soulseek account. It does not make the account, change Reelix, forward a port at your VPN provider or share anything by default.",
+ "needs": "Starboard with plug-in API 1.15 or later, and the VPN (Gluetun) from Install apps. Reelix is where you enter the values it shows. It uses about 110 MiB of memory when idle and not signed in (slskd 98, helper 12), and more while signed in and downloading. Licences: plug-in MIT, slskd AGPL-3.0, run unmodified.",
+ "shows": "One dashboard card, Soulseek, saying whether slskd is signed in to Soulseek and how many downloads and uploads are going. Its tab has Your Soulseek account and Sharing settings, and the values to enter in Reelix.",
+ "tags": [
+  "soulseek",
+  "slskd",
+  "music",
+  "books",
+  "audiobooks",
+  "reelix",
+  "downloads",
+  "vpn",
+  "peer to peer"
+ ],
+ "unclear": [],
+ "sources": [
+  "soulseek/README.md",
+  "soulseek/starboard-plugin.json",
+  "help/plugins/soulseek/settings.md",
+  "help/plugins/soulseek/dashboard-card.md",
+  "help/plugins/soulseek/install.md",
+  "help/plugins/soulseek/problems.md"
+ ],
+ "media_servers": [
+  "jellyfin",
+  "plex",
+  "emby"
+ ],
+ "media_servers_basis": "none"
+}
