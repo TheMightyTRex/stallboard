@@ -467,6 +467,8 @@
   /* Saved note (option D): savedNote(note) shows "Saved at 16:31" in a .saved-note beside the button that
      saved, and hides it at the next change in the same form or settings section. */
   function savedNote(note, text) {
+    if (typeof note === "string") note = document.getElementById(note);  // a note found by its id, as a page drawn again keeps it
+    if (!note) return;
     const now = new Date();
     const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     note.setAttribute("role", "status");
@@ -482,6 +484,17 @@
     scope.addEventListener("input", hide);
     scope.addEventListener("change", hide);
   }
+
+  /* The note's place: savedSlot(id) is the empty .saved-note to put beside a button (hidden until savedNote(id, text) or
+     savedHere(id, text) shows it). One way to make it and one way to show it, on every settings page. */
+  function savedSlot(id) {
+    const note = document.createElement("span");
+    note.className = "saved-note";
+    if (id) note.id = id;
+    note.hidden = true;
+    return note;
+  }
+  const savedHere = savedNote;
 
   /* Display and accessibility: theme, text size and reading aids are classes on <html>. Inputs carry
      data-display="theme|text|motion|contrast|underline|spacing|shadows" (shadows: a switch that sets data-shadows="off" on <html>). Light is the default (owner, 18 November 2026);
@@ -3439,7 +3452,7 @@
     }, 320);
   }
   window.SharedComponents = { setup, applyTheme, creepProgress, setupHeaderFit, fitHeader, motionStill,
-    setupSideTrees, setupSolvers, setupSearch, setupSearchIcons, setupSortables, openLayer, toast, savedNote,
+    setupSideTrees, setupSolvers, setupSearch, setupSearchIcons, setupSortables, openLayer, toast, savedNote, savedHere, savedSlot,
     copyText, setupHistoryBack, azLetter, azJump, azGo, loadMore, pageBanner, setupTooltips, say, addSetup, 
     kit: { focusable, announcer, toast, copyText, sprite, escapeHtml, num, fold, andList, say, ownStatus, notice } };
   Object.assign(window.SharedComponents, { wait }); // the waiting mark builder
