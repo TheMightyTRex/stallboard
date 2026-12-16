@@ -1,0 +1,27 @@
+{
+ "plugin": "soulseek",
+ "measured_at": "2026-12-16T18:25+00:00",
+ "how": "docker stats, 6 samples 4 seconds apart starting 60 seconds after start, two throw-away containers of the published 0.1.0 helper image and slskd 0.26.2 with the manifest limits, empty data, no Soulseek account, idle; image size is the unpacked local size",
+ "containers": [
+  {
+   "container": "plugin-soulseek-main",
+   "memory_mib_median": 12.1,
+   "memory_mib_max": 12.4,
+   "cpu_percent_median": 0.0,
+   "memory_limit_mib": 48,
+   "cpus_limit": 0.2,
+   "pids_limit": 64,
+   "image_size_mb": 26.2
+  },
+  {
+   "container": "plugin-soulseek-app",
+   "memory_mib_median": 97.9,
+   "memory_mib_max": 98.4,
+   "cpu_percent_median": 0.8,
+   "memory_limit_mib": 256,
+   "cpus_limit": 1.0,
+   "pids_limit": 128,
+   "image_size_mb": 105.4
+  }
+ ]
+}

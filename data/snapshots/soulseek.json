@@ -1,0 +1,76 @@
+{
+ "id": "soulseek",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/c52b4399fa1a63d9900705e77e814520fef6a2da/soulseek/starboard-plugin.json",
+ "fetched_at": "2026-12-16T18:20Z",
+ "sha256": "807e8aa35988d03f3187fa4bb111a1972c89ec2ac65f1990fc362420b2ebabfe",
+ "starboard_check": "v0.41.0",
+ "problems": [],
+ "manifest_data": {
+  "id": "soulseek",
+  "name": "Soulseek",
+  "version": "0.1.0",
+  "description": "Soulseek through slskd, inside your VPN. Reelix gets music, books and audiobooks from it. Your own Soulseek account, nothing shared unless you choose, saves to media/music/slskd.",
+  "author": "TheMightyTRexUK",
+  "licence": "MIT",
+  "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/soulseek",
+  "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
+  "starboard_api": ">=1.15 <2.0",
+  "permissions": [
+   "network:vpn",
+   "network:port"
+  ],
+  "needs": [],
+  "containers": [
+   {
+    "name": "main",
+    "image": "ghcr.io/themightytrex/starboard-plugin-soulseek@sha256:d6c0b9c67902504df3724e229bc91a612eef61c1ffa84a5426b61b8151430841",
+    "port": 5039,
+    "network": "vpn",
+    "start": "always",
+    "idle_stop_minutes": null,
+    "publish": null
+   },
+   {
+    "name": "app",
+    "image": "docker.io/slskd/slskd@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843",
+    "port": 5030,
+    "network": "vpn",
+    "start": "always",
+    "idle_stop_minutes": null,
+    "publish": null
+   }
+  ],
+  "resources": {
+   "main": {
+    "memory": 48,
+    "cpus": 0.2,
+    "pids": null
+   },
+   "app": {
+    "memory": 256,
+    "cpus": 1.0,
+    "pids": 128
+   }
+  },
+  "versions": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-15",
+    "groups": [
+     [
+      "Added",
+      [
+       "Soulseek as a plug-in, through slskd 0.26.2 inside your VPN, with your own Soulseek account, sharing off, and downloads in media/music/slskd."
+      ]
+     ]
+    ]
+   }
+  ],
+  "logo": {
+   "file": "logo.svg",
+   "alt": "Soulseek logo"
+  }
+ },
+ "logo": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5Tb3Vsc2VlayBsb2dvPC90aXRsZT48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzJiNWM4ZiIgLz48cGF0aCBkPSJNMTIgMThoMjJNMjggMTFsNyA3LTcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxwYXRoIGQ9Ik0zNiAzMUgxNE0yMCAyNGwtNyA3IDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjwvc3ZnPg==",
+ "logo_note": ""
+}
