@@ -43,6 +43,21 @@ _hidden = []  # secrets Starboard was handed while it runs (such as the password
 MAX_HIDDEN = 20
 
 
+_DAY = re.compile(r"([0-9]{4})-(1[0-2]|0[1-9]|[1-9])-(3[01]|[12][0-9]|0[1-9]|[1-9])")
+
+
+def _day_start(text):
+    """Local midnight of a YYYY-MM-DD day, the same as time.mktime(time.strptime(text, "%Y-%m-%d")) without loading
+    strptime's 0.4 MB of tables for the log list at start (DASH-750). ValueError when it is not a day."""
+    import datetime
+    m = _DAY.fullmatch(text)
+    if not m:
+        raise ValueError(f"not a day: {text!r}")
+    y, mo, d = map(int, m.groups())
+    datetime.date(y, mo, d)  # ValueError for a day the month does not have
+    return time.mktime((y, mo, d, 0, 0, 0, 0, 0, -1))
+
+
 def hide(secret):
     """Removes this exact secret from every log line from now on, wherever it turns up (an app's error message that
     repeats it back, for example). Held in memory only, and only the newest few."""
@@ -246,7 +261,7 @@ class Log:
             when = st.st_mtime
             if kind == "day":
                 try:
-                    when = time.mktime(time.strptime(name[:10], "%Y-%m-%d"))
+                    when = _day_start(name[:10])
                 except ValueError:
                     continue
             out.append({"path": path, "name": name, "kind": kind, "size": st.st_size, "when": when})

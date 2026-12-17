@@ -1,18 +1,24 @@
 {
- "release": "v0.41.0",
+ "release": "v0.46.2",
  "source": "https://github.com/TheMightyTRex/starboard",
  "sha256": {
   "__init__.py": "26c344dad3fae50ecd4027cccce7694a30056ab2f02fc6d861484124a8a488b9",
-  "plugins.py": "9827e3e5551b1c6ebb6769c69e11414d837c792a5e90f23fc055f84eec711c8f",
+  "plugins.py": "1beda2f6711e7978ef9b3fc8acadcb6f5831f823dacab422d393f16171b6989b",
   "app_logs.py": "897a8ccf1fff2dd2cd1e54314e7ffb3d22e01321cd69a3939ff95743f599441d",
   "plugin_styles.py": "505017e9ac8b4758443d5565aaf816491ac69ca97d3d8b344e17f3257171e848",
-  "plugin_update.py": "974d7348396211c1a43d70d2ba33bbd1ccc9fa99c236146e2cacec7328f53c01",
-  "plugin_logo.py": "2c3ca776c871b526edb8f350c2f01d4ba511f9fd99187c043efd784a9d3810f3",
-  "api_v1.py": "cdae61fbd18abc6d1657f75466d729dddd2988f591a6e8dc75c9d430c639100f",
-  "logs.py": "01100f46c2671a8afb7d21f2be3d9658d1edc43d8c16f973bb3f64fda4b78f49",
+  "plugin_update.py": "41aefcc1027daaded0067e2d1490d1791710b18a45e05ad5d890f8a908627f2d",
+  "plugin_logo.py": "a316b6d0c609e144b6e114b8c3c8b36d258bb230762cac20ce5cd5c30107f10a",
+  "api_v1.py": "3042239ac5de6035c2afdd48c6381785ed7295bcba354428c873805f77f2f63f",
+  "logs.py": "f07455b196f163b233cc745bcd17509ad309ba07ad0ae942540ec0601039dc6c",
   "deprecations.py": "66b1dd6cf147945b8689ee551e3de6218af442e0081c2f2b53a83ba64268ff07",
   "plugin_capabilities.py": "0d2d82d617c68030d15f9131aed15e449d580926f0d641def6a73ac05dc80d74",
   "plugin_first_sign_in.py": "c8029fd36ac9df44663af002700d868db4eda54d3a6c76de1565d357c43df159",
+  "media_types.py": "247ae112995b7409537a6d4170736ee2f231b463b3344d1c2d75f6f1de328b4c",
+  "plugin_discover.py": "8b652a626ca4892cd7e4e80d57ebc36b982d9c06c84aba7e661a7518eed45074",
+  "tls.py": "a03eb08515bd436b1de715a733d8d2c9775fafae85d7bb37bbc1a4fe7980a2b1",
+  "plugin_fetch.py": "f95c7c83bf8a64ee0b115c390a541484f6853e41d151bf64106678854043abed",
+  "media-types.json": "c58189d9325561f20b0bd1c9519532a079e9f9d3e9f7bc523c10ca2ca75c52d0",
+  "../web/icons/sprite.svg": "f4cb3966d69e6f18578d1739469e730d956fc7c76b0fc268045a1c0f959f7804",
   "LICENSE": "4be48a756d8be0e5f01ad1d4985ed622dae6571e62640c90c6c56959664eb229"
  }
 }

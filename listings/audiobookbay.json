@@ -1,0 +1,16 @@
+{
+ "id": "audiobookbay",
+ "name": "AudioBookBay (cached)",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/bdedf7ba317da2707f1598c761c2a41183cf80f9/audiobookbay/starboard-plugin.json",
+ "maker": "TheMightyTRexUK",
+ "listed_at": "2026-12-17",
+ "reviewed": {
+  "by": "TheMightyTRexUK",
+  "at": "2026-12-17",
+  "version": "0.1.0"
+ },
+ "kind": "Downloads",
+ "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/audiobookbay/index.html",
+ "pitch": "A searchable copy of AudioBookBay's listings, kept on your server and read gently through your VPN.",
+ "own": true
+}

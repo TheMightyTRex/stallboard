@@ -1,0 +1,63 @@
+{
+ "id": "audiobookbay",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/bdedf7ba317da2707f1598c761c2a41183cf80f9/audiobookbay/starboard-plugin.json",
+ "fetched_at": "2026-12-17T09:57Z",
+ "sha256": "4e5ea21d5dbf0bee7b04c3c91c8bf46c37e0d4cb0d3039afbc02e53668459f2b",
+ "starboard_check": "v0.46.2",
+ "problems": [],
+ "manifest_data": {
+  "id": "audiobookbay",
+  "name": "AudioBookBay (cached)",
+  "version": "0.1.0",
+  "description": "An optional, searchable copy of AudioBookBay's listings, read gently every few days through your VPN.",
+  "author": "TheMightyTRexUK",
+  "licence": "MIT",
+  "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/audiobookbay",
+  "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
+  "starboard_api": ">=1.29 <2.0",
+  "permissions": [
+   "network:vpn",
+   "fetch"
+  ],
+  "needs": [],
+  "containers": [
+   {
+    "name": "main",
+    "image": "ghcr.io/themightytrex/starboard-plugin-audiobookbay@sha256:15f6c68c781ec26fc45ddd5c43fe6d2bec358f2a68c0a100ca69b89fea86be5d",
+    "port": 5050,
+    "network": "vpn",
+    "start": "always",
+    "idle_stop_minutes": null,
+    "publish": null
+   }
+  ],
+  "resources": {
+   "main": {
+    "memory": 64,
+    "cpus": 0.3,
+    "pids": null
+   }
+  },
+  "versions": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-16",
+    "groups": [
+     [
+      "Added",
+      [
+       "A searchable copy of AudioBookBay's listings, read gently every 3 days through your VPN. No sign-in is needed, and it keeps no account.",
+       "A Discover page and a search source for audiobooks, with Add sending a book to Reelix."
+      ]
+     ]
+    ]
+   }
+  ],
+  "logo": {
+   "file": "logo.svg",
+   "alt": "AudioBookBay (cached) logo"
+  }
+ },
+ "logo": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5BdWRpb0Jvb2tCYXkgKGNhY2hlZCkgbG9nbzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTEiIGZpbGw9IiMxZjZmNmIiIC8+PHBhdGggZD0iTTEyIDI4di00YTEyIDEyIDAgMCAxIDI0IDB2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPjxyZWN0IHg9IjEwIiB5PSIyNyIgd2lkdGg9IjciIGhlaWdodD0iMTEiIHJ4PSIyLjUiIGZpbGw9IiNmZmZmZmYiIC8+PHJlY3QgeD0iMzEiIHk9IjI3IiB3aWR0aD0iNyIgaGVpZ2h0PSIxMSIgcng9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgLz48L3N2Zz4=",
+ "logo_note": ""
+}

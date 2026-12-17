@@ -1589,6 +1589,80 @@
     "h": 688,
     "kind": "help"
    }
+  ],
+  "audiobookbay": [
+   {
+    "file": "help-install-1-catalogue.webp",
+    "alt": "The Catalogue under Downloads, with Install… beside AudioBookBay (cached) (step 2) outlined",
+    "caption": "The Catalogue under Downloads.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-2-what-it-may-do.webp",
+    "alt": "The Install AudioBookBay (cached)? slide-out, with the line naming the only sites it can reach (step 3) outlined",
+    "caption": "The Install AudioBookBay (cached)? slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-install-3-password.webp",
+    "alt": "The foot of the install slide-out, with Your Starboard password filled in and Install AudioBookBay (cached) (step 4) outlined",
+    "caption": "The foot of the install slide-out.",
+    "w": 1100,
+    "h": 773,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-1-site.webp",
+    "alt": "Its settings in Starboard, with How it reaches the site outlined (step 1)",
+    "caption": "Its settings in Starboard.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-2-reading.webp",
+    "alt": "Its settings in Starboard, on the Reading the site tab, with How often it reads the site outlined (step 1)",
+    "caption": "Its settings in Starboard, on the Reading the site tab.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-settings-3-actions.webp",
+    "alt": "Its Actions tab in Starboard, with Read the site now outlined (step 1)",
+    "caption": "Its Actions tab in Starboard.",
+    "w": 1100,
+    "h": 859,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-1-edit.webp",
+    "alt": "The dashboard, with Edit dashboard (step 1) outlined",
+    "caption": "The dashboard.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-2-add.webp",
+    "alt": "Edit dashboard, with AudioBookBay (cached) chosen in Add a card (step 2) and Save (step 3) outlined",
+    "caption": "Edit dashboard.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   },
+   {
+    "file": "help-dashboard-card-3-light.webp",
+    "alt": "The AudioBookBay (cached) card in the light theme: the band with its logo and a status, and the sentence under it",
+    "caption": "The AudioBookBay (cached) card in the light theme: the band with its logo and a status, and the sentence under it.",
+    "w": 1100,
+    "h": 688,
+    "kind": "help"
+   }
   ]
  }
 }
