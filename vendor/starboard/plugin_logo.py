@@ -16,9 +16,11 @@ import hashlib
 import re
 import struct
 import urllib.parse
-import xml.etree.ElementTree as ET  # nosec B405: the text is refused before parsing if it has a DOCTYPE or entities
+import xml.etree.ElementTree as ET  # nosec B405: the text is read first by expat, which refuses a DOCTYPE or entities
+from xml.parsers import expat
 
 SVG_MAX, PNG_MAX = 16 * 1024, 32 * 1024
+SVG_MAX_ELEMENTS = 2000  # a 16 KB logo cannot hold many more than this; a flood of tiny elements is refused
 PNG_MIN_SIDE, PNG_MAX_SIDE = 32, 256
 DATA_MAX = 24 * 1024  # a catalogue's data address, base64 included
 FILE = r"^(?:[a-z0-9][a-z0-9_-]{0,29}/)?[A-Za-z0-9][A-Za-z0-9._-]{0,60}\.(svg|png)$"
@@ -56,6 +58,30 @@ def _local(tag):
     return tag.split("}", 1)[1] if tag.startswith("{") else tag
 
 
+def _refuse_features(raw):
+    """Reads the SVG once with the expat parser (standard library) without building anything: a DOCTYPE, an entity
+    declaration or an external entity stops the read at once, and so does a flood of elements. ValueError in plain words."""
+    count = [0]
+
+    def refuse(*_):
+        raise ValueError("The SVG logo has a DOCTYPE or entities, which Starboard does not accept")
+
+    def start(*_):
+        count[0] += 1
+        if count[0] > SVG_MAX_ELEMENTS:
+            raise ValueError("The SVG logo has too many parts")
+
+    parser = expat.ParserCreate()
+    parser.StartDoctypeDeclHandler = refuse
+    parser.EntityDeclHandler = refuse
+    parser.ExternalEntityRefHandler = refuse
+    parser.StartElementHandler = start
+    try:
+        parser.Parse(raw, True)
+    except expat.ExpatError as e:
+        raise ValueError(f"The SVG logo is not well-formed: {e}") from None
+
+
 def clean_svg(raw):
     """The SVG drawn again from what Starboard allows, as bytes; ValueError in plain words when it is refused."""
     if len(raw) > SVG_MAX:
@@ -66,6 +92,7 @@ def clean_svg(raw):
         raise ValueError("The SVG logo is not UTF-8 text") from None
     if re.search(r"<!DOCTYPE|<!ENTITY", text, re.I):
         raise ValueError("The SVG logo has a DOCTYPE or entities, which Starboard does not accept")
+    _refuse_features(raw)
     try:
         root = ET.fromstring(text)  # nosec B314: no DOCTYPE or entities, checked above
     except ET.ParseError as e:

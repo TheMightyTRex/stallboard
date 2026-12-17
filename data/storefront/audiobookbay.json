@@ -1,0 +1,34 @@
+{
+ "summary": "A searchable copy of AudioBookBay's listings, kept on your server and read gently through your VPN.",
+ "does": [
+  "Every few days it reads AudioBookBay's listing pages, one page at a time and a few seconds apart, and keeps a small searchable index on your server: title, author, narrator, series, language, category, size, date and the cover's web address. A search is then instant and still works when the site is slow or down.",
+  "It adds a Discover page for audiobooks, where you can browse the newest, the categories, the authors and the series, and a source for search. Add on a book sends it to Reelix as an audiobook to get. It keeps no account, no password and no files, and it never signs in, solves a CAPTCHA or works round a block. It stops for the run when the site refuses, asks it to wait or shows a bot check."
+ ],
+ "for": "People who use Reelix for audiobooks and want to search AudioBookBay quickly, or when its site is slow. It is optional, and it is not made by or connected to AudioBookBay. Downloading audiobooks you have no right to may be against the law where you live.",
+ "needs": "Starboard 0.46.2 or later (plug-in API 1.29) and the VPN (Gluetun) from Install apps. It runs one small container, limited to 64 MB of memory and 0.3 of a processor core, and it used about 26 MiB when idle with an empty cache. The cache is about 40 MB at the most, and the oldest audiobooks go first. Licence: MIT.",
+ "shows": "One dashboard card saying how many audiobooks are in the cache, when it last read the site and when it will next. Its tab in Settings has the site address, how it reaches the site, how often it reads, and buttons to read now or empty the cache.",
+ "tags": [
+  "audiobookbay",
+  "audiobooks",
+  "search",
+  "discover",
+  "reelix",
+  "downloads",
+  "vpn"
+ ],
+ "unclear": [],
+ "sources": [
+  "audiobookbay/README.md",
+  "audiobookbay/starboard-plugin.json",
+  "help/plugins/audiobookbay/settings.md",
+  "help/plugins/audiobookbay/dashboard-card.md",
+  "help/plugins/audiobookbay/install.md",
+  "help/plugins/audiobookbay/problems.md"
+ ],
+ "media_servers": [
+  "jellyfin",
+  "plex",
+  "emby"
+ ],
+ "media_servers_basis": "none"
+}

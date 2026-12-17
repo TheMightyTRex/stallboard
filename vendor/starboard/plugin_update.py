@@ -32,6 +32,7 @@ import urllib.error
 import urllib.request
 
 from . import api_v1, logs, plugins
+from . import tls
 
 UPDATE = {"before", "after", "health_wait_seconds", "migrations"}
 STEP = {"path", "time_limit_seconds"}
@@ -212,7 +213,7 @@ def _post(pid, main, path, body, timeout):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "Starboard"})
     try:
-        with urllib.request.build_opener().open(req, timeout=timeout) as r:  # the plug-in's own container  # nosec B310
+        with tls.opener().open(req, timeout=timeout) as r:  # the plug-in's own container  # nosec B310
             raw = r.read(plugin_cards.MAX_BYTES)
     except urllib.error.HTTPError as e:
         try:
