@@ -1,7 +1,7 @@
 {
  "id": "direct-play",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/direct-play/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:12Z",
+ "fetched_at": "2026-12-19T10:47Z",
  "sha256": "9cd463aa526ec4a9d59a7b53a7fdf9cf95201ad1db1d6e750fb85811c5975287",
  "starboard_check": "v0.41.0",
  "problems": [],

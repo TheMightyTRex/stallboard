@@ -1,7 +1,7 @@
 {
  "id": "checkrr",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/checkrr/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:12Z",
+ "fetched_at": "2026-12-19T10:47Z",
  "sha256": "659b32aca4046f92d3d203c869b5b441a8ccd63cbc822a55a2b906d46b181a1c",
  "starboard_check": "v0.41.0",
  "problems": [],

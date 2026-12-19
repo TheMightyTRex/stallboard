@@ -1,7 +1,7 @@
 {
  "id": "calibre-library",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/calibre-library/starboard-plugin.json",
- "fetched_at": "2026-12-09T16:12Z",
+ "fetched_at": "2026-12-19T10:47Z",
  "sha256": "a54b5cbe74ab70713b2c6eb2f8109192c5feaf30be33d8200d769a921d29c494",
  "starboard_check": "v0.41.0",
  "problems": [],
