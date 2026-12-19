@@ -1,7 +1,7 @@
 {
  "id": "style-eras",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/0d931c1339cdbe3864a0af20152a85ddad92fbef/style-eras/starboard-plugin.json",
- "fetched_at": "2026-12-11T08:41Z",
+ "fetched_at": "2026-12-19T10:47Z",
  "sha256": "74f435d94c1f34071f7a33eaff22e0afe8cb27b2c292dd038e4aa6e3160e0a2f",
  "starboard_check": "v0.41.0",
  "problems": [],
