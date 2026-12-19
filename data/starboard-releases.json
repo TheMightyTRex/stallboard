@@ -266,6 +266,41 @@
    "date": "2026-12-11",
    "api": "1.26.0",
    "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.44.0"
+  },
+  {
+   "version": "0.45.0",
+   "tag": "v0.45.0",
+   "date": "2026-12-14",
+   "api": "1.27.0",
+   "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.45.0"
+  },
+  {
+   "version": "0.46.0",
+   "tag": "v0.46.0",
+   "date": "2026-12-16",
+   "api": "1.28.0",
+   "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.46.0"
+  },
+  {
+   "version": "0.46.1",
+   "tag": "v0.46.1",
+   "date": "2026-12-17",
+   "api": "1.28.0",
+   "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.46.1"
+  },
+  {
+   "version": "0.46.2",
+   "tag": "v0.46.2",
+   "date": "2026-12-17",
+   "api": "1.29.0",
+   "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.46.2"
+  },
+  {
+   "version": "0.46.3",
+   "tag": "v0.46.3",
+   "date": "2026-12-18",
+   "api": "1.29.0",
+   "url": "https://github.com/TheMightyTRex/starboard/releases/tag/v0.46.3"
   }
  ]
 }
