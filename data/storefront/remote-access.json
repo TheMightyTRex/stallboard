@@ -1,12 +1,12 @@
 {
  "summary": "Reach Starboard, Jellyfin and Audiobookshelf away from home through Tailscale or Cloudflare Tunnel.",
  "does": [
-  "Remote access lets you use Starboard, Jellyfin and Audiobookshelf when you are away from home, without opening a port on your router. You choose Tailscale, where your phone joins your own private network, or Cloudflare Tunnel, which gives a web address of your own.",
+  "With Remote access you can use Starboard, Jellyfin and Audiobookshelf when you are away from home, without opening a port on your router. You choose Tailscale, where your phone joins your own private network, or Cloudflare Tunnel, which gives a web address of your own.",
   "Only those three apps can be shared, and you can switch each one off. Download apps such as qBittorrent, NZBGet, SABnzbd and Reelix are never reachable this way. With Cloudflare, it stops the tunnel if a route leads anywhere else."
  ],
- "for": "People who want to watch or listen away from home, or open Starboard from their phone, and do not want to open a port on the router. Tailscale is the recommended way, and the one to use for watching Jellyfin.",
+ "for": "People who want to watch or listen away from home, or open Starboard from their phone, without opening a port on the router. Tailscale is the recommended way, and the one to use for watching Jellyfin.",
  "needs": "A Tailscale account, or a Cloudflare account with a tunnel. It also needs a 64-bit computer (amd64 or arm64). Audiobookshelf is shared only when it is among Starboard's apps. Cloudflare also needs the name added to Starboard's allowed hosts.",
- "shows": "One dashboard card, Away from home, with a status in words and the address to use away from home. Its settings tab lets you choose how to connect, shows each shared app's address with a Test button, and has what to share. Buttons are Test remote access and Start remote access again.",
+ "shows": "One dashboard card, Away from home, with a status in words and the address to use away from home. In its settings tab you choose how to connect and what to share. It also shows each shared app's address with a Test button. Buttons are Test remote access and Start remote access again.",
  "tags": [
   "remote access",
   "away from home",

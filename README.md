@@ -19,7 +19,9 @@ The site is static: pages built from data in this repository, hosted on GitHub P
 - **Categories:** each category has a page, and there is an index of them. They are linked from the home page, the menu and every plug-in page. Each has breadcrumbs and a search of its own.
 - **Search** on the home page and on each category page: type words, and only plug-ins whose name, summary, category or tags hold every word stay. It runs in the page, needs no library, makes no request and tracks nothing. The count is in a live region.
 - **Storefront text** for every plug-in (`data/storefront/<id>.json`). It says what the plug-in does, who it is for, what you will see and what it needs. It comes from the plug-in's own README and help pages. `python3 tools/open_questions.py` lists what the owner still has to confirm.
-- **Pictures**: real screenshots from a test Starboard with made-up data, shown as a gallery on each plug-in page. The pictures are in `assets/shots/<id>/` and the alt text is in `data/shots.json`. `tools/plugin-shots.sh` takes them. Each plug-in has pictures of it running (its card on the dashboard in light and dark, and its own page), then its help pictures where it has them, its Catalogue row and the panel Starboard opens before adding it. They are small WebP files, sized in the page and loaded lazily. `tools/add_run_pictures.py` adds the running ones. `tools/store-shots.sh` takes the store's own pages for `docs/screenshots/`. A plug-in with no screenshots yet shows drawings and says so.
+- **Pictures**: real screenshots from a test Starboard with made-up data, shown as a gallery on each plug-in page. The pictures are in `assets/shots/<id>/` and the alt text is in `data/shots.json`. `tools/plugin-shots.sh` takes them. Each plug-in has pictures of it running: its card on the dashboard in light and dark, and its own page. Then come its help pictures where it has them, its Catalogue row and the panel Starboard opens before adding it.
+
+  They are small WebP files, sized in the page and loaded lazily. `tools/add_run_pictures.py` adds the running ones. `tools/store-shots.sh` takes the store's own pages for `docs/screenshots/`. A plug-in with no screenshots yet shows drawings and says so.
 - **Display and accessibility** in the menu of every page, phones included. This is the design system's own panel. It has Theme (match device, light, dark), Text size up to 175%, Reduce motion, High contrast, Underline links, Wider text spacing and Remove drop shadows. Choices apply at once and stay in this browser only (`localStorage` under `stallboard-display`, no cookie).
 
   The page works without them. The design system has no colour-blind, style or font choice, so there is none here. Atkinson Hyperlegible Next is used throughout.
@@ -38,7 +40,7 @@ Nothing you submit is ever run. [SECURITY.md](SECURITY.md) says how.
 
 ## How Starboard uses its catalogue
 
-In Starboard, open **Settings**, then **Plug-ins**, then **Catalogue**. Under **Catalogue sources**, paste `https://themightytrex.github.io/stallboard/catalogue.json` and select **Add catalogue**. Its plug-ins appear in the Catalogue, and each one shows what it asks for before you install it. `catalogue.json` has the same schema as the [starboard-plugins](https://github.com/TheMightyTRex/starboard-plugins) catalogue. The fields are id, name, description, kind, author, permissions, version, `starboard_api`, manifest address, logo as a small data address, versions and a measured `rest` figure.
+In Starboard, open **Settings**, then **Plug-ins**, then **Catalogue**, and under **Catalogue sources** paste `https://themightytrex.github.io/stallboard/catalogue.json` and select **Add catalogue**. Its plug-ins appear in the Catalogue, and each one shows what it asks for before you install it. The file `catalogue.json` has the same schema as the [starboard-plugins](https://github.com/TheMightyTRex/starboard-plugins) catalogue. The fields are id, name, description, kind, author, permissions, version, `starboard_api`, manifest address, logo as a small data address, versions and a measured `rest` figure.
 
 A test runs Starboard's own `fetch_catalogue` on it.
 
@@ -59,7 +61,7 @@ tools/build.py            writes the whole site into site/ (standard library onl
 
   The first job reads with a read-only token that goes to `api.github.com` only, because GitHub limits calls without one. A second job opens one pull request for a person to read. A third job opens an issue if the refresh fails. More permissions than before show in bold.
 - **The manifest check** is Starboard's own `check()`, copied unchanged into `vendor/starboard/` and pinned to a release (see `VENDORED.json`). It is copied, not downloaded, so a submission check never fetches code and the copy is reviewed in a pull request. To refresh it: `python3 tools/vendor_starboard.py v0.30.0`, run the tests and open a pull request.
-- **Resources.** Declared limits come from each manifest. Measured figures come from `tools/measure_resources.py`, which runs on a Starboard server and only reads (`docker ps`, `docker stats`, `docker inspect`). Where nothing is measured, the page says "Not measured yet". A maker's own figures show as "Maker's figures, not measured by the reviewer".
+- **Resources.** Declared limits come from each manifest. Measured figures come from `tools/measure_resources.py`, which runs on a Starboard server and only reads (`docker ps`, `docker stats`, `docker inspect`). Where nothing is measured, the page says "Not measured yet"; a maker's own figures show as "Maker's figures, not measured by the reviewer".
 
 ### Run it
 

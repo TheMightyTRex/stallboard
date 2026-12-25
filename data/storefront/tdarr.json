@@ -5,8 +5,8 @@
   "By default it works in Starboard's download hours, or 01:00 to 06:00 when none are set, one conversion at a time. If you already ran Tdarr in the main install, it can copy that Tdarr with its libraries and history."
  ],
  "for": "People who want their films and series converted to save space, and people who ran Tdarr in the main install before. Tdarr is free to use but not open source. It changes, replaces and removes files in the movies and tv folders.",
- "needs": "Nothing else beyond Starboard. It works on your movies and tv folders, runs as the owner of the media folder, and uses up to 2 GB of memory and 2 processor cores. A new Tdarr is found with Search for new apps.",
- "shows": "No dashboard card. Its tab has a Settings section with Libraries, What Tdarr does, Conversions at once and When, plus Files Tdarr knows, showing files converted and space saved. Buttons include Connect Tdarr, Open Tdarr and Bring in the Tdarr you already have.",
+ "needs": "Nothing else beyond Starboard. It works on your movies and tv folders and runs as the owner of the media folder. It uses up to 2 GB of memory and 2 processor cores. A new Tdarr is found with Search for new apps.",
+ "shows": "No dashboard card. Its tab has a Settings section with Libraries, What Tdarr does, Conversions at once and When. It also has Files Tdarr knows, showing files converted and space saved. Buttons include Connect Tdarr, Open Tdarr and Bring in the Tdarr you already have.",
  "tags": [
   "transcode",
   "convert",

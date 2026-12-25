@@ -1,12 +1,12 @@
 {
  "summary": "What was watched, by whom and when, and the top titles, from Jellyfin's Playback Reporting.",
  "does": [
-  "Watch statistics reads plays from Playback Reporting, a plug-in in Jellyfin's official catalogue, so it needs no second database. It shows plays this week, the top titles and who watched most, over a number of days you choose.",
+  "Watch statistics reads plays from Playback Reporting, a plug-in in Jellyfin's official catalogue, so it needs no second database. It shows plays this week, the top titles and who watched most, over the number of days you choose.",
   "Its tab has tables you can search and sort: recent plays, top titles and people. You can leave out people, such as a test account. It only reads and cannot change anything."
  ],
  "for": "People who share Jellyfin with family or friends and want to know what gets watched and by whom, or which titles are worth keeping.",
  "needs": "Jellyfin set up in Starboard. For hours, devices and times, it needs the Playback Reporting plug-in added to Jellyfin, and Jellyfin restarted. Without it, it shows only each person's last play of each title.",
- "shows": "Four dashboard cards: Plays this week, Top titles, Who watched most and Watch statistics source. Its tab has Recent plays, Top titles and People tables, plus Over the last (default 30 days), Leave out these people and a Check now button.",
+ "shows": "Four dashboard cards: Plays this week, Top titles, Who watched most and Watch statistics source. Its tab has Recent plays, Top titles and People tables. It also has Over the last (default 30 days), Leave out these people and a Check now button.",
  "tags": [
   "statistics",
   "stats",

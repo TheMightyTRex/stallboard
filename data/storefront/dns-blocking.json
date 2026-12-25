@@ -1,7 +1,7 @@
 {
  "summary": "Shows how many adverts and trackers Pi-hole or AdGuard Home blocked today.",
  "does": [
-  "Ad blocking asks your Pi-hole or AdGuard Home for today's numbers and shows how many it blocked, with the share of the total, such as 12% of 35,000.",
+  "Ad blocking asks your Pi-hole or AdGuard Home for today's numbers. It shows how many it blocked, with the share of the total, such as 12% of 35,000.",
   "You choose which one you use, give its address and password, and the card updates once a minute while the dashboard is open. It only reads the numbers and never changes what Pi-hole or AdGuard Home blocks."
  ],
  "for": "People who already run Pi-hole or AdGuard Home on their network and want its blocked count on their Starboard dashboard.",

@@ -1,0 +1,2 @@
+CODE_OF_CONDUCT.md	To report a problem with behaviour	Standard code of conduct text, kept as written
+assets/snaglist.js	be able to do|This report keeps no account	Copy of Snaglist, kept identical to its own repository; change it there

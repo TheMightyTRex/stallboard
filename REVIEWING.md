@@ -16,11 +16,13 @@ Never run anything from the submission on your own computer. Read it on GitHub.
 6. **Its help and where to report problems.** The home page and `support_url` work. The plug-in has help a person can follow. A page "Report a problem with this plug-in" needs somewhere to go.
 7. **The logo and words.** The logo has a description. The name and description say what it does, in plain words, and do not claim more than it does.
 8. **The listing and snapshot in the pull request.** Read `listings/<id>.json` (who reviewed it, the category) and the snapshot. The Reviewed mark names you and the date, so only approve what you read.
-9. **Media types it adds.** If the manifest has `media_types` (plug-in API 1.28), each type is honest about what it is. Its label and plural describe the thing it holds, and it does not copy the look of Starboard's own types (Films, TV, Music, Radio, Books, Audiobooks), which Starboard will not let a plug-in replace. The capabilities it lists are things the plug-in really offers.
+9. **Media types it adds.** If the manifest has `media_types` (plug-in API 1.28), each type is honest about what it is and lists only capabilities the plug-in offers. Its label and plural describe the thing it holds. It does not copy the look of Starboard's own types (Films, TV, Music, Radio, Books, Audiobooks), which Starboard will not let a plug-in replace.
 
 ## After you approve
 
-The workflow opens a pull request with the checklist. Tick it, change `kind` if the category is wrong, and merge. The categories are Apps you can add, Jellyfin, Network, System, Accessibility, Downloads, Home, Appearance, AI assistants (assistants you ask about your server, or AI tools that manage Starboard, with the person's own model or key), Books and Photos. A category with no plug-in has no page until the first one is listed. Merging deploys the site. If something is wrong, close the pull request and say why on the issue.
+The workflow opens a pull request with the checklist. Tick it, change `kind` if the category is wrong, and merge. Merging deploys the site. If something is wrong, close the pull request and say why on the issue.
+
+The categories are Apps you can add, Jellyfin, Network, System, Accessibility, Downloads, Home, Appearance, AI assistants, Books and Photos. AI assistants holds assistants you ask about your server, or AI tools that manage Starboard, with the person's own model or key. A category with no plug-in has no page until the first one is listed.
 
 ## When a refresh pull request arrives
 
@@ -38,7 +40,7 @@ If a pull request from the approval workflow carries `own`, close it.
 
 ## Addresses must be a commit
 
-A listing's manifest address must be `raw.githubusercontent.com/<owner>/<repo>/<40 hex commit>/...`, so the file you read is the file Starboard installs. The catalogue carries the file's SHA-256, and Starboard refuses a file that differs ("The file changed since the catalogue listed it, so Starboard did not use it"). A new version is a new submission with a new commit address. It can also be a pull request that changes the listing's address and snapshot after you read it.
+A listing's manifest address must be `raw.githubusercontent.com/<owner>/<repo>/<40 hex commit>/...`, so the file you read is the file Starboard installs. A file whose SHA-256 differs from the catalogue's is refused ("The file changed since the catalogue listed it, so Starboard did not use it"). A new version is a new submission with a new commit address. It can also be a pull request that changes the listing's address and snapshot after you read it.
 
 ## The first real run of the approval workflow
 
