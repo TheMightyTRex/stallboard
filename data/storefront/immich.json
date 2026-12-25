@@ -1,10 +1,10 @@
 {
- "summary": "Shows the photo and video counts, storage used and job queues of your Immich server, and lets you pause or clear queues.",
+ "summary": "Shows the photo and video counts, storage used and job queues of your Immich server, and can pause or clear queues.",
  "does": [
-  "Immich asks your Immich server for how many photos and videos it holds, where the space goes, how full its disk is and what its job queues are doing. It shows these on three dashboard cards, each updated every 5 minutes (the jobs card every minute) while the dashboard is open.",
-  "The cards only read. A page in the plug-in's settings lists each job queue with a switch to pause or resume it and a choice to clear its failed jobs. That is the only way it changes anything in Immich, it happens only when you use it, and it needs an API key that allows it. It never uploads, changes or deletes a photo, album or setting."
+  "Immich asks your Immich server how many photos and videos it holds and where the space goes. It also asks how full its disk is and what its job queues are doing. It shows these on three dashboard cards, each updated every 5 minutes (the jobs card every minute) while the dashboard is open.",
+  "The cards only read. A page in the plug-in's settings lists each job queue, with a switch to pause or resume it and a choice to clear failed jobs. That is its only way to change anything in Immich; it acts only when you use it, with an API key that allows it. It never uploads, changes or deletes a photo, album or setting."
  ],
- "for": "People who run Immich on their home network and want to check on it, and sort out a stuck job queue, without opening Immich's own pages.",
+ "for": "People who run Immich on their home network and want to check on it or sort out a stuck job queue without opening Immich's pages.",
  "needs": "An Immich server on your network, its address, and an API key made in Immich under Account settings, API keys. Read access is enough for the cards. Pausing, resuming or clearing a queue needs the key to allow queue.update. Needs plug-in API 1.17 or later.",
  "shows": "Three dashboard cards: Immich library, Immich storage and Immich jobs. Status shows OK, Working, Idle, Needs attention, Paused, Full, Cannot read it or Needs setting up. Settings are Immich's address and API key, plus the Job queues page with its switches. It asks Immich only when a card or that page is open.",
  "tags": [

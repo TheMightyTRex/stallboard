@@ -4,7 +4,7 @@
   "Philips Hue shows your lights by room, zone and device type. Each light has on and off, brightness, and a colour or a white named in words. You can switch a whole room, zone, type or the whole home at once.",
   "It also covers scenes, and schedules written in words, such as Every weekday at 07:00, Kitchen to 80%, with sunrise and sunset. Nothing goes to the Hue cloud. Schedules are kept on the bridge."
  ],
- "for": "For people with Philips Hue lights who want to control them from Starboard, and to have a lighting scene start when someone plays something in Jellyfin.",
+ "for": "For people with Philips Hue lights who want to control them from Starboard, and start a lighting scene when someone plays something in Jellyfin.",
  "needs": "A Hue bridge on your home network, with its address or one found on the network, and its link button. No Hue account is needed. Starboard needs plug-in API 1.16 or later. It asks to read media only so that Starboard can tell it when something starts playing in Jellyfin.",
  "shows": "Cards: Rooms, a list of your rooms and their lights, and Lights on. Its tabs are Bridge, Rooms, Zones, Device types, Scenes, Schedules and When something plays, which runs a scene when playback starts in Jellyfin. Turn every light off or on are under Actions.",
  "tags": [

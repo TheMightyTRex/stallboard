@@ -1,7 +1,7 @@
 {
  "summary": "Shows how much has downloaded today and this week, from the download queue in Starboard.",
  "does": [
-  "Download summary adds up what the download queue in Starboard shows. Every minute it works out how much further each download has gone since the minute before, and totals that for today and for the last 7 days.",
+  "Download summary adds up what the download queue in Starboard shows. Every minute it works out how far each download has gone since the minute before. It totals that for today and for the last 7 days.",
   "It only counts downloads that go through the queue from the apps added in Starboard. It keeps 14 days of totals in its own folder, sends nothing anywhere and never pauses, removes or changes a download."
  ],
  "for": "People who want to know how much their server has downloaded, for example to keep an eye on a data allowance.",

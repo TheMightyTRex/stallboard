@@ -6,7 +6,7 @@
  ],
  "for": "People who want checks beyond their Starboard apps, such as websites, a router, ports and certificates, with status pages. The README says most people do not need it, because Starboard already watches the apps.",
  "needs": "Nothing else. You make an admin account in Uptime Kuma itself. Its status pages are on your home network only, unless you share them yourself.",
- "shows": "No dashboard card and no settings in Starboard. Its tab in Settings, Plug-ins has an Open Uptime Kuma button for its own page, plus Activate, Deactivate, Try again, Check for an update and Remove. Checks and alerts are set in the app.",
+ "shows": "No dashboard card and no settings in Starboard. Its tab in Settings, Plug-ins has an Open Uptime Kuma button for its own page. It also has Activate, Deactivate, Try again, Check for an update and Remove. Checks and alerts are set in the app.",
  "tags": [
   "uptime",
   "monitoring",

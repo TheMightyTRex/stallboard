@@ -16,7 +16,7 @@ Use the Send feedback button on the site, or open an issue. For a problem with o
 2. Run `python3 -m unittest discover -s tests`, `python3 tools/build.py`, `python3 tools/check_html.py site` and `tools/run.sh check`. All must pass, with zero accessibility violations.
 3. Open a pull request that says what changed and why.
 
-House rules, which a test checks in part: British English, sentence case headings, no em dashes, no contractions, and never "See" or "Look" in interface text. Name the thing instead, such as "What Reviewed means". Use the standard library only for the Python in `tools/`. The pages must work without JavaScript.
+House rules, partly checked by a test: British English, sentence case headings, no em dashes, no contractions, and never "See" or "Look" in interface text. Name the thing instead, such as "What Reviewed means". Use the standard library only for the Python in `tools/`. The pages must work without JavaScript.
 
 Nothing may load from another site. Never edit `assets/ds/` or `vendor/starboard/` by hand, because they are copies. The README says how each is refreshed.
 

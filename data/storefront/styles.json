@@ -2,7 +2,7 @@
  "summary": "22 accessible styles for Starboard's Display panel, 17 of which change every part of the interface.",
  "does": [
   "Styles adds 22 styles you can choose in Display, such as Mica, Dusk, Liquid glass, Terminal and Large and clear. Each changes colours, corner shapes, fonts already on your device, shadows and backgrounds, and has been checked for contrast in light and dark.",
-  "Seventeen of them, Mica, eleven from Dusk to Piste and five from Studio to Clay, also change cards, buttons, tabs, the header, the side menu and chips. Classic keeps the design from before Mica. It runs no code and has no network access."
+  "Seventeen of them also change cards, buttons, tabs, the header, the side menu and chips. They are Mica, eleven from Dusk to Piste and five from Studio to Clay. Classic keeps the design from before Mica. It runs no code and has no network access."
  ],
  "for": "People who want Starboard to appear different, or who need stronger contrast or a calmer appearance. Large and clear is made for reading with low vision. Your Display choices for text size and contrast still win.",
  "needs": "Starboard with plug-in API 1.14 or later. An older Starboard is offered version 1.3.0.",
