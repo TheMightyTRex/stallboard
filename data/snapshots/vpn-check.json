@@ -1,14 +1,14 @@
 {
  "id": "vpn-check",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/vpn-check/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "c998a8709ba8f537b2a6d5630d794f7e7299de64012e671fc7103b49a5300991",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/vpn-check/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "cbf56f34ce0f38131dcd7d4bee26e7898f16a1048ea2287b378a5585a3ff6745",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "vpn-check",
   "name": "VPN check",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Shows the address and country your downloads use through the VPN, and warns if it is your home address.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -18,11 +18,13 @@
   "permissions": [
    "network:vpn"
   ],
-  "needs": [],
+  "needs": [
+   "gluetun"
+  ],
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:a74e3027ae195a74aa330e02536f2b966f636d387a601e866bc3e0bca98d887c",
     "port": 7791,
     "network": "vpn",
     "start": "always",
@@ -38,6 +40,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.7",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Says what it needs: it needs Gluetun added in Settings, Apps, and the catalogue says so before you add it."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.6",
     "date": "2026-12-09",

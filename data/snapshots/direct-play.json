@@ -1,14 +1,14 @@
 {
  "id": "direct-play",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/direct-play/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "9cd463aa526ec4a9d59a7b53a7fdf9cf95201ad1db1d6e750fb85811c5975287",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/direct-play/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "bf01cdef0cbe8887102346f79708f99bd19b6f5395635b0e3d49eb4bab668493",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "direct-play",
   "name": "Direct play",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Makes your films and series play directly on the devices you choose, so Jellyfin does not convert them as they play. It works on one file at a time, in the hours you choose.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-direct-play@sha256:13f64127fe7d23212db94d8edf12b38897c40e137b129fb565481e23f5efc02c",
+    "image": "ghcr.io/themightytrex/starboard-plugin-direct-play@sha256:041c37833307e846cde919eb867a78c436a78aaf48621447f2c6c0c894f59846",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -42,6 +42,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.0.6",
+    "date": "2026-12-19",
+    "groups": [
+     [
+      "Fixed",
+      [
+       "Large films: re-encoding a large film no longer runs at the edge of its memory. The picture encoder reads 20 frames ahead instead of 40, which keeps it well inside its 512 MB, so a long film is not slowed by swapping or stopped part way."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.5",
     "date": "2026-12-09",

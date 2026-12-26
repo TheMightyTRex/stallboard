@@ -1,14 +1,14 @@
 {
  "id": "library-health",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/library-health/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "7fce9b5c7ef332c6b4c9755aad33a68f9e73ff4ee5a464970838bc2158cab95f",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/library-health/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "a42ccc1e5999bca4cd9df34a7a9dc4dbf52407e8a964ac37476a0272c2cedfbb",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "library-health",
   "name": "Library health",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Films and series in Jellyfin with no poster, no description or no year, so you can fix them.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -19,11 +19,13 @@
    "jellyfin:key",
    "network:lan"
   ],
-  "needs": [],
+  "needs": [
+   "jellyfin"
+  ],
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:a74e3027ae195a74aa330e02536f2b966f636d387a601e866bc3e0bca98d887c",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -39,6 +41,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.7",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Says what it needs: it needs Jellyfin added in Settings, Apps, and the catalogue says so before you add it."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.6",
     "date": "2026-12-09",

@@ -1,13 +1,13 @@
 {
  "id": "direct-play",
  "name": "Direct play",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/direct-play/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/direct-play/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-11-23",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-09",
-  "version": "1.0.5"
+  "at": "2026-12-26",
+  "version": "1.0.6"
  },
  "kind": "Jellyfin",
  "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/direct-play/index.html",

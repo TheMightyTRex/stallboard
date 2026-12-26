@@ -1,13 +1,13 @@
 {
  "id": "vpn-check",
  "name": "VPN check",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/vpn-check/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/vpn-check/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-11-23",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-14",
-  "version": "1.1.6"
+  "at": "2026-12-26",
+  "version": "1.1.7"
  },
  "kind": "Downloads",
  "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/vpn-check/index.html",

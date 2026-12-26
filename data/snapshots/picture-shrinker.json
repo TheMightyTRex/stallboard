@@ -1,14 +1,14 @@
 {
  "id": "picture-shrinker",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/picture-shrinker/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "1ac82c7facf5009e1ec07aaf831f6b5df0a2ca556f6fb16dcfd148afedd5ec28",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/picture-shrinker/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "f5a6ae180aaa173078a748379da03c79844c5c3080be3ed0b4503330bef56df7",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "picture-shrinker",
   "name": "Picture shrinker",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Shrinks the posters and photos of people Jellyfin keeps, so they take less space. You choose: keep a backup of each original, or shrink without a backup.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -42,6 +42,24 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.6",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Newer base image: Alpine 3.25 in place of 3.21. How it works has not changed."
+      ]
+     ],
+     [
+      "Security",
+      [
+       "The Alpine 3.25 base image brings its security fixes."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.2.5",
     "date": "2026-12-09",

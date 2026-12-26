@@ -1,14 +1,14 @@
 {
  "id": "uptime-kuma",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/uptime-kuma/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "795a080a08e618e924d75768b54a86d3deec82be3567fc448d240d5c9c057f06",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/uptime-kuma/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "d470515527f927f5f1a420461eb02c05e2285f96c7add86e030ef8a93e09de7e",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "uptime-kuma",
   "name": "Uptime Kuma",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Uptime Kuma, status checks for websites and services, with alerts and status pages. Starboard already watches your apps; this is for more.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -39,6 +39,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.3",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer words: its install steps and help now say Turn on and Turn off, the words Starboard uses. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.2",
     "date": "2026-11-26",
