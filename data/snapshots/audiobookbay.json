@@ -1,7 +1,7 @@
 {
  "id": "audiobookbay",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/bdedf7ba317da2707f1598c761c2a41183cf80f9/audiobookbay/starboard-plugin.json",
- "fetched_at": "2026-12-17T09:57Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "4e5ea21d5dbf0bee7b04c3c91c8bf46c37e0d4cb0d3039afbc02e53668459f2b",
  "starboard_check": "v0.46.2",
  "problems": [],

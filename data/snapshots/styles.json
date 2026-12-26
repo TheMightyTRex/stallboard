@@ -1,7 +1,7 @@
 {
  "id": "styles",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/styles/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "b23077a1bca4ef9a073e1a1eef5e4160d798564eef846b6aec735c6c1fa54940",
  "starboard_check": "v0.41.0",
  "problems": [],

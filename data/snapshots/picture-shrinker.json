@@ -1,7 +1,7 @@
 {
  "id": "picture-shrinker",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/picture-shrinker/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "1ac82c7facf5009e1ec07aaf831f6b5df0a2ca556f6fb16dcfd148afedd5ec28",
  "starboard_check": "v0.41.0",
  "problems": [],

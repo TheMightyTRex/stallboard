@@ -1,7 +1,7 @@
 {
  "id": "kavita",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/kavita/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "e5113c5a9ab4177272e3192583ee3e606326f972056bd32c718ef393d742ece6",
  "starboard_check": "v0.41.0",
  "problems": [],

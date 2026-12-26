@@ -1,7 +1,7 @@
 {
  "id": "audio-description",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/audio-description/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "c4be3cd117485211da9563c57d1bb8e0f2b57724a32814f170217242e5178963",
  "starboard_check": "v0.41.0",
  "problems": [],
