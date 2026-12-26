@@ -1,9 +1,9 @@
 {
  "id": "ups-power",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/ups-power/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "5428dae9d7624256341f142ce720b6f4549dc740cdcf3078bcc306389a041004",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/ups-power/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "718296634853567dbf853f6b4165f106aa4ffbe77e7a0bbb45e43a539469f17f",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "ups-power",
@@ -24,7 +24,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:a74e3027ae195a74aa330e02536f2b966f636d387a601e866bc3e0bca98d887c",
     "port": 8080,
     "network": "lan",
     "start": "always",

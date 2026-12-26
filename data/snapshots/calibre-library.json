@@ -1,9 +1,9 @@
 {
  "id": "calibre-library",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/calibre-library/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "a54b5cbe74ab70713b2c6eb2f8109192c5feaf30be33d8200d769a921d29c494",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/calibre-library/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "7f154413354624b5813d7a192571e15ae87710b0281423dd15322946895508ce",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "calibre-library",
@@ -20,7 +20,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-calibre-library@sha256:a80e219f0e355ff0d290cf8d91194f6907344676829d29a79bb7135add705697",
+    "image": "ghcr.io/themightytrex/starboard-plugin-calibre-library@sha256:2238b011d77a79bae0c0f1ba04c0dbb71e233980891613b5301a0c851a1610fe",
     "port": 8080,
     "network": "default",
     "start": "when_needed",

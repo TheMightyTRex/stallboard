@@ -1,9 +1,9 @@
 {
  "id": "backups-watch",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/backups-watch/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "0beebea3e7e09af2866a63be7c488c2187efed214c7f1a196c83d514b69e9bdb",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/backups-watch/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "2605ec5a3401d73da5a9314a3538ebfa241260e9df800852c37eab4263e120a1",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "backups-watch",
@@ -23,7 +23,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:a74e3027ae195a74aa330e02536f2b966f636d387a601e866bc3e0bca98d887c",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",

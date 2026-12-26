@@ -1,14 +1,14 @@
 {
  "id": "soulseek",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/c52b4399fa1a63d9900705e77e814520fef6a2da/soulseek/starboard-plugin.json",
- "fetched_at": "2026-12-16T18:20Z",
- "sha256": "807e8aa35988d03f3187fa4bb111a1972c89ec2ac65f1990fc362420b2ebabfe",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/soulseek/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "aa922a74cc1aabb71b38eba8e1789a1729cabf551c685b145f987e29f8d24fcd",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "soulseek",
   "name": "Soulseek",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Soulseek through slskd, inside your VPN. Reelix gets music, books and audiobooks from it. Your own Soulseek account, nothing shared unless you choose, saves to media/music/slskd.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -23,7 +23,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-soulseek@sha256:d6c0b9c67902504df3724e229bc91a612eef61c1ffa84a5426b61b8151430841",
+    "image": "ghcr.io/themightytrex/starboard-plugin-soulseek@sha256:5f1271837632bd3c0afb854cb7906e574180c66cb79f84bc645ffb12bea3d016",
     "port": 5039,
     "network": "vpn",
     "start": "always",
@@ -53,6 +53,20 @@
    }
   },
   "versions": [
+   {
+    "version": "0.2.0",
+    "date": "2026-12-22",
+    "groups": [
+     [
+      "Added",
+      [
+       "Speed limits: how fast slskd uploads and downloads, and how many people can download from you at once.",
+       "Up to three shared folders, and Scan shared folders again.",
+       "Choose the downloads folder inside media/music."
+      ]
+     ]
+    ]
+   },
    {
     "version": "0.1.0",
     "date": "2026-12-15",
