@@ -1115,7 +1115,56 @@
     const [single, several] = Array.isArray(one) ? one : [one, many || `${one}s`];
     return `${num(n)} ${Number(n) === 1 ? single : several}`;
   };
-  const clock = (when = new Date()) => new Date(when).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const clock = (when = new Date()) => formatWhen(when, "time");
+  /* Dates and times, one standard (DASH-601, 25 December 2026). formatWhen(when, style, options): when is a Date, an ISO
+     string or milliseconds. The names are written here, not by the browser, so every browser says the same.
+     time 14:05 · day 26 Nov · dayTime Thu 26 Nov, 14:05 · date 26 November 2026 · weekday Thursday 26 November ·
+     month November 2026 · at "at 14:05", "yesterday at 21:04", "on 26 Nov at 14:05" (after a word such as Checked) ·
+     ago "30 seconds ago", "2 hours ago", "yesterday at 21:04", then dayTime: only where a page already says ago.
+     day, dayTime and weekday add the year only when it is not this year. options: seconds (14:05:09 in time and
+     dayTime), now (the moment to count from, for tests). An empty or wrong date gives "". */
+  const WHEN_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const WHEN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function formatWhen(when, style = "dayTime", options = {}) {
+    if (when == null || when === "") return "";
+    const d = new Date(when);
+    if (Number.isNaN(d.getTime())) return "";
+    const now = options.now == null ? new Date() : new Date(options.now);
+    const two = (n) => String(n).padStart(2, "0");
+    const time = `${two(d.getHours())}:${two(d.getMinutes())}${options.seconds ? `:${two(d.getSeconds())}` : ""}`;
+    const year = d.getFullYear() === now.getFullYear() ? "" : ` ${d.getFullYear()}`;
+    const month = WHEN_MONTHS[d.getMonth()];
+    const day = `${d.getDate()} ${month.slice(0, 3)}${year}`;
+    const sameDay = (a, b) => a.toDateString() === b.toDateString();
+    const yesterday = sameDay(d, new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+    if (style === "time") return time;
+    if (style === "day") return day;
+    if (style === "date") return `${d.getDate()} ${month} ${d.getFullYear()}`;
+    if (style === "weekday") return `${WHEN_DAYS[d.getDay()]} ${d.getDate()} ${month}${year}`;
+    if (style === "month") return `${month} ${d.getFullYear()}`;
+    if (style === "at") return sameDay(d, now) ? `at ${time}` : yesterday ? `yesterday at ${time}` : `on ${day} at ${time}`;
+    if (style === "ago") {
+      const secs = Math.max(0, Math.round((now - d) / 1000));
+      if (secs < 5) return "a moment ago";
+      if (secs < 60) return `${secs} seconds ago`;
+      if (secs < 3600) return `${plural(Math.round(secs / 60), "minute")} ago`;
+      if (secs < 86400 && sameDay(d, now)) return `${plural(Math.round(secs / 3600), "hour")} ago`;
+      if (secs < 172800 && yesterday) return `yesterday at ${time}`;
+    }
+    return `${WHEN_DAYS[d.getDay()].slice(0, 3)} ${day}, ${time}`;
+  }
+  /* Check now and the checked line (DASH-601): checkNow({ id, className, words }) returns the button that asks again
+     (the refresh icon and "Check now"; a plug-in says the same). checkedLine(when, { lower }) is "Checked at 14:05",
+     "Checked yesterday at 21:04" or "Checked on 26 Nov at 14:05"; lower starts it "checked", for the end of a line. */
+  function checkNow(options = {}) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = options.className || "btn";
+    if (options.id) button.id = options.id;
+    button.innerHTML = `${sprite("refresh-cw")}<span>${escapeHtml(options.words || "Check now")}</span>`;
+    return button;
+  }
+  const checkedLine = (when, options = {}) => `${options.lower ? "c" : "C"}hecked ${formatWhen(when, "at", options)}`;
   /* Say something through the shared polite region (or the alert region when urgent). Never put a secret in it. */
   function say(text, urgent = false) {
     const region = announcer(urgent ? "toast-alert" : "toast-status", urgent ? "alert" : "status");
@@ -1446,7 +1495,7 @@
   /* Combobox (ARIA 1.2, a list that filters as you enter text, without choosing by itself): SharedComponents.combobox
      (box, { options, onChoose, always }) or .combobox[data-combobox] with role="option" items in the markup. Focus
      stays in the box: Down and Up move through the list (Down opens it, Alt and Down only opens it), Enter chooses,
-     Escape closes the list and then clears the box, Tab leaves. The number found is said politely, and "No <noun>
+     Escape closes the list, then clears the box, Tab leaves. The number found is said politely, and "No <noun>
      match" shows when nothing does. On leaving, an exact name is chosen; anything else goes back to the choice.
      Fires combobox-change with { value, label }. Returns { setOptions, open, close, input }. */
   function combobox(box, options = {}) {
@@ -1824,7 +1873,15 @@
      new state politely; Copy confirms in a toast without the value; Replace empties the box to enter a new one, with
      Save and Cancel (Enter and Escape), and fires secret-change with { value } for the app to save. The value is
      never written to an attribute, a message, the page title or the console. Set it with input.value, not in the
-     markup, so it is not in the page's source. */
+     markup, so it is not in the page's source.
+     Kept state (19 December 2026, DASH-855): with data-saved="set" or "not-set" the server never sends the value, so
+     there is nothing to show or copy. The box says Saved (or Not set), with Replace (Add when not set) and, with
+     data-secret-clear, Clear. Replace shows the empty box with Save and Keep: Keep cancels and says the saved one
+     stays. Remove (data-secret-clear, only for a key that is not required) asks first, with focus on Cancel, then fires
+     secret-change with { value: "", clear: true }. Focus: Replace moves into the box; Save, Keep and Remove return it
+     to Replace. An app that cannot save calls preventDefault() on the event: the box stays open. An app that saves
+     later calls event.detail.later(), which returns done(ok, message): Save is busy until then, and a failure shows
+     its message on the field and keeps the box open (DESIGN-SYSTEM.md 9.1, rule 10). */
   function setupSecrets(root = document) {
     root.querySelectorAll(".secret-field[data-secret]").forEach((box) => {
       if (box.dataset.ready) return;
@@ -1834,13 +1891,39 @@
       const show = box.querySelector("[data-secret-show]");
       const copy = box.querySelector("[data-secret-copy]");
       const replace = box.querySelector("[data-secret-replace]");
-      let kept = "";
+      const clear = box.querySelector("[data-secret-clear]");
+      const kept = box.hasAttribute("data-saved");
+      let state = null;
+      if (kept) {
+        state = box.querySelector(".secret-field__state");
+        if (!state) {
+          state = document.createElement("span");
+          state.className = "secret-field__state";
+          input.before(state);
+        }
+        if (!state.id && input.id) state.id = `${input.id}-state`;
+        input.value = "";
+        input.readOnly = true;
+        input.hidden = true;
+      }
+      let before = "";
       let cancel = null;
       const label = (button, words, icon) => {
         // Built from nodes: the name comes from data-name, so it never goes into HTML (CodeQL, 20 November 2026).
         const hidden = Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: ` ${name}` });
         button.innerHTML = sprite(icon);
         button.append(words, hidden);
+      };
+      const isSet = () => box.dataset.saved === "set";
+      const drawState = () => {
+        if (!kept) return;
+        state.innerHTML = sprite(isSet() ? "lock" : "lock-open");
+        state.append(isSet() ? "Saved, not shown" : "Not set");
+        label(replace, isSet() ? "Replace" : "Add", isSet() ? "pencil" : "plus");
+        if (clear) {
+          clear.hidden = !isSet();
+          label(clear, "Remove", "trash-2");
+        }
       };
       const setShown = (shown, tell = true) => {
         input.type = shown ? "text" : "password";
@@ -1851,20 +1934,31 @@
       const editing = (on) => {
         input.readOnly = !on;
         if (copy) copy.hidden = on;
+        if (kept) {
+          input.hidden = !on;
+          state.hidden = on;
+          if (clear) clear.hidden = on || !isSet();
+        }
         if (on) {
           label(replace, "Save", "check");
           replace.classList.add("btn--primary");
           cancel = document.createElement("button");
           cancel.type = "button";
           cancel.className = "btn btn--quiet";
-          cancel.textContent = "Cancel";
+          if (kept && isSet()) {
+            // Keep on the button; a screen reader hears "Keep the saved API key".
+            cancel.innerHTML = sprite("undo-2");
+            cancel.append("Keep", Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: ` the saved ${name}` }));
+          }
+          else cancel.textContent = "Cancel";
           cancel.addEventListener("click", () => stop(false));
           replace.after(cancel);
         } else {
-          label(replace, "Replace", "pencil");
           replace.classList.remove("btn--primary");
           cancel?.remove();
           cancel = null;
+          if (kept) drawState();
+          else label(replace, "Replace", "pencil");
         }
       };
       const stop = (save) => {
@@ -1875,30 +1969,87 @@
         }
         setFieldError(input, "");
         if (save) {
-          const ok = box.dispatchEvent(new CustomEvent("secret-change", { cancelable: true, detail: { value: input.value } }));
-          if (ok) say(`${name} replaced`);
+          let held = null;
+          const detail = { value: input.value, later: () => (held = (ok, message) => finish(ok, message)) };
+          const ok = box.dispatchEvent(new CustomEvent("secret-change", { cancelable: true, detail }));
+          if (!ok) return; // the app could not save it: the box stays open with its own error
+          if (held) {
+            replace.setAttribute("aria-busy", "true");
+            return;
+          }
+          return finish(true);
         } else {
-          input.value = kept;
-          say(`${name} not changed`);
+          say(kept && isSet() ? `${name} kept. The saved one stays` : `${name} not changed`);
         }
-        kept = "";
+        input.value = kept ? "" : before;
+        before = "";
+        editing(false);
+        setShown(false, false);
+        replace.focus();
+      };
+      const finish = (ok, message) => {
+        replace.removeAttribute("aria-busy");
+        if (!ok) {
+          setFieldError(input, message || `The ${name} was not saved. Try again`);
+          input.focus();
+          return;
+        }
+        say(kept && !isSet() ? `${name} saved` : `${name} replaced`);
+        if (kept) box.dataset.saved = "set";
+        if (kept) input.value = ""; // a kept secret never stays in the page
+        before = "";
         editing(false);
         setShown(false, false);
         replace.focus();
       };
       if (show) setShown(false, false);
+      drawState();
       show?.addEventListener("click", () => setShown(input.type === "password"));
       copy?.addEventListener("click", async () => {
         if (await copyText(input.value)) toast(`${name} copied`);
         else toast(`Your browser did not allow copying`, { tone: "warning", detail: `Select Show, then select the ${name} and copy it.` });
       });
       replace?.addEventListener("click", () => {
+        if (replace.getAttribute("aria-busy") === "true") return;
         if (!input.readOnly) return stop(true);
-        kept = input.value;
+        before = input.value;
         input.value = "";
         editing(true);
         input.focus();
-        say(`Enter the new ${name}, then select Save`);
+        say(kept && isSet() ? `Enter the new ${name}, then select Save. Keep leaves the saved one as it is` : `Enter the new ${name}, then select Save`);
+      });
+      // Remove asks first, in place: the question, then Remove and Cancel, with focus on Cancel.
+      clear?.addEventListener("click", () => {
+        if (box.querySelector(".secret-field__ask")) return;
+        const ask = document.createElement("div");
+        ask.className = "secret-field__ask";
+        ask.setAttribute("role", "group");
+        const question = Object.assign(document.createElement("p"), { id: `${input.id}-ask`, textContent: `Remove the saved ${name}? The app stops using it until you add a new one.` });
+        ask.setAttribute("aria-labelledby", question.id);
+        const yes = Object.assign(document.createElement("button"), { type: "button", className: "btn btn--danger" });
+        label(yes, "Remove", "trash-2");
+        const no = Object.assign(document.createElement("button"), { type: "button", className: "btn btn--quiet", textContent: "Cancel" });
+        const done = (removed) => {
+          ask.remove();
+          if (removed) {
+            box.dataset.saved = "not-set";
+            drawState();
+            say(`${name} removed`);
+          }
+          replace.focus();
+        };
+        no.addEventListener("click", () => done(false));
+        ask.addEventListener("keydown", (event) => { if (event.key === "Escape") done(false); });
+        yes.addEventListener("click", () => {
+          let held = null;
+          const detail = { value: "", clear: true, later: () => (held = (ok, message) => (ok ? done(true) : (setFieldError(input, message || `The ${name} was not removed. Try again`), done(false)))) };
+          if (!box.dispatchEvent(new CustomEvent("secret-change", { cancelable: true, detail }))) return done(false);
+          if (!held) done(true);
+          else yes.setAttribute("aria-busy", "true");
+        });
+        ask.append(question, yes, no);
+        box.after(ask);
+        no.focus();
       });
       input.addEventListener("keydown", (event) => {
         if (input.readOnly) return;
@@ -1914,24 +2065,34 @@
   }
   /* /part */
 
-  /* part: schedule; exports: scheduleWords, nextRun, setupSchedules; setup: setupSchedules */
-  /* Schedule picker: .schedule[data-schedule] with [data-schedule-repeat] (day, week or hour), [data-schedule-time],
-     [data-schedule-minute], day checkboxes valued 0 (Sunday) to 6 in [data-schedule-days], and [data-schedule-words]
-     and [data-schedule-next] in a polite status. It reads the choice back in words ("Every weekday at 07:00", "Next:
-     tomorrow at 07:00") and fires schedule-change with { repeat, days, time, minute, words }. scheduleWords(value) and
-     nextRun(value) are exported for an app's own lists. */
+  /* part: schedule; exports: scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows; setup: setupSchedules */
+  /* Schedule picker: .schedule[data-schedule] with [data-schedule-repeat] (day, week, month or hour),
+     [data-schedule-time], [data-schedule-minute], day checkboxes valued 0 (Sunday) to 6 in [data-schedule-days],
+     [data-schedule-date] (the day of the month, 1 to 28 or "last", for month) and [data-schedule-words] and
+     [data-schedule-next] in a polite status. It reads the choice back in words ("Every weekday at 07:00", "Every month
+     on the 1st at 03:00", "Next: tomorrow at 07:00") and fires schedule-change with { repeat, days, date, time, minute,
+     words }. scheduleWords(value) and nextRun(value) are exported for an app's own lists. Days run to the 28th, so a
+     date is in every month; "last" is the last day of each month. */
   const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  function scheduleWords({ repeat, days = [], time = "", minute = 0 }) {
+  const ordinal = (n) => `${n}${[11, 12, 13].includes(n % 100) ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+  const dayOrder = (days) => [...days].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+  function daysWords(days) {
+    if (days.length === 7) return "Every day";
+    const order = dayOrder(days);
+    if (order.join() === "1,2,3,4,5") return "Every weekday";
+    if (order.join() === "6,0") return "Every weekend";
+    return `Every ${andList(order.map((d) => DAY_NAMES[d]))}`;
+  }
+  function scheduleWords({ repeat, days = [], date = 1, time = "", minute = 0 }) {
     if (repeat === "hour") return Number(minute) ? `Every hour at ${Number(minute)} minute${Number(minute) === 1 ? "" : "s"} past` : "Every hour, on the hour";
     if (!time) return "Choose a time";
+    if (repeat === "month") return date === "last" ? `On the last day of every month at ${time}` : `Every month on the ${ordinal(Number(date) || 1)} at ${time}`;
     if (repeat === "day" || days.length === 7) return `Every day at ${time}`;
     if (!days.length) return "No days chosen. Choose at least one day";
-    const order = [...days].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
-    if (order.join() === "1,2,3,4,5") return `Every weekday at ${time}`;
-    return `Every ${andList(order.map((d) => DAY_NAMES[d]))} at ${time}`;
+    return `${daysWords(days)} at ${time}`;
   }
-  function nextRun({ repeat, days = [], time = "", minute = 0 }, now = new Date()) {
+  function nextRun({ repeat, days = [], date = 1, time = "", minute = 0 }, now = new Date()) {
     if (repeat === "hour") {
       const t = new Date(now);
       t.setSeconds(0, 0);
@@ -1941,6 +2102,14 @@
     }
     if (!time) return null;
     const [h, m] = time.split(":").map(Number);
+    if (repeat === "month") {
+      for (let add = 0; add < 2; add++) {
+        const day = date === "last" ? new Date(now.getFullYear(), now.getMonth() + add + 1, 0).getDate() : Number(date) || 1;
+        const t = new Date(now.getFullYear(), now.getMonth() + add, day, h, m);
+        if (t > now) return t;
+      }
+      return null;
+    }
     const allowed = repeat === "day" ? [0, 1, 2, 3, 4, 5, 6] : days.map(Number);
     for (let add = 0; add < 8; add++) {
       const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add, h, m);
@@ -1964,16 +2133,19 @@
       const time = box.querySelector("[data-schedule-time]");
       const minute = box.querySelector("[data-schedule-minute]");
       const days = box.querySelector("[data-schedule-days]");
+      const date = box.querySelector("[data-schedule-date]");
       const words = box.querySelector("[data-schedule-words]");
       const next = box.querySelector("[data-schedule-next]");
       const update = (tell) => {
         const value = {
           repeat: repeat.value,
           days: [...days.querySelectorAll("input:checked")].map((d) => Number(d.value)),
+          date: date ? (date.value === "last" ? "last" : Number(date.value) || 1) : 1,
           time: time?.value || "",
           minute: Number(minute?.value || 0),
         };
         days.closest("fieldset, .field").hidden = value.repeat !== "week";
+        if (date) date.closest(".field").hidden = value.repeat !== "month";
         if (time) time.closest(".field").hidden = value.repeat === "hour";
         if (minute) minute.closest(".field").hidden = value.repeat !== "hour";
         value.words = scheduleWords(value);
@@ -1981,6 +2153,49 @@
         if (words) words.textContent = value.words;
         if (next) next.textContent = t ? `Next: ${whenWords(t)}` : "";
         if (tell) box.dispatchEvent(new CustomEvent("schedule-change", { detail: value }));
+      };
+      box.addEventListener("change", () => update(true));
+      update(false);
+    });
+    setupTimeWindows(root);
+  }
+
+  /* Time window (19 December 2026, DASH-855): .time-window[data-time-window], a fieldset with [data-window-from] and
+     [data-window-to] (24-hour time boxes), day checkboxes in [data-schedule-days] (the schedule's day buttons) and
+     [data-window-words] and [data-window-next] in a polite status. Read back in words: "Every night from 01:00 to
+     06:00"; a window that crosses midnight says so ("from 23:00 to 06:00 the next morning"). Fires window-change with
+     { from, to, days, overnight, words }. windowWords(value) is exported for an app's own lists. */
+  function windowWords({ from = "", to = "", days = [0, 1, 2, 3, 4, 5, 6] }) {
+    if (!from || !to) return "Choose a start and an end time";
+    if (from === to) return "The start and end are the same. Choose a different end time";
+    if (!days.length) return "No days chosen. Choose at least one day";
+    const overnight = to < from;
+    const night = days.length === 7 && (overnight || to <= "08:00");
+    const lead = night ? "Every night" : daysWords(days);
+    return `${lead} from ${from} to ${to}${overnight ? " the next morning" : ""}`;
+  }
+  function setupTimeWindows(root = document) {
+    root.querySelectorAll(".time-window[data-time-window]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const from = box.querySelector("[data-window-from]");
+      const to = box.querySelector("[data-window-to]");
+      const days = box.querySelector("[data-schedule-days]");
+      const words = box.querySelector("[data-window-words]");
+      const next = box.querySelector("[data-window-next]");
+      const update = (tell) => {
+        const value = {
+          from: from.value,
+          to: to.value,
+          days: days ? [...days.querySelectorAll("input:checked")].map((d) => Number(d.value)) : [0, 1, 2, 3, 4, 5, 6],
+        };
+        value.overnight = Boolean(value.from && value.to && value.to < value.from);
+        value.words = windowWords(value);
+        const ok = value.from && value.to && value.from !== value.to && value.days.length;
+        const t = ok ? nextRun({ repeat: "week", days: value.days, time: value.from }) : null;
+        if (words) words.textContent = value.words;
+        if (next) next.textContent = t ? `Next start: ${whenWords(t)}` : "";
+        if (tell) box.dispatchEvent(new CustomEvent("window-change", { detail: value }));
       };
       box.addEventListener("change", () => update(true));
       update(false);
@@ -2255,9 +2470,9 @@
     return box;
   }
 
-  /* Progress builder: progress({ label, value, max, tone, busy, valuetext, decorative, img, labelledby, id }) returns a
+  /* Progress builder: progress({ label, value, max, tone, busy, running, valuetext, decorative, img, labelledby, id }) returns a
      .progress with the right role. A count or share: role="progressbar" with aria-valuenow. busy: the striped band, for a
-     wait with no count (aria-valuetext "Waiting"). img: a bar that shows how full something is, not a task, so
+     wait with no count (aria-valuetext "Waiting"). running: the striped count bar that creepProgress() moves. img: a bar that shows how full something is, not a task, so
      role="img" with the value in its label ("79% used"). decorative: aria-hidden, when words beside it say the same.
      setProgress(bar, value, valuetext) moves it (the width is set in script: a page's policy can block style attributes). */
   function setProgress(bar, value, valuetext) {
@@ -2269,7 +2484,7 @@
   }
   function progress(options = {}) {
     const bar = document.createElement("div");
-    bar.className = options.busy ? "progress progress--busy" : "progress";
+    bar.className = options.busy ? "progress progress--busy" : options.running ? "progress progress--running" : "progress";
     bar._max = options.max || 100;
     if (options.tone) bar.dataset.tone = options.tone;
     if (options.id) bar.id = options.id;
@@ -2441,7 +2656,7 @@
   /* /part */
 
 
-  /* part: wizard-steps; exports: setupWizards; setup: setupWizards; needs: error-summary */
+  /* part: wizard-steps; exports: setupWizards, leaveWizards; setup: setupWizards; needs: error-summary */
   /* The shared wizard in script (28 November 2026, docs/WIZARD.md, Variants). Markup: `.wizard[data-wizard="id"]`, with
      `data-mode="new"|"again"`, `data-finish="Words that name the action"`, holding
      an optional `ol.steps` (one li for each step), `p.wizard__count`, one `section.wizard__step[data-step][data-title]` for
@@ -2450,7 +2665,9 @@
      `data-wizard-act="next|back|skip|recommended|finish"`. A choice is an input with `data-label`, and perhaps
      `data-current` (how it is now) and `data-recommended`. The browser's Back button goes step to step (history states);
      Change on Check your answers returns to that step and then to the answers. Fires `wizard-step` and `wizard-finish`
-     (`detail: { answers, skipped, changed }`). */
+     (`detail: { answers, skipped, changed }`). A step may cancel `wizard-next` (`detail: { step, index, toCheck }`) to check its
+     answer first, then call `box.wizardNext()`; `box.wizardGoTo(step, thenCheck)` goes to a step. `data-answer` on a step gives
+     the words Check your answers shows for it, and `data-foot="id"` names a foot outside the wizard (a slide-out's) that holds the buttons. */
   function wizardValue(step) {
     const out = [];
     step.querySelectorAll("input, select, textarea").forEach((c) => {
@@ -2477,7 +2694,9 @@
       let at = 0;
       let reached = 0;
       let back = false; // Change was pressed: after this step, go to Check your answers
-      const act = (n) => box.querySelector(`[data-wizard-act="${n}"]`);
+      // The buttons sit in .wizard__foot, or in the foot named by data-foot (a slide-out's own foot, outside its body)
+      const foot = box.dataset.foot ? document.getElementById(box.dataset.foot) : null;
+      const act = (n) => box.querySelector(`[data-wizard-act="${n}"]`) || foot?.querySelector(`[data-wizard-act="${n}"]`);
       const title = (s) => s.dataset.title || s.querySelector(".wizard__q")?.textContent.replace(/\(optional\)/, "").trim() || s.dataset.step;
       const skippable = (s) => s.hasAttribute("data-optional") && !s.hasAttribute("data-required");
       const before = (s) => [...s.querySelectorAll("[data-current]")].map((c) => ({ value: c.value, label: c.dataset.label || c.value }));
@@ -2504,7 +2723,8 @@
           const b = document.createElement("b");
           b.textContent = title(s);
           const a = document.createElement("span");
-          a.textContent = changed ? `Now: ${words(now)}` : skipped.has(s.dataset.step) ? `${words(now)} (skipped)` : words(now);
+          const said = s.dataset.answer || words(now); // data-answer: the words for a step whose answer is not its inputs (a sign-in, a test)
+          a.textContent = changed ? `Now: ${words(now)}` : skipped.has(s.dataset.step) ? `${said} (skipped)` : said;
           text.append(b, a);
           if (changed) { const w = document.createElement("span"); w.className = "wizard__was"; w.textContent = `Was: ${words(was)}`; text.append(w); }
           const link = document.createElement("a");
@@ -2581,7 +2801,7 @@
         const fin = act("finish");
         if (fin) { fin.hidden = !on; fin.textContent = box.dataset.finish || "Finish"; }
         if (!fromHistory) {
-          try { history.pushState({ wizard: id, step: at }, ""); } catch { /* no history here */ }
+          try { history.pushState({ wizard: id, step: at, depth: (history.state?.wizard === id ? history.state.depth || 0 : 0) + 1 }, ""); } catch { /* no history here */ }
         }
         box.dispatchEvent(new CustomEvent("wizard-step", { bubbles: true, detail: { step: steps[at].dataset.step, index: at } }));
         // The wizard speaks only after a step changes, never when it opens
@@ -2599,9 +2819,21 @@
       act("next")?.addEventListener("click", () => {
         const found = problems(steps[at]);
         if (found.length) { window.SharedComponents.showErrors(steps[at], found); return; }
+        // wizard-next can be cancelled by a step that checks its answer first (with the server, say): it then calls box.wizardNext()
+        const go = box.dispatchEvent(new CustomEvent("wizard-next", { bubbles: true, cancelable: true, detail: { step: steps[at].dataset.step, index: at, toCheck: back || at === last - 1 } }));
+        if (go) box.wizardNext();
+      });
+      box.wizardNext = () => {
         skipped.delete(steps[at].dataset.step);
         if (back) { back = false; show(last, true); } else show(at + 1, true);
-      });
+      };
+      // Goes to a step by its name, as a new history entry; thenCheck (true or false) says where its Continue goes, else that stays as it was
+      box.wizardGoTo = (name, thenCheck) => {
+        const i = steps.findIndex((s) => s.dataset.step === name);
+        if (i < 0) return;
+        if (typeof thenCheck === "boolean") back = thenCheck;
+        show(i, true);
+      };
       act("back")?.addEventListener("click", () => { back = false; if (history.state?.wizard === id && history.state.step === at && at > 0 && reached >= at) history.back(); else show(at - 1, true); });
       act("skip")?.addEventListener("click", () => { skipped.add(steps[at].dataset.step); show(at + 1, true); });
       act("recommended")?.addEventListener("click", () => {
@@ -2622,12 +2854,43 @@
       });
       // The browser's Back button goes step to step, to the step as it was left
       window.addEventListener("popstate", (e) => {
-        if (e.state?.wizard === id && box.isConnected) show(e.state.step, false, true);
-        else if (!e.state && at !== 0 && box.isConnected) show(0, false, true);
+        if (left || !box.isConnected) return;
+        if (e.state?.wizard === id) show(e.state.step, false, true);
+        else if (!e.state && at !== 0) show(0, false, true);
+        else return;
+        // On a page opened at an address with #part, the browser moves focus to that part after the step is drawn:
+        // the step's question takes it back (DASH-895).
+        if (location.hash) setTimeout(() => {
+          if (!left && box.isConnected && !box.contains(document.activeElement)) steps[at].querySelector(".wizard__q")?.focus({ preventScroll: true });
+        }, 50);
       });
-      try { history.replaceState({ wizard: id, step: 0 }, ""); } catch { /* no history here */ }
+      // A wizard that closes before the page does (a slide-out): leaveWizards() takes the browser back past its steps and
+      // gives the page its own history state again, so the page's Back button works as it did before the wizard opened.
+      const base = history.state;
+      let left = false;
+      box.leaveWizard = () => {
+        if (left) return;
+        left = true;
+        const depth = history.state?.wizard === id ? history.state.depth || 0 : 0;
+        const restore = () => {
+          try { history.replaceState(base, ""); } catch { /* no history here */ }
+          // Going back to an address with #part, the browser puts focus on that part: focus stays where the slide-out left it
+          const keep = document.activeElement;
+          const hash = decodeURIComponent(location.hash.slice(1));
+          if (!hash || !keep || keep === document.body) return;
+          const guard = (e) => { if (e.target.id === hash && keep.isConnected) keep.focus({ preventScroll: true }); };
+          document.addEventListener("focusin", guard);
+          setTimeout(() => document.removeEventListener("focusin", guard), 500);
+        };
+        if (depth > 0) { window.addEventListener("popstate", restore, { once: true }); history.go(-depth); } else restore();
+      };
+      try { history.replaceState({ wizard: id, step: 0, depth: 0 }, ""); } catch { /* no history here */ }
       show(0, false, true);
     });
+  }
+  /* Call when a wizard's slide-out closes (finished, Cancel, Close or Escape): each wizard in root leaves its history. */
+  function leaveWizards(root = document) {
+    [root, ...root.querySelectorAll(".wizard[data-wizard]")].forEach((b) => b?.leaveWizard?.());
   }
   /* /part */
 
@@ -3095,11 +3358,15 @@
           li.querySelector('[data-break-act="up"]')?.toggleAttribute("aria-disabled", li === list.firstElementChild);
           li.querySelector('[data-break-act="down"]')?.toggleAttribute("aria-disabled", li === list.lastElementChild);
         });
-        bar?.replaceChildren(...items.map((li) => {
+        bar?.replaceChildren(...items.map((li, i) => {
           const seg = document.createElement("div");
           seg.className = "break-timeline__segment";
           seg.dataset.kind = li.dataset.kind || "bumper";
           seg.style.width = `${(secs(li) / total) * 100}%`;
+          const num = document.createElement("span");
+          num.className = "break-timeline__num";
+          num.textContent = String(i + 1);
+          seg.append(num);
           return seg;
         }));
         legend?.replaceChildren(...items.map((li) => {
@@ -3382,6 +3649,1020 @@
   }
   /* /part */
 
+  /* part: settings-fields; exports: setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents; setup: setupSettingsFields; needs: error-summary */
+  /* Fields for settings pages (19 December 2026, DASH-855): the key and value list, the test connection field and the
+     dependent field group. LIBRARY.md, Settings fields, has the rules. Each box is set up once and speaks through its
+     own polite region (ownStatus), so it is heard inside a dialog too. */
+
+  /* Key and value list: .pairs[data-pairs] holding a table (.pairs__table) whose header cells name the two columns,
+     rows of two inputs (.pairs__key, .pairs__value) and an Add button ([data-pairs-add]). data-noun names one row
+     ("mapping"); data-ordered adds Move up and Move down. Each input is named by its column and row ("Remote path, row
+     2"); Remove is named by its key ("Remove /downloads"). Add puts a new row at the end and moves focus to its first
+     field; Remove moves focus to the next row's first field, or to Add when it was the last. Each change is said
+     politely and fires pairs-change with { pairs: [{ key, value }] }. pairsValue(box) gives the rows;
+     pairsErrors(box) gives [{ field, message }] for showErrors: a row with a value and no key, and a key used twice. */
+  function pairsValue(box) {
+    return [...box.querySelectorAll("tbody tr.pairs__row")].map((tr) => ({ key: tr.querySelector(".pairs__key").value.trim(), value: tr.querySelector(".pairs__value").value }))
+      .filter((p) => p.key || p.value);
+  }
+  function pairsErrors(box) {
+    const heads = [...box.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    const first = new Map();
+    const errors = [];
+    box.querySelectorAll("tbody tr.pairs__row").forEach((tr, i) => {
+      const key = tr.querySelector(".pairs__key");
+      const value = tr.querySelector(".pairs__value");
+      const k = key.value.trim();
+      if (!k && value.value.trim()) errors.push({ field: key.id, message: `Enter the ${heads[0].toLowerCase()} in row ${i + 1}` });
+      else if (k && first.has(k)) errors.push({ field: key.id, message: `Row ${i + 1} has the same ${heads[0].toLowerCase()} as row ${first.get(k)}. Change one of them` });
+      if (k && !first.has(k)) first.set(k, i + 1);
+    });
+    return errors;
+  }
+  let pairsCount = 0;
+  function setupPairs(root = document) {
+    root.querySelectorAll(".pairs[data-pairs]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const id = box.id || `pairs-${++pairsCount}`;
+      box.id = id;
+      const body = box.querySelector("tbody");
+      const add = box.querySelector("[data-pairs-add]");
+      const empty = box.querySelector(".pairs__empty");
+      const table = box.querySelector(".pairs__table");
+      const heads = [...box.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+      const noun = box.dataset.noun || "row";
+      const ordered = box.hasAttribute("data-ordered");
+      const tell = ownStatus(box);
+      let made = 0;
+      const rows = () => [...body.querySelectorAll("tr.pairs__row")];
+      const sendChange = () => box.dispatchEvent(new CustomEvent("pairs-change", { detail: { pairs: pairsValue(box) } }));
+      const button = (icon, words, hiddenWords, action) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn--quiet";
+        b.dataset.pairsAction = action;
+        b.innerHTML = sprite(icon);
+        b.append(words, Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: hiddenWords }));
+        return b;
+      };
+      const rowName = (tr, i) => tr.querySelector(".pairs__key").value.trim() || `row ${i + 1}`;
+      // Names, ids and the buttons follow each row's place and key, so every name stays true after a move or a removal.
+      const name = () => {
+        const list = rows();
+        list.forEach((tr, i) => {
+          const key = tr.querySelector(".pairs__key");
+          const value = tr.querySelector(".pairs__value");
+          if (!key.id) key.id = `${id}-k${++made}`;
+          if (!value.id) value.id = `${id}-v${made}`;
+          key.setAttribute("aria-label", `${heads[0]}, row ${i + 1}`);
+          value.setAttribute("aria-label", `${heads[1]}, row ${i + 1}`);
+          let cell = tr.querySelector(".pairs__actions");
+          if (!cell) {
+            cell = tr.appendChild(document.createElement("td"));
+            cell.className = "pairs__actions";
+          }
+          if (!cell.querySelector("[data-pairs-action=remove]")) {
+            cell.replaceChildren(...[ordered && button("arrow-up", "", "", "up"), ordered && button("arrow-down", "", "", "down"), button("trash-2", "Remove", "", "remove")].filter(Boolean));
+          }
+          const who = rowName(tr, i);
+          cell.querySelectorAll("[data-pairs-action]").forEach((b) => {
+            const what = { up: "Move up", down: "Move down", remove: "Remove" }[b.dataset.pairsAction];
+            b.querySelector(".visually-hidden").textContent = b.dataset.pairsAction === "remove" ? ` ${who}` : `${what} ${who}`;
+            if (b.dataset.pairsAction === "up") b.setAttribute("aria-disabled", String(i === 0));
+            if (b.dataset.pairsAction === "down") b.setAttribute("aria-disabled", String(i === list.length - 1));
+          });
+        });
+        table.hidden = !list.length;
+        if (empty) empty.hidden = Boolean(list.length);
+      };
+      const newRow = () => {
+        const tr = document.createElement("tr");
+        tr.className = "pairs__row";
+        for (const cls of ["pairs__key", "pairs__value"]) {
+          const td = tr.appendChild(document.createElement("td"));
+          td.dataset.label = cls === "pairs__key" ? heads[0] : heads[1];
+          const input = td.appendChild(document.createElement("input"));
+          input.className = `input ${cls}`;
+          input.type = "text";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+        }
+        return tr;
+      };
+      rows().forEach((tr) => tr.querySelectorAll("td").forEach((td, i) => { if (i < 2) td.dataset.label = heads[i]; }));
+      name();
+      add?.addEventListener("click", () => {
+        const tr = newRow();
+        body.append(tr);
+        name();
+        tr.querySelector("input").focus();
+        tell(`${noun[0].toUpperCase()}${noun.slice(1)} added as row ${rows().length}`);
+      });
+      body.addEventListener("click", (event) => {
+        const b = event.target.closest("[data-pairs-action]");
+        if (!b) return;
+        const tr = b.closest("tr");
+        const list = rows();
+        const i = list.indexOf(tr);
+        const who = rowName(tr, i);
+        if (b.dataset.pairsAction === "remove") {
+          const next = list[i + 1] || null;
+          tr.remove();
+          name();
+          (next?.querySelector("input") || add)?.focus();
+          tell(`Removed ${who}. ${window.SharedComponents.plural(rows().length, noun)} left`);
+        } else {
+          if (b.getAttribute("aria-disabled") === "true") return;
+          const up = b.dataset.pairsAction === "up";
+          if (up) list[i - 1].before(tr);
+          else list[i + 1].after(tr);
+          name();
+          b.focus();
+          tell(`${who} moved to row ${rows().indexOf(tr) + 1} of ${rows().length}`);
+        }
+        sendChange();
+      });
+      body.addEventListener("change", () => { name(); sendChange(); });
+    });
+  }
+
+  /* Test connection field: .test-field[data-test-field] with a field (label, hint, input), a Test button
+     ([data-test-run]) beside the input and an empty .tested result under it. Test sets aria-busy and says "Testing";
+     focus stays on Test. The app listens for test-run, which carries { value, done(ok, message) }, and calls done when
+     it knows. The result shows with .tested in a polite status; a failure also marks the field and offers a link that
+     moves focus to it. */
+  function setupTestFields(root = document) {
+    root.querySelectorAll(".test-field[data-test-field]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const input = box.querySelector("input, select");
+      const run = box.querySelector("[data-test-run]");
+      let result = box.querySelector(".tested");
+      if (!result) {
+        result = document.createElement("p");
+        result.className = "tested";
+        box.append(result);
+      }
+      result.setAttribute("role", "status");
+      if (!result.id) result.id = `${input.id}-tested`;
+      // The button's own words are its first text: Test while idle, Testing while busy. A hidden name after it stays.
+      let words = [...run.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!words) words = run.appendChild(document.createTextNode("Test"));
+      const idle = words.textContent;
+      let busy = false;
+      const done = (ok, message) => {
+        busy = false;
+        run.removeAttribute("aria-busy");
+        words.textContent = idle;
+        result.dataset.tone = ok ? "success" : "danger";
+        result.innerHTML = sprite(ok ? "circle-check" : "circle-alert");
+        result.append(Object.assign(document.createElement("span"), { textContent: message || (ok ? "Connected" : "Could not connect") }));
+        if (!ok) {
+          const link = Object.assign(document.createElement("a"), { href: `#${input.id}`, textContent: `Change the ${(box.dataset.name || "address").toLowerCase()}` });
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            input.focus();
+          });
+          result.append(link);
+        }
+        setFieldError(input, ok ? "" : message || "Could not connect");
+      };
+      run.addEventListener("click", () => {
+        if (busy) return;
+        busy = true;
+        run.setAttribute("aria-busy", "true");
+        words.textContent = "Testing";
+        result.removeAttribute("data-tone");
+        result.replaceChildren(window.SharedComponents.wait(`Testing the ${(box.dataset.name || "connection").toLowerCase()}`));
+        const heard = box.dispatchEvent(new CustomEvent("test-run", { cancelable: true, detail: { value: input.value, done } }));
+        if (heard) setTimeout(() => busy && done(false, "Nothing answered the test"), Number(box.dataset.timeout || 30000));
+      });
+    });
+  }
+
+  /* Dependent field group: [data-depends-on="<id of the controlling field>"] with data-depends-value="x" (shown when
+     the field is x), data-depends-not="x" (shown unless it is x) or neither (shown when a box is ticked or a field is
+     not empty). The controlling field gets aria-controls; the group shows and hides in place after it, its fields keep
+     their values, and the change is said ("2 more settings shown"). Never the only way to a setting that matters. */
+  function setupDependents(root = document) {
+    const groups = [...root.querySelectorAll("[data-depends-on]")].filter((g) => !g.dataset.ready);
+    const by = new Map();
+    groups.forEach((g) => {
+      g.dataset.ready = "1";
+      const control = (root.querySelector && root.querySelector(`#${CSS.escape(g.dataset.dependsOn)}`)) || document.getElementById(g.dataset.dependsOn);
+      if (!control) return;
+      if (!by.has(control)) by.set(control, []);
+      by.get(control).push(g);
+    });
+    by.forEach((list, control) => {
+      const ids = new Set((control.getAttribute("aria-controls") || "").split(" ").filter(Boolean));
+      list.forEach((g, i) => { if (!g.id) g.id = `${control.id}-group-${i + 1}`; ids.add(g.id); });
+      control.setAttribute("aria-controls", [...ids].join(" "));
+      const box = control.closest(".field, .setting, fieldset") || control.parentElement;
+      const tell = ownStatus(box);
+      // Radios are found next to the control, so a form not yet in the page works too.
+      const near = control.closest("form, fieldset") || document;
+      const value = () => (control.type === "checkbox" ? (control.checked ? "on" : "off") : control.type === "radio" ? near.querySelector(`input[name="${control.name}"]:checked`)?.value || "" : control.value);
+      const apply = (told) => {
+        const v = value();
+        let shown = 0, hid = 0;
+        list.forEach((g) => {
+          const want = "dependsValue" in g.dataset ? v === g.dataset.dependsValue : "dependsNot" in g.dataset ? v !== g.dataset.dependsNot : v && v !== "off";
+          const count = g.querySelectorAll("input, select, textarea").length || 1;
+          if (want === !g.hidden) return;
+          g.hidden = !want;
+          if (want) shown += count;
+          else hid += count;
+        });
+        if (!told) return;
+        if (shown) tell(`${window.SharedComponents.plural(shown, "more setting", "more settings")} shown`);
+        else if (hid) tell(`${window.SharedComponents.plural(hid, "setting")} hidden`);
+      };
+      const watch = control.type === "radio" ? near.querySelectorAll(`input[name="${control.name}"]`) : [control];
+      watch.forEach((c) => c.addEventListener("change", () => apply(true)));
+      apply(false);
+    });
+  }
+  function setupSettingsFields(root = document) {
+    setupPairs(root);
+    setupTestFields(root);
+    setupDependents(root);
+  }
+  /* /part */
+
+  /* part: task-runner; exports: taskRunner */
+  /* Task runner (19 December 2026, DASH-855; Starboard's taskJob, moved into the library). A long job in a dialog:
+     the bar (the waiting standard: it creeps between steps, and only steps with less motion), the steps with their
+     state in words, what is happening now, the result notice at the end, and the log behind Show the details. Closing
+     it does not stop the work: pageLine says it is still running, with Show progress. Each step's change is said once
+     in the dialog's polite region; at the end focus moves to the result. It asks for the job every 2 seconds while the
+     dialog is open, every 15 seconds while it is closed, and never after the job ends (lightweight first).
+     taskRunner({ title, url or poll, intro, failedWord, returnTo, onResult, eachMs }) returns { open(), follow(),
+     pageLine, dialog, running() }. follow(onResult) resolves with the last job. A job is { tasks: [{ id, label, state,
+     detail }], now, finished, ok, error, notes, log }; a state is waiting, running (or working), done, failed or
+     skipped. onResult(job, ok) may give { title, text } for the result. */
+  const TASK_WORDS = { waiting: ["Waiting", "muted"], running: ["In progress", "info"], done: ["Done", "success"], failed: ["Failed", "danger"], skipped: ["Skipped", "warning"] };
+  const TASK_ICONS = { waiting: "hourglass", running: "refresh-cw", done: "circle-check", failed: "circle-alert", skipped: "triangle-alert" };
+  let taskRunnerCount = 0;
+  function taskRunner({ title, url = "", poll = null, intro = "", failedWord = "Failed", returnTo = "", onResult = null, eachMs = 0 }) {
+    const lib = window.SharedComponents;
+    const id = `task-runner-${++taskRunnerCount}`;
+    const make = (tag, props = {}, ...kids) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids.filter((k) => k != null && k !== false));
+      return node;
+    };
+    const words = { ...TASK_WORDS, failed: [failedWord, "danger"] };
+    const heading = make("h2", { className: "panel-header__title", id: `${id}-h`, textContent: title, tabIndex: -1 });
+    const close = make("button", { type: "button", className: "icon-btn" });
+    close.setAttribute("aria-label", `Close ${title}`);
+    close.innerHTML = sprite("x");
+    const label = make("span", { textContent: `${title}: working` });
+    const count = make("span", { className: "numeric" });
+    let bar = lib.progress({ busy: true, labelledby: `${id}-bar`, valuetext: "Starting" });
+    let counted = false;
+    // From busy to a count, and to the end: a fresh bar from the builder, so the classes stay the builder's.
+    const swapBar = (options) => {
+      const fresh = lib.progress({ labelledby: `${id}-bar`, ...options });
+      bar.replaceWith(fresh);
+      clearTimeout(bar._creep);
+      bar = fresh;
+    };
+    const meter = make("div", { className: "meter" }, make("div", { className: "meter__label", id: `${id}-bar` }, label, count), bar);
+    const now = make("p", { className: "task-runner__now small", hidden: true });
+    const list = make("ol", { className: "task-list" });
+    list.setAttribute("aria-label", "Steps");
+    const result = make("div", { className: "task-runner__result" });
+    const logText = make("pre", { className: "code-block task-runner__log", tabIndex: 0 });
+    logText.setAttribute("aria-label", `Details of ${title}`);
+    const details = make("details", { className: "task-runner__details", hidden: true }, make("summary", { textContent: "Show the details" }), logText);
+    const live = make("p", { className: "visually-hidden" });
+    live.setAttribute("role", "status");
+    const shut = make("button", { type: "button", className: "btn", textContent: "Close" });
+    const shutHint = make("p", { className: "small muted", textContent: "Closing this does not stop it. The page shows it is still running." });
+    const dialog = make("dialog", { className: "dialog dialog--scroll task-runner" },
+      make("div", { className: "panel-header" }, heading, close),
+      make("div", { className: "dialog__body" }, intro ? make("p", { textContent: intro }) : null, meter, now, list, result, details, live),
+      make("div", { className: "dialog__foot" }, shut, shutHint));
+    dialog.setAttribute("aria-labelledby", `${id}-h`);
+    const tell = (text) => {
+      live.textContent = "";
+      setTimeout(() => (live.textContent = text), 50);
+    };
+    close.addEventListener("click", () => dialog.close());
+    shut.addEventListener("click", () => dialog.close());
+    let opener = null;
+    let finished = false;
+    let wake = null; // asks again at once when the dialog opens
+    // Focus goes back to what opened it; when the page was drawn again meanwhile, to the heading named by returnTo.
+    dialog.addEventListener("close", () => {
+      if (finished) setTimeout(() => dialog.remove(), 0); // nothing more to show once it has finished
+      if (opener?.isConnected) return opener.focus();
+      const head = returnTo && document.getElementById(returnTo);
+      if (head) {
+        head.setAttribute("tabindex", "-1");
+        head.focus();
+      }
+    });
+    const showAgain = make("button", { type: "button", className: "btn", textContent: "Show progress" });
+    showAgain.addEventListener("click", () => open());
+    const pageLine = notice("info", `${title}: still running`, "It carries on if you close the dialog or leave this page.", { actions: showAgain });
+    pageLine.classList.add("task-runner__line");
+    const states = new Map();
+    let lastNow = "";
+    const draw = (j) => {
+      const tasks = j.tasks || [];
+      const doneCount = tasks.filter((t) => ["done", "failed", "skipped"].includes(t.state)).length;
+      count.textContent = tasks.length ? `${doneCount} of ${tasks.length}` : "";
+      if (tasks.length && !j.finished) {
+        if (!counted) {
+          counted = true;
+          swapBar({ max: tasks.length, value: 0, running: true });
+        }
+        bar.setAttribute("aria-valuetext", `${doneCount} of ${tasks.length} steps`);
+        lib.creepProgress(bar, doneCount, tasks.length, eachMs);
+      }
+      const changed = [];
+      list.replaceChildren(...tasks.map((t) => {
+        const state = t.state === "working" ? "running" : t.state in words ? t.state : "waiting";
+        const [word, tone] = words[state];
+        const chip = make("span", { className: "chip", textContent: word });
+        if (tone !== "muted") chip.dataset.tone = tone;
+        const li = make("li", { className: "task-list__item" },
+          make("span", { innerHTML: sprite(TASK_ICONS[state]) }),
+          make("div", {}, make("div", { className: "task-list__title", textContent: t.label }), t.detail ? make("div", { className: "task-list__detail", textContent: t.detail }) : null),
+          chip);
+        li.dataset.state = state;
+        li.firstChild.setAttribute("aria-hidden", "true");
+        if (state === "running") li.setAttribute("aria-current", "step");
+        const before = states.get(t.id);
+        if (before && before !== state && state !== "running") changed.push(`${t.label}: ${word}`); // each step's change, once
+        states.set(t.id, state);
+        return li;
+      }));
+      if (changed.length) tell(changed.join(". "));
+      const nowText = j.finished ? "" : j.now || "";
+      if (nowText !== lastNow) {
+        now.textContent = nowText ? `Now: ${nowText}` : "";
+        now.hidden = !nowText;
+        lastNow = nowText;
+      }
+      if (j.log) {
+        details.hidden = false;
+        const atEnd = logText.scrollTop + logText.clientHeight >= logText.scrollHeight - 4;
+        logText.textContent = j.log;
+        if (atEnd) logText.scrollTop = logText.scrollHeight;
+      }
+    };
+    const end = (j, onEnd) => {
+      finished = true;
+      const tasks = j.tasks || [];
+      const badSteps = tasks.filter((t) => t.state === "failed" || t.state === "skipped");
+      const ok = j.ok !== false && !badSteps.length && !j.error;
+      swapBar({ value: 100, valuetext: ok ? "Finished" : "Stopped", tone: ok ? "" : j.ok === false ? "danger" : "warning" });
+      label.textContent = ok ? `${title}: finished` : j.ok === false ? `${title}: stopped` : `${title}: finished, with things that need attention`;
+      count.textContent = "";
+      shutHint.hidden = true;
+      shut.textContent = "Done";
+      const summary = (onEnd || onResult)?.(j, ok) || null;
+      const tone = ok ? "success" : j.ok === false ? "danger" : "warning";
+      const head = summary?.title || (ok ? "Finished" : "Not everything finished");
+      const box = notice(tone, head, summary?.text || (j.notes || []).join(". ") || j.error || "", { tabindex: -1 });
+      result.replaceChildren(box);
+      if (j.ok === false && j.log) details.open = true;
+      tell(`${title}: ${head}`);
+      const line = notice(tone, `${title}: ${head.toLowerCase()}`, summary?.text || "");
+      line.classList.add("task-runner__line");
+      pageLine.replaceWith(line);
+      if (dialog.open) box.focus();
+    };
+    const open = () => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active !== document.body && !dialog.contains(active)) opener = active;
+      if (!dialog.isConnected) document.body.append(dialog);
+      if (!dialog.open) dialog.showModal();
+      heading.focus();
+      wake?.();
+    };
+    const ask = poll || (() => fetch(url, { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null)));
+    const follow = (onEnd) => new Promise((resolve) => {
+      const look = async () => {
+        wake = null;
+        const j = await Promise.resolve().then(ask).catch(() => null);
+        if (j) draw(j);
+        if (j && j.finished) {
+          end(j, onEnd);
+          resolve(j);
+          return;
+        }
+        const timer = setTimeout(look, dialog.open ? 2000 : 15000);
+        wake = () => { clearTimeout(timer); look(); };
+      };
+      look();
+    });
+    return { open, follow, pageLine, dialog, running: () => !finished };
+  }
+  /* /part */
+
+  /* part: people-grid; exports: peopleGrid, peopleValue, setupPeopleGrids; setup: setupPeopleGrids */
+  /* People and permission grid (19 December 2026, DASH-855): people down the side, rights across the top, a check box in
+     each cell, saved with one Save. A real table with a caption: each box is named "Can download: Sam"; the box in a
+     column's heading ticks the whole column ("Can download: everyone") and the box in a row's heading the whole row
+     ("Every right: Sam"), each mixed when some are ticked. A whole row or column is said politely. Under 40rem each
+     person is a card. peopleGrid({ caption, rights: [{ key, label }], people: [{ id, name }], value: { id: [keys] },
+     id }) builds it; peopleValue(box) gives { id: [keys] } back, and people-change fires with it. */
+  let peopleCount = 0;
+  function peopleGrid({ caption, rights = [], people = [], value = {}, id = "" }) {
+    const gid = id || `people-${++peopleCount}`;
+    const box = document.createElement("div");
+    box.className = "people-grid";
+    box.id = gid;
+    box.dataset.peopleGrid = "";
+    const table = box.appendChild(document.createElement("table"));
+    table.className = "people-grid__table";
+    table.createCaption().textContent = caption || "People and what they can do";
+    const tick = (name, props = {}) => {
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.setAttribute("aria-label", name);
+      Object.entries(props).forEach(([k, v]) => (input.dataset[k] = v));
+      const wrap = document.createElement("label");
+      wrap.className = "people-grid__tick";
+      wrap.append(input);
+      return wrap;
+    };
+    const headRow = table.createTHead().insertRow();
+    const corner = document.createElement("th");
+    corner.scope = "col";
+    corner.textContent = "Person";
+    headRow.append(corner);
+    rights.forEach((r) => {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.append(Object.assign(document.createElement("span"), { className: "people-grid__right", textContent: r.label }), tick(`${r.label}: everyone`, { column: r.key }));
+      headRow.append(th);
+    });
+    const body = table.createTBody();
+    people.forEach((p) => {
+      const tr = body.insertRow();
+      tr.dataset.person = p.id;
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.append(Object.assign(document.createElement("span"), { className: "people-grid__name", textContent: p.name }), tick(`Every right: ${p.name}`, { row: p.id }));
+      tr.append(th);
+      rights.forEach((r) => {
+        const td = tr.insertCell();
+        td.dataset.label = r.label;
+        const t = tick(`${r.label}: ${p.name}`, { right: r.key });
+        t.firstChild.checked = (value[p.id] || []).includes(r.key);
+        td.append(t);
+      });
+    });
+    return box;
+  }
+  function peopleValue(box) {
+    const out = {};
+    box.querySelectorAll("tbody tr[data-person]").forEach((tr) => {
+      out[tr.dataset.person] = [...tr.querySelectorAll("input[data-right]:checked")].map((i) => i.dataset.right);
+    });
+    return out;
+  }
+  function setupPeopleGrids(root = document) {
+    root.querySelectorAll(".people-grid[data-people-grid]").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const tell = ownStatus(box);
+      const cells = (sel) => [...box.querySelectorAll(`tbody input[data-right]${sel}`)];
+      const mark = (all, list) => {
+        const on = list.filter((i) => i.checked).length;
+        all.checked = list.length > 0 && on === list.length;
+        all.indeterminate = on > 0 && on < list.length;
+      };
+      const sync = () => {
+        box.querySelectorAll("thead input[data-column]").forEach((c) => mark(c, cells(`[data-right="${c.dataset.column}"]`)));
+        box.querySelectorAll("tbody input[data-row]").forEach((r) => mark(r, [...r.closest("tr").querySelectorAll("input[data-right]")]));
+      };
+      box.addEventListener("change", (event) => {
+        const t = event.target;
+        const people = box.querySelectorAll("tbody tr").length;
+        if (t.dataset.column) {
+          cells(`[data-right="${t.dataset.column}"]`).forEach((i) => (i.checked = t.checked));
+          const right = t.closest("th").querySelector(".people-grid__right").textContent;
+          tell(`${right}: ${t.checked ? "ticked" : "cleared"} for all ${people} people`);
+        } else if (t.dataset.row) {
+          const tr = t.closest("tr");
+          tr.querySelectorAll("input[data-right]").forEach((i) => (i.checked = t.checked));
+          tell(`Every right ${t.checked ? "ticked" : "cleared"} for ${tr.querySelector(".people-grid__name").textContent}`);
+        }
+        sync();
+        box.dispatchEvent(new CustomEvent("people-change", { detail: { value: peopleValue(box) } }));
+      });
+      sync();
+    });
+  }
+  /* /part */
+
+  /* part: settings-form; exports: settingsForm, restartNotice; needs: error-summary, secret-field, schedule, settings-fields, people-grid */
+  /* Settings form (19 December 2026, DASH-855): one settings schema drawn as a page section, with the rules in
+     DESIGN-SYSTEM.md 9.1 and the mapping in 9.2. settingsForm({ schema, values, save, test, gate, restart, browse, id })
+     returns the section. The schema is the control plan's (platform.md, section 2): { schema, id, title, about, help,
+     groups: [{ id, title, about, advanced, test, save, fields: [{ key, kind, label, hint, help, required, default, min, max,
+     pattern, max_length, unit, choices, advanced, show_if, needs_restart, gate, test, cost }] }] }. values is { key:
+     value }, a secret as { set: true }. save(changes, { group }) returns a promise of { ok, errors: [{ key, message }],
+     message, restart_needed }. test({ key, group, values }) returns { ok, message, key }. gate(kind, { group, keys })
+     returns a promise of true to go on (the app asks for its password). restart() restarts the app (restartNotice).
+     browse(key) returns a promise of a folder path. heading is the level of each group's heading (2); showTitle draws
+     the schema's title and about line one level above. Put the section in the page, then it is ready. A group of choices saves each change at once; a group with entered
+     text saves with Save changes; a secret saves on its own. LIBRARY.md, Settings form, has the rest. */
+  const FORM_GROUP_KINDS = ["text", "number", "address", "list", "pairs", "people"];
+  let settingsFormCount = 0;
+  function settingsForm({ schema, values = {}, save = async () => ({ ok: true }), test = null, gate = async () => true, restart = null, browse = null, id = "", heading = 2, showTitle = false }) {
+    const lib = window.SharedComponents;
+    const fid = id || `sf-${schema.id ? schema.id.replace(/[^\w-]/g, "-") : ++settingsFormCount}`;
+    const make = (tag, props = {}, ...kids) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids.flat().filter((k) => k != null && k !== false));
+      return node;
+    };
+    const named = (el, attrs) => { Object.entries(attrs).forEach(([k, v]) => v != null && el.setAttribute(k, v)); return el; };
+    const root = make("div", { className: "settings-form", id: fid });
+    root.dataset.schema = schema.id || "";
+    const tell = ownStatus(root);
+    const fieldId = (group, key) => `f-${fid}-${group}-${key}`.replace(/[^\w-]/g, "-");
+    // A field's hint line: its own hint, then needs restart and cost (DESIGN-SYSTEM.md 9.1, rules 11 and 14).
+    const hintFor = (f, cid) => {
+      const words = [f.hint, f.needs_restart === "app" ? "Takes effect when the app restarts." : ""].filter(Boolean).join(" ");
+      const out = [];
+      if (words) out.push(make("p", { className: "hint", id: `${cid}-hint`, textContent: words }));
+      if (f.cost) out.push(make("p", { className: "setting__cost", id: `${cid}-cost`, textContent: f.cost }));
+      if (f.help) out.push(make("p", { className: "small" }, make("a", { href: `#help-${f.help}`, className: "settings-form__help", textContent: `More about ${f.label.toLowerCase()}` })));
+      return out;
+    };
+    const describedBy = (f, cid) => [f.hint || f.needs_restart === "app" ? `${cid}-hint` : "", f.cost ? `${cid}-cost` : ""].filter(Boolean).join(" ") || null;
+    const box = (cls, f, cid, control, extra = []) => {
+      const wrap = make("div", { className: `field ${cls}` }, make("label", { className: "field__label", htmlFor: cid, textContent: f.label },
+        f.required ? named(make("span", { className: "field__required", textContent: "*" }), { "aria-hidden": "true" }) : null), hintFor(f, cid), control, extra);
+      return wrap;
+    };
+    const setBox = (f, cid, legend, body) => make("fieldset", { className: "settings-form__set" },
+      make("legend", { className: "field__label", textContent: legend }), hintFor(f, cid), body);
+    const read = new Map(); // key: () => value, for every field drawn
+    const write = new Map(); // key: (value) => void
+    const controlOf = new Map(); // key: the element focus goes to and errors tie to
+
+    // One field's control, by its kind. inSave is true in a group that saves with Save changes.
+    function draw(f, g, inSave) {
+      const cid = fieldId(g.id, f.key);
+      const v = values[f.key] ?? f.default;
+      const desc = describedBy(f, cid);
+      const input = (type, extra = {}) => named(make("input", { className: "input", id: cid, type, ...extra }), { "aria-describedby": desc, required: f.required ? "" : null });
+      let node;
+      switch (f.kind) {
+        case "switch": {
+          const c = named(make("input", { type: "checkbox", id: cid, checked: v === true }), { "aria-describedby": desc });
+          if (inSave) {
+            node = make("div", { className: "field" }, make("label", { className: "check" }, c, make("span", { className: "check__text", textContent: f.label })), hintFor(f, cid));
+          } else {
+            c.setAttribute("role", "switch");
+            node = make("div", { className: "setting" }, make("div", { className: "setting__text" }, make("label", { className: "setting__label", htmlFor: cid, textContent: f.label }), hintFor(f, cid)),
+              make("div", { className: "setting__control" }, make("label", { className: "switch" }, make("span", { className: "visually-hidden", textContent: f.label }), c), lib.savedSlot(`${cid}-saved`)));
+          }
+          read.set(f.key, () => c.checked);
+          write.set(f.key, (x) => (c.checked = x === true));
+          controlOf.set(f.key, c);
+          break;
+        }
+        case "choice": {
+          const choices = f.choices || [];
+          if (choices.length <= 5) {
+            const radios = choices.map((ch, i) => {
+              const r = named(make("input", { type: "radio", name: cid, id: i ? `${cid}-${i}` : cid, value: ch.value, checked: ch.value === v }), {});
+              return make("label", { className: "check" }, r, make("span", { className: "check__text" }, ch.label, ch.hint ? make("span", { className: "hint", textContent: ch.hint }) : null));
+            });
+            node = setBox(f, cid, f.label, make("div", { className: "settings-form__choices" }, radios, inSave ? null : lib.savedSlot(`${cid}-saved`)));
+            const all = () => [...node.querySelectorAll("input[type=radio]")];
+            read.set(f.key, () => all().find((r) => r.checked)?.value ?? null);
+            write.set(f.key, (x) => all().forEach((r) => (r.checked = r.value === x)));
+            controlOf.set(f.key, node.querySelector("input"));
+          } else {
+            const sel = named(make("select", { className: "select", id: cid }, choices.map((ch) => make("option", { value: ch.value, textContent: ch.label, selected: ch.value === v }))), { "aria-describedby": desc });
+            node = box("", f, cid, sel, inSave ? [] : [lib.savedSlot(`${cid}-saved`)]);
+            read.set(f.key, () => sel.value);
+            write.set(f.key, (x) => (sel.value = x));
+            controlOf.set(f.key, sel);
+          }
+          break;
+        }
+        case "choices": {
+          const on = new Set(v || []);
+          node = setBox(f, cid, f.label, make("div", { className: "settings-form__choices" }, (f.choices || []).map((ch, i) =>
+            make("label", { className: "check" }, make("input", { type: "checkbox", id: i ? `${cid}-${i}` : cid, value: ch.value, checked: on.has(ch.value) }), make("span", { className: "check__text", textContent: ch.label }))),
+            inSave ? null : lib.savedSlot(`${cid}-saved`)));
+          const all = () => [...node.querySelectorAll("input[type=checkbox]")];
+          read.set(f.key, () => all().filter((c) => c.checked).map((c) => c.value));
+          write.set(f.key, (x) => all().forEach((c) => (c.checked = (x || []).includes(c.value))));
+          controlOf.set(f.key, node.querySelector("input"));
+          break;
+        }
+        case "text": case "number": case "address": {
+          const c = input(f.kind === "number" ? "text" : "text", { value: v ?? "", spellcheck: f.kind === "text", autocomplete: "off" });
+          if (f.kind === "number") c.inputMode = "numeric";
+          if (f.max_length) c.maxLength = f.max_length;
+          node = box("", f, cid, f.unit ? make("span", { className: "input-unit" }, c, make("span", { className: "input-unit__unit", textContent: f.unit })) : c);
+          read.set(f.key, () => (f.kind === "number" ? (c.value.trim() === "" ? null : Number(c.value)) : c.value.trim()));
+          write.set(f.key, (x) => (c.value = x ?? ""));
+          controlOf.set(f.key, c);
+          break;
+        }
+        case "time": {
+          const c = input("time", { value: v || "" });
+          node = box("", f, cid, c, inSave ? [] : [lib.savedSlot(`${cid}-saved`)]);
+          read.set(f.key, () => c.value);
+          write.set(f.key, (x) => (c.value = x || ""));
+          controlOf.set(f.key, c);
+          break;
+        }
+        case "secret": {
+          const c = input("password", { autocomplete: "new-password", spellcheck: false });
+          const sf = make("div", { className: "secret-field" }, make("span", { className: "secret-field__state", id: `${cid}-state` }), c,
+            make("button", { type: "button", className: "btn" }), f.required ? null : make("button", { type: "button", className: "btn btn--quiet" }));
+          sf.dataset.secret = "";
+          sf.dataset.saved = v && v.set ? "set" : "not-set";
+          sf.dataset.name = f.label;
+          sf.children[2].dataset.secretReplace = "";
+          if (sf.children[3]) sf.children[3].dataset.secretClear = "";
+          node = box("", f, cid, sf);
+          sf.addEventListener("secret-change", (event) => {
+            const done = event.detail.later();
+            (async () => {
+              if (!(await gate(f.gate === "app-admin" ? "app-admin" : "password", { group: g.id, keys: [f.key] }))) return done(false, `The ${f.label} was not changed`);
+              const r = await Promise.resolve(save({ [f.key]: event.detail.clear ? { clear: true } : { value: event.detail.value } }, { group: g.id })).catch(() => ({ ok: false }));
+              done(r.ok !== false, r.errors?.[0]?.message || r.message);
+              if (r.ok !== false && r.restart_needed) showRestart(g);
+            })();
+          });
+          read.set(f.key, () => undefined); // a secret never goes with the group's Save
+          write.set(f.key, () => {});
+          controlOf.set(f.key, sf.children[2]);
+          break;
+        }
+        case "list": {
+          const withHint = { ...f, hint: `${f.hint ? `${f.hint} ` : ""}Put a comma between each one.` };
+          const c = named(make("input", { className: "input", id: cid, type: "text", value: (v || []).join(", "), spellcheck: false, autocomplete: "off" }), { "aria-describedby": describedBy(withHint, cid) });
+          node = box("", withHint, cid, c);
+          read.set(f.key, () => c.value.split(",").map((x) => x.trim()).filter(Boolean));
+          write.set(f.key, (x) => (c.value = (x || []).join(", ")));
+          controlOf.set(f.key, c);
+          break;
+        }
+        case "pairs": {
+          const [k, val] = f.columns || ["Name", "Value"];
+          const rows = (v || []).map((p) => make("tr", { className: "pairs__row" }, [p.key, p.value].map((x, i) => make("td", {}, make("input", { className: `input ${i ? "pairs__value" : "pairs__key"}`, type: "text", value: x ?? "", autocomplete: "off", spellcheck: false })))));
+          const pb = make("div", { className: "pairs", id: cid },
+            make("table", { className: "pairs__table" }, make("caption", { textContent: f.label }),
+              make("thead", {}, make("tr", {}, make("th", { scope: "col", textContent: k }), make("th", { scope: "col", textContent: val }), make("th", { scope: "col" }, make("span", { className: "visually-hidden", textContent: "Actions" })))),
+              make("tbody", {}, rows)),
+            make("p", { className: "pairs__empty", textContent: `No ${f.label.toLowerCase()} yet.`, hidden: true }),
+            make("div", { className: "pairs__foot" }, make("button", { type: "button", className: "btn", innerHTML: sprite("plus") })));
+          pb.dataset.pairs = "";
+          pb.dataset.noun = f.noun || "row";
+          pb.querySelector(".pairs__foot button").dataset.pairsAdd = "";
+          pb.querySelector(".pairs__foot button").append(`Add a ${pb.dataset.noun}`);
+          node = make("div", { className: "field" }, hintFor(f, cid), pb);
+          read.set(f.key, () => pairsValue(pb));
+          write.set(f.key, () => {});
+          controlOf.set(f.key, pb.querySelector("input") || pb.querySelector("[data-pairs-add]"));
+          break;
+        }
+        case "people": {
+          const grid = peopleGrid({ caption: f.label, rights: f.rights || [], people: f.people || [], value: v || {}, id: cid });
+          node = make("div", { className: "field" }, hintFor(f, cid), grid);
+          read.set(f.key, () => peopleValue(grid));
+          write.set(f.key, () => {});
+          controlOf.set(f.key, grid.querySelector("input"));
+          break;
+        }
+        case "window": {
+          const w = v || {};
+          const days = make("div", { className: "schedule__days" }, [1, 2, 3, 4, 5, 6, 0].map((d) => make("label", { className: "schedule__day" },
+            make("input", { type: "checkbox", value: String(d), checked: (w.days || [0, 1, 2, 3, 4, 5, 6]).includes(d) }),
+            make("span", {}, named(make("span", { textContent: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d] }), { "aria-hidden": "true" }), make("span", { className: "visually-hidden", textContent: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d] })))));
+          days.dataset.scheduleDays = "";
+          const from = make("input", { className: "input", type: "time", id: cid, value: w.from || "" });
+          const to = make("input", { className: "input", type: "time", id: `${cid}-to`, value: w.to || "" });
+          from.dataset.windowFrom = "";
+          to.dataset.windowTo = "";
+          const said = make("strong");
+          said.dataset.windowWords = "";
+          node = make("fieldset", { className: "time-window" }, make("legend", { textContent: f.label }), hintFor(f, cid),
+            make("div", { className: "schedule__row" }, make("div", { className: "field" }, make("label", { className: "field__label", htmlFor: cid, textContent: "From" }), from),
+              make("div", { className: "field" }, make("label", { className: "field__label", htmlFor: `${cid}-to`, textContent: "To" }), to)),
+            make("fieldset", {}, make("legend", { textContent: "Days" }), days),
+            named(make("p", { className: "schedule__words" }, make("span", {}, said)), { role: "status" }), inSave ? null : lib.savedSlot(`${cid}-saved`));
+          node.dataset.timeWindow = "";
+          read.set(f.key, () => ({ from: from.value, to: to.value, days: [...days.querySelectorAll("input:checked")].map((d) => Number(d.value)) }));
+          write.set(f.key, (x) => { from.value = x?.from || ""; to.value = x?.to || ""; days.querySelectorAll("input").forEach((d) => (d.checked = (x?.days || []).includes(Number(d.value)))); });
+          controlOf.set(f.key, from);
+          break;
+        }
+        case "folder": {
+          const c = input("text", { value: v || "", spellcheck: false, autocomplete: "off" });
+          const pick = make("button", { type: "button", className: "btn", innerHTML: sprite("folder-open") }, "Browse", make("span", { className: "visually-hidden", textContent: ` for ${f.label.toLowerCase()}` }));
+          pick.hidden = !browse;
+          pick.addEventListener("click", async () => {
+            const path = await browse?.(f.key);
+            if (path) { c.value = path; c.dispatchEvent(new Event("change", { bubbles: true })); }
+            pick.focus();
+          });
+          node = box("", f, cid, make("div", { className: "test-field__row" }, c, pick), inSave ? [] : [lib.savedSlot(`${cid}-saved`)]);
+          read.set(f.key, () => c.value.trim());
+          write.set(f.key, (x) => (c.value = x || ""));
+          controlOf.set(f.key, c);
+          break;
+        }
+        default: { // custom, schedule and order: the app fills the slot with its own part, named by the key
+          node = make("div", { className: "settings-form__custom", id: cid });
+          node.dataset.custom = f.key;
+          node.dataset.kind = f.kind;
+          read.set(f.key, () => undefined);
+          write.set(f.key, () => {});
+          controlOf.set(f.key, node);
+        }
+      }
+      node.dataset.key = f.key;
+      // A field that can be tested on its own: Test beside it (DESIGN-SYSTEM.md 9.1, rule 12).
+      if (f.test && test && controlOf.get(f.key)?.tagName === "INPUT") {
+        const c = controlOf.get(f.key);
+        const run = make("button", { type: "button", className: "btn", innerHTML: sprite("plug") }, "Test", make("span", { className: "visually-hidden", textContent: ` ${f.label}` }));
+        run.dataset.testRun = "";
+        const row = make("div", { className: "test-field__row" });
+        c.replaceWith(row);
+        row.append(c, run);
+        node.classList.add("test-field");
+        node.dataset.testField = "";
+        node.dataset.name = f.label;
+        node.append(make("p", { className: "tested" }));
+        node.addEventListener("test-run", async (event) => {
+          const r = await Promise.resolve(test({ key: f.key, group: g.id, values: { [f.key]: read.get(f.key)() } })).catch(() => ({ ok: false }));
+          event.detail.done(r.ok !== false, r.message);
+        });
+      }
+      return node;
+    }
+
+    // Restart where it is needed: the notice in the group, after a save that says so (rule 11).
+    function showRestart(g) {
+      const sec = root.querySelector(`[data-group="${g.id}"]`);
+      if (!sec || sec.querySelector(".restart-notice")) return;
+      const n = restartNotice({ app: schema.app || "the app", run: restart });
+      const foot = sec.querySelector(".settings-form__foot");
+      if (foot) foot.before(n);
+      else sec.append(n);
+      tell(`Restart needed. ${n.querySelector(".notice__title").textContent}`);
+    }
+
+    // At once: each change is saved alone; the saved note shows beside it; a failure puts the old value back and
+    // shows the field's error, with focus kept on the control (rules 3 and 13).
+    const nowGroup = (g, sec) => {
+      const last = new Map(g.fields.map((f) => [f.key, read.get(f.key)?.()]));
+      sec.addEventListener("change", async (event) => {
+        const fieldBox = event.target.closest("[data-key]");
+        const f = fieldBox && g.fields.find((x) => x.key === fieldBox.dataset.key);
+        if (!f || f.kind === "secret" || read.get(f.key)() === undefined) return;
+        const value = read.get(f.key)();
+        const c = controlOf.get(f.key);
+        if (f.gate && f.gate !== "none" && !(await gate(f.gate, { group: g.id, keys: [f.key] }))) {
+          write.get(f.key)(last.get(f.key));
+          return tell(`${f.label} not changed`);
+        }
+        const r = await Promise.resolve(save({ [f.key]: value }, { group: g.id })).catch(() => ({ ok: false }));
+        if (r.ok === false) {
+          write.get(f.key)(last.get(f.key));
+          setFieldError(c, r.errors?.[0]?.message || r.message || `${f.label} was not saved. It is back as it was`);
+          return;
+        }
+        setFieldError(c, "");
+        last.set(f.key, value);
+        const note = fieldBox.querySelector(".saved-note");
+        if (note) lib.savedNote(note);
+        if (r.restart_needed) showRestart(g);
+      });
+    };
+
+    // With Save changes: one bar at the group's foot (rule 4). The count of changes, Save never inactive, Discard
+    // puts the saved values back, the error summary on a failure (rule 13), Test checks what is on screen (rule 12).
+    const saveGroup = (g, sec) => {
+      const keys = g.fields.filter((f) => f.kind !== "secret" && f.kind !== "custom").map((f) => f.key);
+      let saved = Object.fromEntries(keys.map((k) => [k, JSON.stringify(read.get(k)())]));
+      const count = make("span", { className: "save-bar__text" });
+      const saveBtn = make("button", { type: "submit", className: "btn btn--primary", textContent: "Save changes" });
+      const discard = make("button", { type: "button", className: "btn btn--quiet", textContent: "Discard changes" });
+      const note = lib.savedSlot(`${sec.id}-saved`);
+      const tested = make("p", { className: "tested", id: `${sec.id}-tested` });
+      named(tested, { role: "status" });
+      const testBtn = g.test && test ? make("button", { type: "button", className: "btn", innerHTML: sprite("plug") }, "Test") : null;
+      const bar = named(make("div", { className: "save-bar settings-form__foot" }, saveBtn, testBtn, discard, count, note), { role: "group", "aria-label": `Save ${g.title}` });
+      const changed = () => keys.filter((k) => JSON.stringify(read.get(k)()) !== saved[k]);
+      const update = () => {
+        const n = changed().length;
+        count.textContent = n ? lib.plural(n, "unsaved change") : "";
+        sec.dataset.dirty = n ? "true" : "false";
+      };
+      const errorsFor = (list) => list.map((e) => ({ field: controlOf.get(e.key)?.id || keys[0], message: e.message }));
+      const check = () => {
+        const errs = [];
+        g.fields.forEach((f) => {
+          const x = read.get(f.key)?.();
+          if (f.kind === "pairs") return errs.push(...pairsErrors(sec.querySelector(`#${CSS.escape(fieldId(g.id, f.key))}`)).map((e) => ({ key: f.key, message: e.message, field: e.field })));
+          if (x === undefined || sec.querySelector(`[data-key="${f.key}"]`)?.closest("[hidden]")) return;
+          const empty = x === null || x === "" || (Array.isArray(x) && !x.length);
+          if (f.required && empty) errs.push({ key: f.key, message: `Enter ${f.label.toLowerCase()}` });
+          else if (f.kind === "number" && !empty && (Number.isNaN(x) || (f.min != null && x < f.min) || (f.max != null && x > f.max)))
+            errs.push({ key: f.key, message: f.min != null && f.max != null ? `Enter ${f.label.toLowerCase()} from ${f.min} to ${f.max}` : `Enter ${f.label.toLowerCase()} as a number` });
+          else if (f.pattern && !empty && !new RegExp(`^(?:${f.pattern})$`).test(x)) errs.push({ key: f.key, message: `Enter ${f.label.toLowerCase()} in the form the hint gives` });
+        });
+        return errs;
+      };
+      const form = sec.querySelector("form");
+      sec.addEventListener("input", () => { update(); note.hidden = true; tested.replaceChildren(); tested.removeAttribute("data-tone"); });
+      sec.addEventListener("change", update);
+      sec.addEventListener("pairs-change", update);
+      sec.addEventListener("people-change", update);
+      discard.addEventListener("click", () => {
+        keys.forEach((k) => write.get(k)(JSON.parse(saved[k] ?? "null")));
+        clearErrors(form);
+        update();
+        tell(`Changes to ${g.title} discarded`);
+        saveBtn.focus();
+      });
+      testBtn?.addEventListener("click", async () => {
+        const errs = check();
+        if (errs.length) return showErrors(form, errs.map((e) => ({ field: e.field || controlOf.get(e.key).id, message: e.message })));
+        testBtn.setAttribute("aria-busy", "true");
+        tested.replaceChildren(lib.wait(`Testing ${g.title.toLowerCase()}`));
+        const r = await Promise.resolve(test({ group: g.id, values: Object.fromEntries(keys.map((k) => [k, read.get(k)()])) })).catch(() => ({ ok: false }));
+        testBtn.removeAttribute("aria-busy");
+        tested.dataset.tone = r.ok === false ? "danger" : "success";
+        tested.innerHTML = sprite(r.ok === false ? "circle-alert" : "circle-check");
+        tested.append(make("span", { textContent: r.message || (r.ok === false ? "The test did not pass" : "The test passed") }));
+        if (r.ok === false && r.key && controlOf.get(r.key)) {
+          const a = make("a", { href: `#${controlOf.get(r.key).id}`, textContent: `Change ${g.fields.find((f) => f.key === r.key)?.label.toLowerCase()}` });
+          a.addEventListener("click", (e) => { e.preventDefault(); controlOf.get(r.key).focus(); });
+          tested.append(a);
+        }
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const list = changed();
+        if (!list.length) {
+          clearErrors(form);
+          return tell("Nothing to save");
+        }
+        const errs = check();
+        if (errs.length) return showErrors(form, errs.map((e) => ({ field: e.field || controlOf.get(e.key).id, message: e.message })));
+        const gated = g.fields.filter((f) => list.includes(f.key) && f.gate && f.gate !== "none");
+        const kind = gated.some((f) => f.gate === "app-admin") ? "app-admin" : "password";
+        if (gated.length && !(await gate(kind, { group: g.id, keys: gated.map((f) => f.key) }))) return tell(`${g.title}: not saved`);
+        saveBtn.setAttribute("aria-busy", "true");
+        const r = await Promise.resolve(save(Object.fromEntries(list.map((k) => [k, read.get(k)()])), { group: g.id })).catch(() => ({ ok: false, message: "The app did not answer. Your changes are still here. Try again" }));
+        saveBtn.removeAttribute("aria-busy");
+        if (r.ok === false) {
+          if (r.errors?.length) return showErrors(form, errorsFor(r.errors));
+          clearErrors(form);
+          const n = notice("danger", `${g.title} was not saved`, r.message || "Your changes are still here. Try again", { alert: true });
+          sec.querySelector(".settings-form__problem")?.remove();
+          n.classList.add("settings-form__problem");
+          bar.before(n);
+          return;
+        }
+        clearErrors(form);
+        sec.querySelector(".settings-form__problem")?.remove();
+        saved = Object.fromEntries(keys.map((k) => [k, JSON.stringify(read.get(k)())]));
+        update();
+        lib.savedNote(note);
+        saveBtn.focus();
+        if (r.restart_needed) showRestart(g);
+      });
+      update();
+      return [tested, bar];
+    };
+
+    // The page: the title and its line, then each group as a section (rule 1). Advanced fields and groups go behind
+    // More settings (rule 7); a show_if field follows its control (rule 8).
+    // The page's own heading is the app's (rule 1); with showTitle the schema's title is drawn one level above the groups.
+    if (showTitle && schema.title) root.append(make("div", { className: "settings-form__head" }, make(`h${heading - 1}`, { id: `${fid}-h`, textContent: schema.title }), schema.about ? make("p", { className: "muted", textContent: schema.about }) : null));
+    const more = make("div", { className: "more" });
+    const moreRows = [];
+    for (const g of schema.groups || []) {
+      // save: "group" asks for Save changes even with choices only: a form that makes something new (DASH-864).
+      const inSave = g.save === "group" || g.fields.some((f) => FORM_GROUP_KINDS.includes(f.kind));
+      const sec = named(make("section", { className: "settings-section settings-form__group", id: `${fid}-${g.id}` }), { "aria-labelledby": `${fid}-${g.id}-h` });
+      sec.dataset.group = g.id;
+      sec.dataset.save = inSave ? "group" : "now";
+      const form = make("form", { className: "settings-form__fields", noValidate: true, id: `${fid}-${g.id}-form` });
+      sec.append(make("div", { className: "settings-section__head" }, make(`h${heading}`, { id: `${fid}-${g.id}-h`, textContent: g.title }), g.about ? make("p", { className: "small muted", textContent: g.about }) : null), form);
+      for (const f of g.fields) {
+        const node = draw(f, g, inSave);
+        if (f.advanced && !g.advanced) {
+          node.dataset.more = "";
+          node.id ||= `${fieldId(g.id, f.key)}-row`;
+          moreRows.push(node);
+        }
+        if (f.show_if) {
+          const dep = make("div", { className: "dependent" }, node);
+          dep.dataset.dependsOn = controlOf.get(f.show_if.key)?.id || "";
+          const word = (x) => (x === true ? "on" : x === false ? "off" : String(x));
+          if ("not" in f.show_if) dep.dataset.dependsNot = word(f.show_if.not);
+          else if ("value" in f.show_if) dep.dataset.dependsValue = word(f.show_if.value);
+          form.append(dep);
+        } else form.append(node);
+      }
+      if (inSave) form.append(...saveGroup(g, sec));
+      else nowGroup(g, sec);
+      if (g.advanced) {
+        sec.dataset.more = "";
+        moreRows.push(sec);
+      }
+      root.append(sec);
+    }
+    if (moreRows.length) {
+      const sw = make("input", { type: "checkbox" });
+      sw.setAttribute("role", "switch");
+      sw.dataset.moreSwitch = "";
+      more.append(make("div", { className: "more__switch" }, make("label", { className: "switch" }, make("span", { textContent: "Show more settings" }), sw)));
+      // The switch goes before the first group that has a field behind it; each such field stays in its own place.
+      const first = moreRows[0].closest(".settings-form__group") || moreRows[0];
+      first.before(more);
+      // A field behind More settings stays in its group; the switch finds it by data-more anywhere in the form.
+      more.dataset.ready = "";
+      const say = ownStatus(more);
+      const apply = (told) => {
+        const withProblem = moreRows.filter((r) => r.querySelector("[aria-invalid=true]"));
+        moreRows.forEach((r) => { r.hidden = !sw.checked && !withProblem.includes(r); });
+        sw.setAttribute("aria-controls", moreRows.map((r) => r.id).join(" "));
+        if (told) say(sw.checked ? `More settings shown: ${moreRows.length}` : "More settings hidden");
+      };
+      sw.addEventListener("change", () => apply(true));
+      apply(false);
+    }
+    root.addEventListener("click", (event) => {
+      const a = event.target.closest(".settings-form__help");
+      if (a) root.dispatchEvent(new CustomEvent("settings-help", { detail: { topic: a.getAttribute("href").slice(6) } }));
+    });
+    lib.setup(root);
+    return root;
+  }
+
+  /* Restart where it is needed (DASH-470, rule 11): restartNotice({ app, run }) gives the warning notice with
+     "Restart <app>". It asks first, in place, with focus on Cancel; then run() restarts the app and the notice says
+     what happens in its polite status. At the end it is a success notice and focus moves to it. A failure is an
+     error beside the button, which works again. */
+  function restartNotice({ app = "the app", run = null }) {
+    const lib = window.SharedComponents;
+    const title = `Restart ${app} to use the new settings`;
+    const go = Object.assign(document.createElement("button"), { type: "button", className: "btn btn--primary", textContent: `Restart ${app}` });
+    const status = Object.assign(document.createElement("p"), { className: "small" });
+    status.setAttribute("role", "status");
+    const n = notice("warning", title, `Restarting stops what ${app} is doing for a minute or so. Nothing restarts by itself.`, { actions: go, after: status });
+    n.classList.add("restart-notice");
+    n.removeAttribute("role");
+    go.hidden = !run;
+    go.addEventListener("click", () => {
+      if (go.getAttribute("aria-disabled") === "true" || n.querySelector(".restart-notice__ask")) return;
+      const yes = Object.assign(document.createElement("button"), { type: "button", className: "btn btn--primary", textContent: `Restart ${app} now` });
+      const no = Object.assign(document.createElement("button"), { type: "button", className: "btn btn--quiet", textContent: "Cancel" });
+      const ask = document.createElement("div");
+      ask.className = "restart-notice__ask actions";
+      ask.append(yes, no);
+      go.after(ask);
+      go.hidden = true;
+      no.focus();
+      const back = () => { ask.remove(); go.hidden = false; go.focus(); };
+      no.addEventListener("click", back);
+      ask.addEventListener("keydown", (e) => { if (e.key === "Escape") back(); });
+      yes.addEventListener("click", async () => {
+        ask.remove();
+        go.hidden = false;
+        go.setAttribute("aria-disabled", "true");
+        go.focus();
+        status.textContent = `${app} is restarting`;
+        const r = await Promise.resolve(run()).catch(() => ({ ok: false }));
+        go.removeAttribute("aria-disabled");
+        if (r && r.ok === false) {
+          status.textContent = r.message || `${app} did not restart. Try again`;
+          return;
+        }
+        const done = notice("success", `${app} restarted`, "It uses the new settings now.", { tabindex: -1 });
+        n.replaceWith(done);
+        done.focus();
+        lib.say(`${app} restarted and answers again`);
+      });
+    });
+    return n;
+  }
+  /* /part */
+
   // Parts loaded as their own files (see the note above) add their set-up here; setup() runs them with the rest.
   const partSetups = { first: [], last: [] };
   function addSetup(run, first = false) {
@@ -3428,6 +4709,8 @@
     setupBreakBoard(root); // part
     setupBroadcast(root); // part
     setupSettingsPatterns(root); // part
+    setupSettingsFields(root); // part
+    setupPeopleGrids(root); // part
 
     partSetups.last.forEach((run) => run(root));
   }
@@ -3458,11 +4741,14 @@
   Object.assign(window.SharedComponents, { wait }); // the waiting mark builder
   Object.assign(window.SharedComponents, { notice }); // the notice builder
   Object.assign(window.SharedComponents, { plural, clock, num }); // counts and clock times in words
+  Object.assign(window.SharedComponents, { formatWhen, checkNow, checkedLine }); // dates and times, Check now
   Object.assign(window.SharedComponents, { progress, setProgress }); // the progress bar builder
   Object.assign(window.SharedComponents, { logView, setupTabs, combobox, sparkline, gauge, pagination, showErrors, clearErrors, setFieldError, // part
-    setupWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
-    setupSecrets, scheduleWords, nextRun, setupSchedules, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
-    setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns }); // part
+    setupWizards, leaveWizards, setPreview, setupPreviewPanes, setupOptionMedia, setupSentences, setupMoreRows, setupDataList, setupPictureViewers, // part
+    setupSecrets, scheduleWords, nextRun, setupSchedules, windowWords, setupTimeWindows, setupTagInputs, setupPopovers, setupAlerts, commandPalette, // part
+    setupAudioTrimmer, setupScheduleGrid, setupBreakBoard, setupBroadcast, setupSettingsPatterns, // part
+    setupPairs, pairsValue, pairsErrors, setupTestFields, setupDependents, taskRunner, peopleGrid, peopleValue, setupPeopleGrids, // part
+    settingsForm, restartNotice }); // part
   // An app that wires its own behaviour (Starboard's page scripts) loads this file with data-manual, or
   // sets window.SharedComponentsManual = true first, and calls setup() or openLayer() itself.
   const manual = window.SharedComponentsManual || document.currentScript?.hasAttribute("data-manual");
