@@ -1,7 +1,7 @@
 {
  "id": "line-speed",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/line-speed/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "eda5b11fb9cae0718dafc970de1cdba1f5830a8c9dfb5e1d14c69a5a6756af06",
  "starboard_check": "v0.41.0",
  "problems": [],

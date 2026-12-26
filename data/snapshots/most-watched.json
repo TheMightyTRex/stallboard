@@ -1,7 +1,7 @@
 {
  "id": "most-watched",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/most-watched/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "bd5c49ee18e1a1da2a84d17157cc1b62a55be7a448765e1a94217c7224280d11",
  "starboard_check": "v0.41.0",
  "problems": [],

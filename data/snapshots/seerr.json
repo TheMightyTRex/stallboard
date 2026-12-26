@@ -1,7 +1,7 @@
 {
  "id": "seerr",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/seerr/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "4102c4fb50e76d1b050a5fa1c3bd88e80cc2a0c9c191b160cf5064b048cd0506",
  "starboard_check": "v0.41.0",
  "problems": [],

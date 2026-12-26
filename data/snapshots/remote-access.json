@@ -1,7 +1,7 @@
 {
  "id": "remote-access",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/remote-access/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "14162f2ea8132c9c1cb364d1d50c8f44afecc887306ed58a41a33505cb162d27",
  "starboard_check": "v0.41.0",
  "problems": [],

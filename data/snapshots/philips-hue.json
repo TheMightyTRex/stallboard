@@ -1,7 +1,7 @@
 {
  "id": "philips-hue",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/philips-hue/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "8868f1b6e5fcccc338e0a72d39d146207238b39c3b47fc44b07a1bd6697078c0",
  "starboard_check": "v0.41.0",
  "problems": [],

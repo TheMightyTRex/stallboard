@@ -1,7 +1,7 @@
 {
  "id": "watching-now",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/watching-now/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
+ "fetched_at": "2026-12-26T11:42Z",
  "sha256": "33a1a7fac3b8066ead14807e02565020b1a34f7d150e5acd9114bdb24ae71de4",
  "starboard_check": "v0.41.0",
  "problems": [],
