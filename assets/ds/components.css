@@ -4587,6 +4587,12 @@
   .breadcrumbs [aria-current] {
     font-weight: var(--weight-strong);
   }
+  /* Each link is at least 24px tall, the WCAG 2.2 target size (2.5.8), so the links side by side are not too close. */
+  .breadcrumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
 
   /* Shelf: a heading row (title, caption, View all) over one row of covers that scrolls sideways,
      with 44px arrow buttons on computers. */
@@ -7171,6 +7177,39 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .secret-field .btn {
     flex: none;
   }
+  /* Kept state: the server never sends the value, so the box says Saved or Not set in words, with a lock. */
+  .secret-field__state {
+    display: inline-flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    min-height: var(--control-h);
+    padding: 0 var(--space-3);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+  }
+  .secret-field__state[hidden] {
+    display: none;
+  }
+  .secret-field__state > svg { flex: none; width: 18px; height: 18px; }
+  .secret-field__ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    border-left: 4px solid var(--status-danger-fg);
+    border-radius: var(--radius);
+    background: var(--status-danger-bg);
+  }
+  .secret-field__ask p {
+    flex: 1 1 100%;
+    margin: 0;
+  }
   /* /part */
 
   /* part: schedule */
@@ -7262,9 +7301,39 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
   .schedule__words strong {
     display: block;
   }
+  /* Time window: from and to with days, read back in words. Built on the schedule's rows, days and words. */
+  .time-window {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: 40rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .time-window > legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-weight: var(--weight-strong);
+  }
+  .time-window fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .time-window .schedule__days {
+    width: fit-content;
+  }
+  .time-window fieldset > legend {
+    margin-bottom: var(--space-1);
+    padding: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
   /* Windows Contrast themes: every state shown by a fill or a colour gets a system colour. */
   @media (forced-colors: active) {
-    .schedule__day input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
+    .schedule__day input:checked + span, .time-window .schedule__day input:checked + span { outline: 2px solid Highlight; outline-offset: -2px; }
   }
   /* /part */
 
@@ -9843,15 +9912,37 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     border: 1px solid var(--color-border);
     background: var(--series-empty);
   }
+  /* Each piece carries its number (on a surface chip, so it reads on every series colour) and a different left edge
+     for each kind, so colour is never the only way to tell the pieces apart (from the TV channel studio, DASH-866). */
   .break-timeline__segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 6px;
+    overflow: hidden;
+    border-inline-start: 3px solid var(--color-text);
     border-inline-end: 1px solid var(--color-surface);
   }
+  .break-timeline__num {
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
   .break-timeline__segment[data-kind="bumper"] { background: var(--series-1); }
-  .break-timeline__segment[data-kind="promo"] { background: var(--series-2); }
-  .break-timeline__segment[data-kind="ident"] { background: var(--series-3); }
-  .break-timeline__segment[data-kind="advert"] { background: var(--series-4); }
+  .break-timeline__segment[data-kind="promo"] { background: var(--series-2); border-inline-start-style: dashed; }
+  .break-timeline__segment[data-kind="ident"] { background: var(--series-3); border-inline-start-style: double; }
+  .break-timeline__segment[data-kind="advert"] { background: var(--series-4); border-inline-start-style: dotted; }
   .break-timeline__segment[data-kind="filler"] { background: var(--series-5); }
+  .break-timeline__segment[data-kind="announcement"] { background: var(--series-6); border-inline-start-style: dashed; }
+  @media (forced-colors: active) {
+    .break-timeline__segment { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; }
+    .break-timeline__num { background: Canvas; color: CanvasText; }
+  }
   .break-timeline__legend {
     display: flex;
     flex-wrap: wrap;
@@ -9862,6 +9953,341 @@ body:has(.side-panel-layer:not([hidden]), dialog[open]) snag-list { display: non
     color: var(--color-text-muted);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
+  }
+  /* /part */
+
+  /* part: settings-fields */
+  /* Fields for settings pages (DASH-855): the key and value list, the test connection field and the dependent group. */
+  .pairs {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .pairs__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .pairs__table caption {
+    margin-bottom: var(--space-2);
+    font-weight: var(--weight-strong);
+    text-align: left;
+  }
+  .pairs__table th {
+    padding: 0 var(--space-2) var(--space-1) 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    text-align: left;
+  }
+  .pairs__table td {
+    padding: var(--space-1) var(--space-2) var(--space-1) 0;
+    vertical-align: middle;
+  }
+  .pairs__table .input {
+    width: 100%;
+    min-width: 0;
+  }
+  .pairs__actions {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .pairs__actions .btn {
+    min-width: var(--control-h);
+  }
+  .pairs__actions .btn[aria-disabled="true"] {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+  .pairs__empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .pairs__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  /* A narrow box: each row is a card of its two fields, named by their column, with the buttons under them. */
+  @container (max-width: 34rem) {
+    .pairs__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .pairs__table tr {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .pairs__table td {
+      display: grid;
+      gap: var(--space-1);
+      padding: 0;
+    }
+    .pairs__table td[data-label]::before {
+      content: attr(data-label);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-strong);
+    }
+    .pairs__actions {
+      width: auto;
+      white-space: normal;
+    }
+    .pairs__actions {
+      display: flex !important;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+  }
+  .test-field {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .test-field__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .test-field__row > .input {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+  .test-field__row > .btn {
+    flex: none;
+  }
+  .test-field .tested:empty {
+    display: none;
+  }
+  .test-field .tested a {
+    font-weight: var(--weight-strong);
+  }
+  /* A dependent group sits after its controlling field, set in a little and ruled, so it reads as part of it. */
+  .dependent {
+    display: grid;
+    gap: var(--space-4);
+    margin-left: var(--space-2);
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--color-divider);
+  }
+  .dependent[hidden] {
+    display: none;
+  }
+  @media (forced-colors: active) {
+    .dependent { border-left-color: CanvasText; }
+    .pairs__actions .btn[aria-disabled="true"] { color: GrayText; }
+  }
+  /* /part */
+
+  /* part: task-runner */
+  /* Task runner: a long job in a dialog (DASH-855). The step list is .task-list (styles in starboard-patterns). */
+  .task-runner .dialog__body {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .task-runner__now {
+    margin: 0;
+  }
+  .task-runner__result:empty {
+    display: none;
+  }
+  .task-runner__details summary {
+    min-height: var(--control-h);
+    padding: var(--space-3) 0;
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  .task-runner__log {
+    max-height: 16rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .task-runner .task-list__item > span:first-child svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  /* The step that runs turns its icon, only with full movement. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.pref-motion) .task-runner .task-list__item[data-state="running"] > span:first-child svg {
+      animation: task-runner-turn 1.6s linear infinite;
+    }
+  }
+  :root.pref-motion-off .task-runner .task-list__item[data-state="running"] > span:first-child svg {
+    animation: task-runner-turn 1.6s linear infinite;
+  }
+  @keyframes task-runner-turn {
+    to { transform: rotate(360deg); }
+  }
+  /* /part */
+
+  /* part: people-grid */
+  /* People and permission grid (DASH-855): a real table; each person is a card under 40rem. */
+  .people-grid {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .people-grid__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .people-grid__table caption {
+    margin-bottom: var(--space-2);
+    font-weight: var(--weight-strong);
+    text-align: left;
+  }
+  .people-grid__table th,
+  .people-grid__table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--list-rule);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .people-grid__table thead th {
+    background: var(--list-head-bg);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+  .people-grid__table th[scope="row"],
+  .people-grid__table thead th:first-child {
+    text-align: left;
+  }
+  .people-grid__table th[scope="row"] {
+    font-weight: var(--weight-strong);
+  }
+  .people-grid__table thead th > span,
+  .people-grid__table th[scope="row"] > span {
+    display: block;
+  }
+  .people-grid__table th[scope="row"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .people-grid__table tbody tr:hover {
+    background: var(--list-hover-bg);
+  }
+  /* The box stays 24px; its label is the 44px target. */
+  .people-grid__tick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-h);
+    min-height: var(--control-h);
+    cursor: pointer;
+  }
+  .people-grid__tick input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+  @container (max-width: 40rem) {
+    .people-grid__table,
+    .people-grid__table caption,
+    .people-grid__table tbody,
+    .people-grid__table thead,
+    .people-grid__table tr {
+      display: block;
+    }
+    .people-grid__table tr {
+      margin-bottom: var(--space-3);
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius);
+    }
+    .people-grid__table thead tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      background: var(--list-head-bg);
+    }
+    .people-grid__table thead th:first-child {
+      grid-column: 1 / -1;
+    }
+    .people-grid__table thead th {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      text-align: left;
+    }
+    .people-grid__table td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0;
+      text-align: left;
+    }
+    .people-grid__table td::before {
+      content: attr(data-label);
+    }
+    .people-grid__table th[scope="row"] {
+      border-bottom: 1px solid var(--list-rule);
+    }
+  }
+  @media (forced-colors: active) {
+    .people-grid__table tr { border-color: CanvasText; }
+  }
+  /* /part */
+
+  /* part: settings-form */
+  /* Settings form (DASH-855): one schema drawn as sections. The pieces are the library's; this only spaces them. */
+  .settings-form {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+  .settings-form__fields {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: 44rem;
+  }
+  .settings-form__fields > .setting {
+    padding-block: var(--space-2);
+  }
+  .settings-form__set {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .settings-form__set > legend {
+    margin-bottom: var(--space-1);
+    padding: 0;
+  }
+  .settings-form__choices {
+    display: grid;
+  }
+  .settings-form__choices .check__text {
+    display: grid;
+  }
+  /* The save bar is the group's foot; it sticks to the window only while the group has unsaved changes (rule 4). */
+  .settings-form .save-bar {
+    position: static;
+    box-shadow: none;
+  }
+  .settings-form [data-dirty="true"] .save-bar {
+    position: sticky;
+    box-shadow: var(--shadow-raised);
+  }
+  .settings-form .tested:empty {
+    display: none;
+  }
+  .settings-form__custom:empty {
+    display: none;
+  }
+  .restart-notice .actions {
+    margin-top: var(--space-2);
   }
   /* /part */
 
