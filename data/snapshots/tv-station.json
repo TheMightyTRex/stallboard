@@ -1,14 +1,14 @@
 {
  "id": "tv-station",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/c52b4399fa1a63d9900705e77e814520fef6a2da/tv-station/starboard-plugin.json",
- "fetched_at": "2026-12-16T18:20Z",
- "sha256": "5204b54e1f41379189d7b29f28c40dbec950eb3a7b63168dcefe8d671ca9db42",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/tv-station/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "90c6dbe383ebfea634020a44d5195483779dd4baee8b11913c7266f1df68f8d4",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "tv-station",
   "name": "Create your own TV channel",
-  "version": "1.0.1",
+  "version": "1.1.2",
   "description": "Your own TV channels in Jellyfin's Live TV, made from your films and series. Add your own branding with a corner logo, short title clips, transitions, Coming up next cards and coming-up trailers.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -27,7 +27,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:0b5a1214d638c889aed3d12e6a1e224460e14d50afa466f7fda4c732b25178ca",
+    "image": "ghcr.io/themightytrex/starboard-plugin-tv-station@sha256:2edfd617a3175041e4bb68d71198a326a79fa8997960945e453703d239cd8cd4",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -43,6 +43,62 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.2",
+    "date": "2026-12-21",
+    "groups": [
+     [
+      "Changed",
+      [
+       "The studio uses more of the design system: cards, check boxes, the Display preferences panel, field labels, lists of settings and error notices are the design system's own, so they match Starboard.",
+       "Numbered break timeline from the design system: each piece of a break keeps its number and an edge for its kind, now in the design system's colours.",
+       "Home page on the design system: the plug-in's home page uses the design system's font, colours and layout, and follows your device's light or dark setting."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.1",
+    "date": "2026-12-21",
+    "groups": [
+     [
+      "Changed",
+      [
+       "One copy of the design system: the studio uses the plug-ins' shared copy of the design system, so the plug-ins carry one copy instead of two. Nothing changes on screen."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Added",
+      [
+       "Set up a channel or network: one question at a time, from nothing to a channel in Jellyfin, or a network with its channels. Fill it for me suggests them from your library.",
+       "Two-part episodes stay together: the parts of one story play back to back, even when a channel shuffles. Turn it off in Line-up and timing.",
+       "Episodes in a row for each series: up to 12 episodes of a series in a row, and each series can have its own number in Line-up and timing.",
+       "Watch your channels in Kodi or TiviMate: a help page on adding the channel list and the guide to either app.",
+       "Sound and subtitles on air: each channel's own rules pick a programme's sound track and subtitles. Subtitles show on a channel that already draws a corner logo or title bars.",
+       "Break items rest: a short title clip, bumper, trailer or video of your own shown in the last 3 hours waits while another can play. Change the time in Breaks.",
+       "By release date: a channel can play its films and episodes in the order they first came out, across a collection or a film universe.",
+       "Rules for what a channel shows: narrow a channel by content rating, date added, running time, studio, network, actor, director, tag, sound language or picture size, in What it shows.",
+       "Schedules by date: a channel can switch to another week grid at Christmas, on other dates or at weekends, in Schedule, By date.",
+       "HDR to normal colour: on a channel that converts, HDR programmes play in normal colour instead of grey and washed out.",
+       "Troubleshoot a channel: in the studio, one button runs a channel once for a few seconds and shows FFmpeg's log, the settings and the programme's media details.",
+       "Even loudness: on a channel that converts, programmes are levelled to the same loudness as the breaks."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "Matches the design system again: it uses the latest shared styles.",
+       "Newer build tools: the studio is built with Node 25 in place of Node 22."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.0.1",
     "date": "2026-12-16",
@@ -308,53 +364,6 @@
       [
        "Plainer wording in the text and help pages. How it works has not changed.",
        "The copy of the design system's styles is current, with every theme and the latest components."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.9.0",
-    "date": "2026-11-25",
-    "groups": [
-     [
-      "Added",
-      [
-       "Fit for Adverts: in a break grid, Adverts can be set to Fit, which adds as many whole adverts as the break has room for. Nothing is cut short, and the holding countdown makes up the rest of the time.",
-       "Break length for each column: Automatic, or 2 to 30 minutes. A column whose items need more time says so in words, and the programme still starts on time.",
-       "File lists: one page for every ident, promo clip, advert and PSA, with search, sorting, filters, paging, and several files added to a channel or taken off it together.",
-       "PSA: a new kind of item for the break grids, with its own files, checked when added."
-      ]
-     ],
-     [
-      "Fixed",
-      [
-       "The holding countdown and Back soon count what comes after them: a bumper, promo or ident after them no longer makes the clock reach 0:00 early."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.8.0",
-    "date": "2026-11-23",
-    "groups": [
-     [
-      "Added",
-      [
-       "Break grids: two grids for each channel, In between programmes and Breaks, with up to 7 columns. Choose Random, Sequence, Day of week, or Morning, afternoon and evening, then drag items into the columns, or use the buttons and the keyboard.",
-       "Where breaks go inside a programme: at silence, at set times or at the end of a scene, and how many in each 30 minutes and in a film. Found once for each programme in the quiet hours, never while a channel streams.",
-       "A channel that has not changed its grids plays exactly as before."
-      ]
-     ]
-    ]
-   },
-   {
-    "version": "0.7.0",
-    "date": "2026-11-22",
-    "groups": [
-     [
-      "Added",
-      [
-       "Audio description on promos (not active unless you turn it on): a voice says each promo's words, so a blind viewer hears what is coming, on which channel, and when. It is made on your server, in the station's language. Nothing is sent anywhere."
       ]
      ]
     ]

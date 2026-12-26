@@ -1,14 +1,14 @@
 {
  "id": "audio-description-tracks",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/audio-description-tracks/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "6dd3438396f0affdc68e5ebb556d4863071f7bfeebc99b944f37cc77f5ed8bb7",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/audio-description-tracks/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "cb7647127ed497568d8400cb1cc6a450748535cebbf0824c191cb083f874e3a7",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "audio-description-tracks",
   "name": "Audio description tracks",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "description": "Adds a description track you already have, such as one from AudioVault, to its film or episode in Jellyfin, after checking that the lengths match.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -25,7 +25,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-audio-description-tracks@sha256:46622568ed158bdd6489495a325a51f4c886d5283c4e5d626f6f69ecfb1124ba",
+    "image": "ghcr.io/themightytrex/starboard-plugin-audio-description-tracks@sha256:e7f245947f6ae35676632ebb725d37d60d822308e4bbb4e2ece3631481d68842",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",
@@ -41,6 +41,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.3.0",
+    "date": "2026-12-24",
+    "groups": [
+     [
+      "Added",
+      [
+       "Choose the folder: the folder for description tracks is chosen with a folder picker in its settings: the audio-description folder, or a folder inside it."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.2.3",
     "date": "2026-12-09",

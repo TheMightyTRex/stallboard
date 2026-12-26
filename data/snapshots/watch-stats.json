@@ -1,9 +1,9 @@
 {
  "id": "watch-stats",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/watch-stats/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "507865799ef74e220cd491185e48baba31720543cb7c7c5a1b8a83f50a33f5e9",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/watch-stats/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "255a74c88d61d60e666a25a1903cb08c7a6f26b61f581d6350093bf067bcb708",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "watch-stats",
@@ -25,7 +25,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:a74e3027ae195a74aa330e02536f2b966f636d387a601e866bc3e0bca98d887c",
     "port": 8080,
     "network": "lan",
     "start": "when_needed",

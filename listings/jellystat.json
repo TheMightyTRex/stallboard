@@ -1,13 +1,13 @@
 {
  "id": "jellystat",
  "name": "Jellystat",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/jellystat/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/jellystat/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-11-23",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-09",
-  "version": "1.1.6"
+  "at": "2026-12-26",
+  "version": "2.0.0"
  },
  "kind": "Apps you can add",
  "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/jellystat/index.html",

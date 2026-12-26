@@ -1,15 +1,15 @@
 {
  "id": "jellystat",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/jellystat/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "2c936de93bf9ad9442b481e9f5512818decb9697fec90218e519f7fde3a625fb",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/jellystat/starboard-plugin.json",
+ "fetched_at": "2026-12-26T10:20Z",
+ "sha256": "d48a691d880c2cf896fb224dae992d6e88cf7f74d76749797b08a14d01ee867d",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "jellystat",
   "name": "Jellystat",
-  "version": "1.1.6",
-  "description": "Jellystat, the full watch statistics app for Jellyfin, with its own PostgreSQL database, kept apart from the main install. Opens on its own web page.",
+  "version": "2.0.0",
+  "description": "Jellystat, the maintained version 2 of the watch statistics app for Jellyfin, with its own PostgreSQL 18 database, kept apart from the main install. Opens on its own web page.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/jellystat",
@@ -26,7 +26,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-jellystat@sha256:ac8f383b232f032eb9768a4813fc8a7d0d5bad9546ba301e05d13a651171947c",
+    "image": "ghcr.io/themightytrex/starboard-plugin-jellystat@sha256:940dea948ece48b9ed06c296a597e501080082592d067624e25f02003c9338d1",
     "port": 8080,
     "network": "default",
     "start": "always",
@@ -35,8 +35,8 @@
    },
    {
     "name": "app",
-    "image": "docker.io/cyfershepard/jellystat@sha256:e61c759ec706da378bc8374e797da1dfd298ab30f804cefd82d192c301a888c7",
-    "port": 3000,
+    "image": "ghcr.io/jellystat/jellystat-api-core@sha256:20fb0c6d4a2cfcb8032846f3979f9f470b067eac3efeb89aa4f7eefd7a79ae57",
+    "port": 8080,
     "network": "lan",
     "start": "always",
     "idle_stop_minutes": null,
@@ -44,7 +44,7 @@
    },
    {
     "name": "db",
-    "image": "docker.io/library/postgres@sha256:fc41cfa8a90c09e84dd723ee764be4b2f59ba6c98b1e5b3fca540adddf68a5ba",
+    "image": "docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
     "port": 5432,
     "network": "default",
     "start": "always",
@@ -59,17 +59,57 @@
     "pids": null
    },
    "app": {
-    "memory": 320,
-    "cpus": 0.5,
-    "pids": 128
+    "memory": 512,
+    "cpus": 1.0,
+    "pids": 256
    },
    "db": {
-    "memory": 256,
+    "memory": 384,
     "cpus": 0.5,
     "pids": 128
    }
   },
   "versions": [
+   {
+    "version": "2.0.0",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "A new database: Jellystat 1 is no longer developed, so this plug-in now runs the maintained Jellystat 2 with a new PostgreSQL 18 database. Jellystat accounts, settings and API keys do not come across: sign in as admin with the password on the plug-in's sign-in page.",
+       "Old watch history: it comes across from the backup that 1.1.7 made, and only where it matches the Jellyfin server this plug-in is set up with. History from any other server is left out. Updating from 1.1.6 or earlier, there is no backup, so no history comes across.",
+       "The old database: its folder is kept as it was, in the plug-in's folder (data/db/pgdata). Nothing is deleted. Jellystat 2 does not read it, and you can remove it yourself once you are happy with your history.",
+       "Jellystat now answers on its page inside the container at port 8080; the address on your home network is still port 3000."
+      ]
+     ],
+     [
+      "Removed",
+      [
+       "Restoring a pg_dump backup. Jellystat 2 restores from its own Backups page."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.7",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Added",
+      [
+       "A backup before the move to Jellystat 2: Jellystat 1 is no longer developed. The next update, 2.0.0, moves Jellystat to the maintained version 2 with a new database.",
+       "Before that update, Starboard asks Jellystat for its own backup of your watch history and keeps a copy in the plug-in's folder. If the backup cannot be made, the update stops and changes nothing."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "The update step may now take up to 5 minutes, for a large history."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.6",
     "date": "2026-12-09",
