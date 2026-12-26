@@ -1,14 +1,14 @@
 {
  "id": "calibre-web",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/calibre-web/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "bd24ccb700da46bdeb7195221329d65831a86275c43bd1c56f5a7a4099101e85",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/calibre-web/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "c6b6947745c4947bf724236131463d07d7be3d1862352dba9bb9bacc9ee98104",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "calibre-web",
   "name": "Calibre-Web",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Calibre-Web, a browser page for a Calibre library: read, search and send books to an e-reader. It reads your books and never changes them. Starboard sets it up for you.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -39,6 +39,18 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.2",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer words: its install steps and help now say Turn on and Turn off, the words Starboard uses. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.2.1",
     "date": "2026-11-26",

@@ -1,9 +1,9 @@
 {
  "id": "themearr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/themearr/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "c12c2deb7f77376e91645b1e2d4dd2b7cf78ddadb4ef68ab778507fed0f47d92",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/themearr/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "ae418e75b579d8a790b10f24881cd468fb8ce72cd3abb0cdd19610969ab29b22",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "themearr",
@@ -102,7 +102,7 @@
       [
        "Themearr as a plug-in, outside the main install, on its own page on your home network.",
        "Reads your films from Reelix with nothing to enter: Starboard gives Themearr Reelix's address and key, and its films folder.",
-       "Your RapidAPI key in its settings in Starboard, and the access token for Themearr's own page on its tab.",
+       "Your RapidAPI key in its settings in Starboard, and the access token for Themearr's own page.",
        "A card with how many films have a theme tune."
       ]
      ]

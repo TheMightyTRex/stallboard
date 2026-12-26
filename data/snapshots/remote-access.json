@@ -1,14 +1,14 @@
 {
  "id": "remote-access",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/remote-access/starboard-plugin.json",
- "fetched_at": "2026-12-14T23:33Z",
- "sha256": "14162f2ea8132c9c1cb364d1d50c8f44afecc887306ed58a41a33505cb162d27",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/remote-access/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "2e61ecc49dfd4ca064eeece0d3f401834179f7946e95bffa8ddb5aba921ca3a8",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "remote-access",
   "name": "Remote access",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Starboard, Jellyfin and Audiobookshelf away from home through Tailscale or Cloudflare Tunnel, with no port opened on your router.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -23,7 +23,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-remote-access@sha256:a4e0bddf178f8df2812defbabc37efad07f2aadf7f9840ecba269266452985d2",
+    "image": "ghcr.io/themightytrex/starboard-plugin-remote-access@sha256:5023c95f34c8eaae2fa78ad2444e182b9648b9929d74ab247fe4403621bebb33",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -39,6 +39,24 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.7",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer help: the Tailscale name setting says the name ends in `.ts.net`."
+      ]
+     ],
+     [
+      "Security",
+      [
+       "Newer base images: Tailscale 1.106.5 in place of 1.104.4, and Cloudflare Tunnel (cloudflared) 2026.12.0 in place of 2026.10.1, with their security fixes."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.6",
     "date": "2026-12-09",

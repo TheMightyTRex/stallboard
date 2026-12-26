@@ -1,13 +1,13 @@
 {
  "id": "audiobookbay",
  "name": "AudioBookBay (cached)",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/bdedf7ba317da2707f1598c761c2a41183cf80f9/audiobookbay/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/audiobookbay/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-12-17",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-17",
-  "version": "0.1.0"
+  "at": "2026-12-26",
+  "version": "0.1.4"
  },
  "kind": "Downloads",
  "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/audiobookbay/index.html",

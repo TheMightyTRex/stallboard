@@ -1,14 +1,14 @@
 {
  "id": "styles",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/styles/starboard-plugin.json",
- "fetched_at": "2026-12-19T10:47Z",
- "sha256": "b23077a1bca4ef9a073e1a1eef5e4160d798564eef846b6aec735c6c1fa54940",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/styles/starboard-plugin.json",
+ "fetched_at": "2026-12-26T15:31Z",
+ "sha256": "3d98aef52ef06b0e167a9164809d2b7762665fcaea79d97bdbbe239ae2d26016",
+ "starboard_check": "v0.46.3",
  "problems": [],
  "manifest_data": {
   "id": "styles",
   "name": "Styles",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "22 accessible styles for Display: 17 change every part of Starboard (cards, buttons, tabs, menus), checked for contrast.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
@@ -22,6 +22,18 @@
   "containers": [],
   "resources": {},
   "versions": [
+   {
+    "version": "1.6.2",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer words: its install steps and help now say Turn on and Turn off, the words Starboard uses. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.6.1",
     "date": "2026-11-26",
