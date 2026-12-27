@@ -292,6 +292,7 @@ a.chip[href] { background: var(--color-surface); color: var(--color-link, var(--
 /* Categories, tags and pictures (DASH-576) */
 .chiprow .chip { white-space: normal; height: auto; overflow-wrap: anywhere; }
 .chiprow { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.chiprow > * { min-width: 0; max-width: 100%; }
 .chip--link { white-space: normal; height: auto; overflow-wrap: anywhere; text-decoration: none; color: var(--color-text); min-height: var(--control-h); font-weight: 700; display: inline-flex; align-items: center; gap: var(--space-2); }
 .chip--link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .pics--wide figure a { display: block; line-height: 0; }
@@ -427,7 +428,7 @@ code { overflow-wrap: anywhere; }
 .phead .crumbs { padding: 0; }
 .phead__in { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; margin-top: var(--space-2); }
 .phead__text { flex: 1 1 20rem; min-width: 0; display: grid; gap: var(--space-2); justify-items: start; }
-.phead__text > * { margin: 0; }
+.phead__text > * { margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .phead h1 { font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 800; overflow-wrap: anywhere; }
 .phead__pitch { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 40rem; }
 .phead__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
