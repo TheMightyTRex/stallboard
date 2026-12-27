@@ -25,6 +25,15 @@ CAPABILITIES = {
     "fetch": ("Fetch from named sites through Starboard, with a record of every fetch", "1.25"),
     "handoff": ("A shared hand-off folder one plug-in sends files to and another receives", "1.25"),
     "schedule-setting": ("A setting that is a time of day, week or month, and a job that uses it", "1.14"),
+    "settings-schema": ("Settings and form pages in the shared settings schema, checked by Starboard", "1.32"),
+    "task-progress": ("A task that reports its steps, progress and log to Starboard while it runs", "1.32"),
+    "app-operations": ("Named operations in an app, such as refreshing a Jellyfin library, run by Starboard with the key it keeps", "1.33"),
+    "download-operations": ("Pause, resume and recheck in the download apps, and change Jellyfin's library options and plug-in settings, through Starboard", "1.37"),
+    "jellyfin-operations-more": ("Tell Jellyfin what changed, refresh its Live TV guide, add Live TV's own lists, and read its Live TV and a library's items, through Starboard", "1.38"),
+    "settings-group": ("Its settings in the Settings group of the job they do, named by settings_group, not a tab of its own", "1.39"),
+    "own-app-password": ("An own app that signs in with a password, kept encrypted by Starboard, such as Navidrome's Scan now", "1.36"),
+    "more-resources": ("The app ceiling of memory and processor for a plug-in without its own page, with resources:more", "1.35"),
+    "own-app-operations": ("Named tasks in the app an app plug-in installs, run by Starboard with the app's key it keeps", "1.34"),
 }
 NAME = re.compile(r"^[a-z][a-z0-9-]{1,39}$")
 

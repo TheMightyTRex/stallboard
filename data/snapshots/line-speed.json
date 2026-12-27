@@ -1,20 +1,20 @@
 {
  "id": "line-speed",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/line-speed/starboard-plugin.json",
- "fetched_at": "2026-12-26T15:33Z",
- "sha256": "eda5b11fb9cae0718dafc970de1cdba1f5830a8c9dfb5e1d14c69a5a6756af06",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/line-speed/starboard-plugin.json",
+ "fetched_at": "2026-12-27T14:25Z",
+ "sha256": "5ff4a690784cb5a48f70bc1a00785e1fa6bbd3e84ffe897c06ffdc99f8af3f71",
+ "starboard_check": "v1.0.0",
  "problems": [],
  "manifest_data": {
   "id": "line-speed",
   "name": "Line speed",
-  "version": "1.1.6",
-  "description": "Tests your internet download speed once a night, outside download hours, and keeps a week of results.",
+  "version": "1.2.0",
+  "description": "Tests your internet download speed once a night, at 04:00 unless you choose another hour, and keeps a week of results.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/line-speed",
   "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
-  "starboard_api": ">=1.14 <2.0",
+  "starboard_api": ">=1.32 <2.0",
   "permissions": [
    "network:lan"
   ],
@@ -22,7 +22,7 @@
   "containers": [
    {
     "name": "main",
-    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:5790bf19fecd7f5d2388d8905d22bee9a109b0aa74b6638998c0690c41adcece",
+    "image": "ghcr.io/themightytrex/starboard-plugin-examples@sha256:a74e3027ae195a74aa330e02536f2b966f636d387a601e866bc3e0bca98d887c",
     "port": 8080,
     "network": "lan",
     "start": "always",
@@ -38,6 +38,31 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "groups": [
+     [
+      "Added",
+      [
+       "Test now shows its progress: a slide-out shows how much of the test file has come, and the result when it ends. It needs Starboard with plug-in API 1.32.",
+       "Settings on Starboard's shared form: Test size is under Show more settings, and says what each test costs."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.7",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer words: it tests at 04:00 unless you choose another hour, and the Test at hint says it does not check for downloads itself."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.6",
     "date": "2026-12-09",
@@ -139,7 +164,7 @@
      [
       "Added",
       [
-       "Tests your internet download speed once a night, outside download hours, and keeps a week of results."
+       "Tests your internet download speed once a night, at 04:00 unless you choose another hour, and keeps a week of results."
       ]
      ]
     ]

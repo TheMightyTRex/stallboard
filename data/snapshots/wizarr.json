@@ -1,23 +1,24 @@
 {
  "id": "wizarr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/wizarr/starboard-plugin.json",
- "fetched_at": "2026-12-26T15:33Z",
- "sha256": "3244d84fc63c2bd37f574b09212850492d964b6ddde6b5fa49791e63f97a8833",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/wizarr/starboard-plugin.json",
+ "fetched_at": "2026-12-27T14:25Z",
+ "sha256": "3e0b07ff32a15d0d63449e12be227d0a874fafe11502bbae42c9de17dcb07ddd",
+ "starboard_check": "v1.0.0",
  "problems": [],
  "manifest_data": {
   "id": "wizarr",
   "name": "Wizarr",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Wizarr, invitation links for Jellyfin: send someone a link and they make their own Jellyfin account, with the libraries you choose.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/wizarr",
   "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
-  "starboard_api": ">=1.14 <2.0",
+  "starboard_api": ">=1.34 <2.0",
   "permissions": [
    "network:lan",
-   "network:port"
+   "network:port",
+   "app:own"
   ],
   "needs": [
    "jellyfin"
@@ -41,6 +42,37 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-22",
+    "groups": [
+     [
+      "Added",
+      [
+       "Make an invitation on its page in Starboard makes an invitation for one person to every media server Wizarr knows, and says its code. Give Starboard a Wizarr API key in its settings first.",
+       "Days an invitation lasts: 1, 7 or 30 days."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "Needs Starboard with plug-in API 1.34 or later. A Starboard with an older plug-in API keeps version 1.1.3."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.3",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer words: its install steps and help now say Turn on and Turn off, the words Starboard uses. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.2",
     "date": "2026-11-26",
