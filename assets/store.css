@@ -176,7 +176,8 @@ a:hover { text-decoration-thickness: 4px; }
 /* Plug-in page */
 .breadcrumbs { padding-block: var(--space-3) 0; }
 /* Stallboard keeps every target at least 44px (its own checks), above the design system's 24px breadcrumb links. */
-.breadcrumbs a { min-height: var(--control-h); min-width: var(--control-h); }
+.breadcrumbs li { display: inline-flex; align-items: center; }
+.breadcrumbs a { min-height: var(--control-h); padding-inline: var(--space-1); }
 /* Until the design system's segmented part makes its input fill the label (noted for the DASH-703 to 712 batch), the input
    is as big as the button it stands for, so the target check measures the whole button. */
 .segmented input { width: 100%; height: 100%; }
