@@ -1,0 +1,35 @@
+# The copies of the design system files in this repository must match the library (DASH-709, from the DASH-702 pattern
+# audit: five copies of components.css had drifted into five versions). The library is checked out at the commit in
+# design-system.pin and its tools/sync.py --check compares the copies with it. To take a newer library, run sync.py from
+# the design system, commit the copies and put the library commit in design-system.pin. Never edit a copy by hand.
+name: Design system copies
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  copies:
+    name: Copies match the design system
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the pinned library commit
+        id: pin
+        run: echo "commit=$(head -1 design-system.pin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: TheMightyTRex/design-system
+          ref: ${{ steps.pin.outputs.commit }}
+          path: _design-system
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare the copies with the library
+        env:
+          STALLBOARD_DS: ${{ github.workspace }}/assets/ds
+          STARBOARD_WEB: /nonexistent
+          PLUGINS_DIR: /nonexistent
+        run: python3 _design-system/tools/sync.py --check
+      - name: How far the pin is behind the library (a notice, never a failure)
+        run: echo "The pinned library commit is $(git -C _design-system rev-list --count HEAD..origin/main) commits behind the design system's main." | tee -a "$GITHUB_STEP_SUMMARY"
