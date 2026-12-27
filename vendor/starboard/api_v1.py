@@ -43,9 +43,9 @@ import threading
 import time
 import urllib.parse
 
-from . import deprecations, plugin_capabilities
+from . import deprecations, logs, plugin_capabilities
 
-API_VERSION = "1.15.0"  # 1.15.0 (16 December 2026, DASH-836): GET /media-types, the media types registry (the six core types and any a plug-in adds). 1.14.1 # 1.14.1 (12 December 2026, DASH-752): Live TV is its plug-in; extras lists livetv only where it runs in Starboard, and running it runs the plug-in.
+API_VERSION = "1.18.0"  # 1.18.0 (22 December 2026, DASH-859): POST /plugin/apps/<app>/<operation>, an app operation Starboard runs for a plug-in with the key it keeps (plug-in API 1.33). 1.17.0 (21 December 2026, DASH-858): POST /plugin/tasks/<id>, a plug-in's report on its own task with progress (plug-in API 1.32). 1.16.0 (19 December 2026, DASH-767): GET /widget, five counts for Homepage and Homarr (scope apps). 1.15.0 (16 December 2026, DASH-836): GET /media-types, the media types registry (the six core types and any a plug-in adds). 1.14.1 (12 December 2026, DASH-752): Live TV is its plug-in; extras lists livetv only where it runs in Starboard, and running it runs the plug-in.
 # 1.14.0 (28 November 2026, DASH-655): three more read-only MCP tools (read_logs, list_apps_and_updates, explain_error), every MCP answer masked and marked untrusted, new audit lines (key_used, mcp_error, mcp_refused, mcp_turned_on and mcp_turned_off, and more in mcp_call and key_created); no route changed. 1.13.0 (28 November 2026, DASH-620, plug-in API 1.25): POST /plugin/fetch, a fetch from a named site for a plug-in with fetch, answered only to its own key. 1.12.0 (27 November 2026, DASH-572, plug-in API 1.24): POST /plugin/hold, a hold on heavy work from a plug-in with power:hold, answered only to its own key; /download-hours says what is held. 1.11.0 (26 November 2026, DASH-603): capabilities in GET /, the names of the optional plug-in parts this Starboard has. 1.10.0 (26 November 2026, DASH-603): deprecations in GET /, Deprecation and Sunset headers on a route that is going, 410 gone once removed. 1.9.0 (26 November 2026): several backup places in /backup/copies (destinations, safe, settings_zip), the test for each, and POST /backup/settings-copy. 1.8.0 (20 November 2026, plug-in API 1.17): POST /plugin/alerts, alerts from a plug-in with alerts:send, answered only to its own key. 1.7.0 (19 November 2026, DASH-464): /mcp, read-only tools for AI assistants, off until turned on. 1.6.0 (16 November 2026, DASH-452): /backup/copies and its test. 1.5.0: Install all updates (DASH-454). 1.4.0 (16 November 2026, DASH-451): /logs/limits and /logs/delete. 1.3.0 (15 November 2026, DASH-434): /downloads/issues. 1.2.0 (DASH-424): updates
 KEYS_FILE = "api-keys.json"
 RIGHTS = ("read", "manage")  # manage: read, and the everyday actions (DASH-274). "admin" stays with the pages
@@ -600,6 +600,24 @@ def routes():
         items, nxt = page(scrub(out.get("items") or []), q)
         return {"items": items, "errors": scrub(out.get("errors") or []), "next_cursor": nxt}
 
+    def widget(h, m, q):
+        """A tiny summary for Homepage and Homarr (DASH-767): counts only, no app names. Apps scope. Updates waiting
+        come from the last check on Apps, Updates, so the route asks no registry and no app."""
+        cfg = h.app.config
+        sv = cfg.data["services"]
+        rows = services.cached("status", 15, lambda: services.status_all(sv))
+        queued = services.cached("queue", 10, lambda: services.queue(sv))
+        try:
+            j = services.cached("jellyfin", 20, lambda: services.jellyfin(sv))
+            streams = len(j["playing"]) if j.get("configured") else None
+        except services.ServiceError:
+            streams = None
+        return {"apps_up": sum(1 for r in rows if r.get("state") == "up"),
+                "apps_down": sum(1 for r in rows if r.get("state") == "down"),
+                "updates_waiting": containers.updates_waiting(),
+                "downloads_active": len(queued.get("items") or []),
+                "jellyfin_streams": streams}
+
     def numbers(h, m, q):
         cfg = h.app.config
         found = services.cached("numbers", 60, lambda: services.numbers(cfg.data["services"]))
@@ -631,7 +649,6 @@ def routes():
         top of what each line had taken out when written (addresses, hosts, emails, keys, the site's and computer's
         names). Only for keys that ticked Logs."""
         import socket
-        from . import logs
         level = (q.get("level") or ["all"])[0]
         if level not in ("all", "problems"):
             raise ValueError("Choose level from all or problems")
@@ -644,7 +661,7 @@ def routes():
 
     def log_limits(h, m, q):
         """The log limits, what the logs take now and the apps' own limit from Docker (DASH-451)."""
-        from . import app_logs, logs
+        from . import app_logs
         return logs.limits_answer(h.app, app_logs.limits())
 
     def update_list(h, m, q):
@@ -706,6 +723,7 @@ def routes():
         (r"^/api/v1/uptime$", "apps", 60, uptime),
         (r"^/api/v1/app-updates$", "apps", 600, app_updates),
         (r"^/api/v1/numbers$", "apps", 60, numbers),
+        (r"^/api/v1/widget$", "apps", 15, widget),
         (r"^/api/v1/containers$", "apps", 60, container_list),
         (r"^/api/v1/version$", "system", 3600, version),
         (r"^/api/v1/system/history$", "system", 60, system_history),
@@ -728,7 +746,9 @@ def routes():
 PLUGIN_ONLY = "plugin"
 PLUGIN_HOLD = "plugin-hold"  # API 1.12.0 (DASH-572): the same, for a plug-in approved power:hold
 PLUGIN_FETCH = "plugin-fetch"  # API 1.13.0 (DASH-620): the same, for a plug-in approved fetch
-PLUGIN_PERMISSION = {PLUGIN_ONLY: "alerts:send", PLUGIN_HOLD: "power:hold", PLUGIN_FETCH: "fetch"}
+PLUGIN_TASKS = "plugin-tasks"  # API 1.17.0 (plug-in API 1.32, DASH-858): any active plug-in's own key, for its own tasks only
+PLUGIN_APPS = "plugin-apps"  # API 1.18.0 (plug-in API 1.33, DASH-859): any active plug-in's own key; the operation's permission is checked by plugin_app_ops
+PLUGIN_PERMISSION = {PLUGIN_ONLY: "alerts:send", PLUGIN_HOLD: "power:hold", PLUGIN_FETCH: "fetch", PLUGIN_TASKS: None, PLUGIN_APPS: None}
 ALERT_KEY = re.compile(r"^[A-Za-z0-9._:-]{1,80}$")
 ALERT_LEVELS = ("problem", "warning", "info")
 ALERTS_AN_HOUR = 30
@@ -749,7 +769,7 @@ def plugin_of_key(data_dir, k, permission):
         if st.get("key_id") != k["id"]:
             continue
         m = plugins_admin._read_kept(os.path.join(where, "manifest.json"), {}) or {}
-        return {"id": p["id"], "name": p["name"] or p["id"]} if permission in (m.get("permissions") or []) else None
+        return {"id": p["id"], "name": p["name"] or p["id"]} if permission is None or permission in (m.get("permissions") or []) else None
     return None
 
 
@@ -814,7 +834,7 @@ QUEUE_ACTIONS = ("remove", "block", "block-search", "import", "ignore")
 # STARBOARD-CAPABILITIES-2026-11-09.md) that call only apps already set up and change no setting.
 
 def actions():
-    from . import containers, library, logs, services, watch
+    from . import containers, library, services, watch
 
     def download_action(h, m, q, b):
         cfg = h.app.config
@@ -942,7 +962,7 @@ def actions():
             try:
                 results[d["id"]] = backup_copies.test(h.app.data_dir, d["id"])
             except backup_copies.CopyError as e:
-                results[d["id"]] = {"ok": False, "error": str(e)}
+                results[d["id"]] = {"ok": False, "error": logs.redact_secrets(str(e))}
         first = results[places[0]["id"]]
         if len(places) == 1 and first.get("error") and "running already" in first["error"]:
             raise Conflict(first["error"], "cannot_test")
@@ -994,6 +1014,33 @@ def actions():
         except plugin_fetch.Failed as e:
             raise Upstream(str(e)) from None
 
+    def plugin_task_route(h, m, q, b):
+        """A plug-in's report on its own task (plug-in API 1.32): only for an id Starboard handed it, bounded and masked."""
+        from . import plugin_tasks
+        try:
+            return 200, plugin_tasks.report(h.api_plugin["id"], m.group(1), b)
+        except plugin_tasks.Finished as e:
+            raise Conflict(str(e), "task_finished") from None
+        except plugin_tasks.TooSoon as e:
+            raise RateLimited(str(e), e.wait) from None
+
+    def plugin_app_route(h, m, q, b):
+        """An app operation for a plug-in (plug-in API 1.33): from Starboard's registry only, with the plug-in's approved
+        permission, checked arguments, rate limits and an audit line. Starboard calls the app; the plug-in never gets its key."""
+        from . import plugin_app_ops as ops, plugins_admin
+        man = plugins_admin._read_kept(os.path.join(plugins_admin.folder(h.app.data_dir, h.api_plugin["id"]), "manifest.json"), {}) or {}
+        try:
+            return 200, ops.ask(h.app.data_dir, h.api_plugin, man.get("permissions") or [], h.app.config.data["services"],
+                                m.group(1), m.group(2), b)
+        except ops.TooMany as e:
+            raise RateLimited(str(e), e.wait) from None
+        except ops.Full as e:
+            raise Conflict(str(e), "too_many_waiting") from None
+        except ops.NotSetUp as e:
+            raise NotReady(str(e)) from None
+        except ops.Failed as e:
+            raise services.ServiceError(str(e)) from None
+
     return [
         (r"^/api/v1/downloads/actions$", "POST", "downloads", download_action),
         (r"^/api/v1/download-hours$", "POST", "downloads", hours_action),
@@ -1012,6 +1059,8 @@ def actions():
         (r"^/api/v1/plugin/alerts$", "POST", PLUGIN_ONLY, plugin_alerts),  # the plug-in's own key (API 1.8.0)
         (r"^/api/v1/plugin/hold$", "POST", PLUGIN_HOLD, plugin_hold),  # the plug-in's own key (API 1.12.0)
         (r"^/api/v1/plugin/fetch$", "POST", PLUGIN_FETCH, plugin_fetch_route),  # the plug-in's own key (API 1.13.0)
+        (r"^/api/v1/plugin/tasks/([A-Za-z0-9]{1,64})$", "POST", PLUGIN_TASKS, plugin_task_route),  # the plug-in's own key (API 1.17.0)
+        (r"^/api/v1/plugin/apps/([a-z][a-z0-9-]{1,30})/([a-z][a-z0-9.-]{2,100})$", "POST", PLUGIN_APPS, plugin_app_route),  # the plug-in's own key (API 1.18.0)
     ]
 
 

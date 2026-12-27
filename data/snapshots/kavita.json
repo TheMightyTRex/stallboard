@@ -1,23 +1,24 @@
 {
  "id": "kavita",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/kavita/starboard-plugin.json",
- "fetched_at": "2026-12-26T15:33Z",
- "sha256": "e5113c5a9ab4177272e3192583ee3e606326f972056bd32c718ef393d742ece6",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/kavita/starboard-plugin.json",
+ "fetched_at": "2026-12-27T14:25Z",
+ "sha256": "c2ca2f7a81ffa3eb70e3b8615883bae5ba14fd2b38ee680fde09ef33ca3cdfb8",
+ "starboard_check": "v1.0.0",
  "problems": [],
  "manifest_data": {
   "id": "kavita",
   "name": "Kavita",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "Kavita, a reader for comics, manga and books in the browser and in e-reader apps that use OPDS (Open Publication Distribution System). It reads your books and comics folders and never changes them.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/kavita",
   "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
-  "starboard_api": ">=1.14 <2.0",
+  "starboard_api": ">=1.34 <2.0",
   "permissions": [
    "network:lan",
-   "network:port"
+   "network:port",
+   "app:own"
   ],
   "needs": [],
   "containers": [
@@ -39,6 +40,36 @@
    }
   },
   "versions": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-22",
+    "groups": [
+     [
+      "Added",
+      [
+       "Scan the libraries now and Clean up covers and the cache on its page in Starboard. Starboard runs them in Kavita with Kavita's own key, which it reads from Kavita's folder and never hands to anyone. They work once you have made the first account in Kavita."
+      ]
+     ],
+     [
+      "Changed",
+      [
+       "Needs Starboard with plug-in API 1.34 or later. A Starboard with an older plug-in API keeps version 1.1.5."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.5",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer words: its install steps and help now say Turn on and Turn off, the words Starboard uses. How it works has not changed."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.4",
     "date": "2026-11-26",

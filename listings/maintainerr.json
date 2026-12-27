@@ -1,13 +1,13 @@
 {
  "id": "maintainerr",
  "name": "Maintainerr",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/172c1fde69ff6d2cc74c9d4cf0d5ae8663887bc6/maintainerr/starboard-plugin.json",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/maintainerr/starboard-plugin.json",
  "maker": "TheMightyTRexUK",
  "listed_at": "2026-11-23",
  "reviewed": {
   "by": "TheMightyTRexUK",
-  "at": "2026-12-09",
-  "version": "1.1.2"
+  "at": "2026-12-27",
+  "version": "1.2.0"
  },
  "kind": "Apps you can add",
  "help": "https://themightytrex.github.io/starboard-plugins/help/plugins/maintainerr/index.html",
@@ -24,5 +24,6 @@
   "cpu_percent": 0.0
  },
  "pitch": "Clean-up rules for Jellyfin, with you in charge.",
- "own": true
+ "own": true,
+ "notes": "From 1.2.0, this plug-in asks for one more permission, app:own, so Starboard can start, stop and update the app it adds. It needs Starboard 1.0.0 or later."
 }

@@ -41,6 +41,7 @@ UPDATE_LOG = "self-update.log"  # in the data folder: the last Starboard update'
 _current = None  # the running app's log, so any module can write with logs.event()
 _hidden = []  # secrets Starboard was handed while it runs (such as the password for first runs), never written
 MAX_HIDDEN = 20
+_saved_keys = None  # S-SECRETS: a function that gives the apps' saved API keys, so a key an app repeats back is never shown
 
 
 _DAY = re.compile(r"([0-9]{4})-(1[0-2]|0[1-9]|[1-9])-(3[01]|[12][0-9]|0[1-9]|[1-9])")
@@ -90,9 +91,15 @@ def error(area, message, exc=None):
 
 # Removing personal details -------------------------------------------------------------------------------
 
-_SECRET = re.compile(r"(?i)\b(api[_-]?key|apikey|token|password|passwd|secret|auth|authorization|cookie|session|x-api-key)"
-                     r"(\s*[=:]\s*|\"\s*:\s*\")([^\s&,;\"']+)")
-_BEARER = re.compile(r"(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]+")
+_SECRET = re.compile(r"(?i)\b(api[_-]?key|apikey|token|password|passwd|passphrase|secret|auth|authorization|cookie|session|"
+                     r"session[_-]?id|sid|credentials?|x-api-key)"
+                     r"(\s*[=:]\s*\"?|\"\s*:\s*\")([^\s&,;\"']+)")
+_BEARER = re.compile(r"(?i)\b(bearer|basic|digest)\s+[A-Za-z0-9._~+/=-]+")
+# S-SECRETS (19 December 2026): the whole value of a header that carries a secret, to the end of the line, because a
+# Cookie header holds several pairs and Jellyfin's own header holds Token="..." among other words.
+_SECRET_HEADER = re.compile(r"(?im)^([ \t]*(?:set-)?cookie|[ \t]*(?:x-emby-)?authorization|[ \t]*proxy-authorization|"
+                            r"[ \t]*x-emby-token|[ \t]*x-mediabrowser-token|[ \t]*x-api-key)([ \t]*:[ \t]*)[^\r\n]*")
+_USERINFO = re.compile(r"(?i)\b([a-z][a-z0-9+.-]{1,15}://)[^/\s@:\"']+:[^/\s@\"']+@")
 _LONG = re.compile(r"\b[A-Za-z0-9_-]{24,}\b")
 _EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _IPV4 = re.compile(r"\b(?!127\.0\.0\.1\b)(?!0\.0\.0\.0\b)(?:\d{1,3}\.){3}\d{1,3}\b")
@@ -101,12 +108,40 @@ _URL_HOST = re.compile(r"(?i)\b(https?://)(?!127\.0\.0\.1\b|localhost\b)([^/\s:\
 _HOME = re.compile(r"(/home/|/Users/)[^/\s\"']+")
 
 
-def redact(text, words=()):
+def keys_from(source):
+    """Sets where the apps' saved keys are read from (the running app's settings). Read when a line is cleaned, never copied."""
+    global _saved_keys
+    _saved_keys = source
+
+
+def _known_keys():
+    try:
+        keys = list(_saved_keys() or []) if _saved_keys else []
+    except Exception:  # noqa: BLE001  a log line is never lost because the settings could not be read
+        return []
+    out = []
+    for k in keys:
+        k = str(k or "")
+        out.append(k)
+        if ":" in k:  # NZBGet keeps "user:password" in the key field: the password on its own too
+            out.append(k.split(":", 1)[1])
+    return sorted((k for k in out if len(k) >= 6), key=len, reverse=True)
+
+
+def redact_secrets(text):
+    """text without its keys, passwords, tokens, cookies and secret headers, but with its addresses and names kept: for an
+    error message a person reads on their own server (S-SECRETS). redact() does this first and removes personal details too."""
     text = str(text)
-    for secret in _hidden:  # first, before any pattern can split it
+    for secret in [*_hidden, *_known_keys()]:  # first, before any pattern can split it
         text = text.replace(secret, "[removed]")
-    text = _BEARER.sub(lambda m: f"{m.group(1)} [removed]", text)  # first, so "Authorization: Bearer x" loses x
-    text = _SECRET.sub(lambda m: f"{m.group(1)}{m.group(2)}[removed]", text)
+    text = _SECRET_HEADER.sub(lambda m: f"{m.group(1)}{m.group(2)}[removed]", text)  # the whole line of a secret header
+    text = _USERINFO.sub(lambda m: f"{m.group(1)}[removed]@", text)  # http://user:password@host
+    text = _BEARER.sub(lambda m: f"{m.group(1)} [removed]", text)  # before pairs, so "Authorization: Bearer x" loses x
+    return _SECRET.sub(lambda m: f"{m.group(1)}{m.group(2)}[removed]", text)
+
+
+def redact(text, words=()):
+    text = redact_secrets(text)
     text = _EMAIL.sub("[email]", text)
     text = _URL_HOST.sub(lambda m: f"{m.group(1)}[host]", text)
     text = _IPV4.sub("[address]", text)
@@ -436,6 +471,15 @@ class Log:
         return "\n".join(lines) + "\n"
 
 
+def _diagnostics(app):
+    """The diagnostics bundle (S-DIAG) as Markdown; a line saying why when it could not be made, never a failed report."""
+    try:
+        from . import diagnostics
+        return diagnostics.text(diagnostics.bundle(app))
+    except Exception as e:  # noqa: BLE001
+        return f"## Diagnostics\n\nThe diagnostics could not be made ({type(e).__name__}).\n"
+
+
 def report(app, log):
     """Everything an issue needs, with personal details removed: versions, how it runs, what is switched on,
     the kinds of apps, and the last problems and detailed entries."""
@@ -466,6 +510,7 @@ def report(app, log):
         f"- Apps: {', '.join(f'{k} ({n})' for k, n in sorted(kinds.items())) or 'none'}",
         f"- Detailed logging: {'on' if log.detailed() else 'off'}",
         "",
+        _diagnostics(app),
         "## Recent problems and detail (personal details removed)",
         "",
         "```",

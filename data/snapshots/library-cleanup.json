@@ -1,20 +1,20 @@
 {
  "id": "library-cleanup",
- "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/cf8a60b088d8b6015cda102ec5384cb0a783e183/library-cleanup/starboard-plugin.json",
- "fetched_at": "2026-12-26T15:33Z",
- "sha256": "3a7e5cdcc1a7c273fa7e784830f37185e78c30746d81bcaafa75edc20f29147c",
- "starboard_check": "v0.41.0",
+ "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/library-cleanup/starboard-plugin.json",
+ "fetched_at": "2026-12-27T14:25Z",
+ "sha256": "12908d0d5e51a3c5fda389645f86962863f5dc303239d67c2e333c904e3e7a41",
+ "starboard_check": "v1.0.0",
  "problems": [],
  "manifest_data": {
   "id": "library-cleanup",
   "name": "Library clean-up",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "Moves films and series to the holding folder when everyone has watched them, or nobody has for a long time. This stops your disks filling up. It never deletes, and each can be put back.",
   "author": "TheMightyTRexUK",
   "licence": "MIT",
   "homepage": "https://github.com/TheMightyTRex/starboard-plugins/tree/main/library-cleanup",
   "support_url": "https://github.com/TheMightyTRex/starboard-plugins/issues",
-  "starboard_api": ">=1.15 <2.0",
+  "starboard_api": ">=1.19 <2.0",
   "permissions": [
    "jellyfin:key",
    "reelix:key",
@@ -43,6 +43,36 @@
    }
   },
   "versions": [
+   {
+    "version": "1.1.2",
+    "date": "2026-12-21",
+    "groups": [
+     [
+      "Fixed",
+      [
+       "Needs Jellyfin only: the Catalogue and the plug-in's page no longer say it needs Reelix. Reelix stays optional: with it, something moved to holding is not downloaded again."
+      ]
+     ]
+    ]
+   },
+   {
+    "version": "1.1.1",
+    "date": "2026-12-20",
+    "groups": [
+     [
+      "Changed",
+      [
+       "Clearer needs: Reelix is optional. With it, something moved to holding is not downloaded again."
+      ]
+     ],
+     [
+      "Security",
+      [
+       "Newer base image: Alpine 3.25 in place of 3.21, with its security fixes."
+      ]
+     ]
+    ]
+   },
    {
     "version": "1.1.0",
     "date": "2026-12-09",
