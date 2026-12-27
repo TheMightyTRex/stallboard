@@ -303,7 +303,7 @@ def tile(p, depth, data=True):
     if data:
         attrs = (f' data-id="{esc(p["id"])}" data-kind="{esc(p["kind"])}" data-name="{esc(p["name"].lower())}" data-mem="{"" if mem is None else mem}" data-sb="{esc(p["needs_sb"].get("first_full") or "")}"'
                  f' data-works="{esc("|".join(works_with(p)))}" data-search="{esc(search_text(p))}" data-media="{" ".join(p["media"])}" data-testmem="{"" if p.get("test_mem") is None else p["test_mem"]}" data-date="{esc(p["latest_date"])}"')
-    return f'''<li class="tile kind-{KINDS[p["kind"]][0]}"{attrs}>
+    return f'''<li class="tile card kind-{KINDS[p["kind"]][0]}"{attrs}>
       <div class="tile__top">{plate(p, depth, 56)}<div class="tile__id"><p class="tile__kind">{esc(p["kind"])}</p>
         <h3 class="tile__name"><a href="{rel(depth)}plugins/{esc(p["id"])}.html">{esc(p["name"])}</a></h3></div></div>
       <div class="tile__body">
@@ -352,15 +352,15 @@ def rail(plugins, releases, current, depth, with_test_sort):
     for k in KINDS:
         if counts[k]:
             items.append(f'<li><a href="{cat_href(k)}"{" aria-current=\"page\"" if current == k else ""}>{esc(k)} <span class="n">{counts[k]}</span></a></li>')
-    media = "".join(f'<label class="seg__o"><input type="radio" name="media" value="{v}"{" checked" if v == "" else ""}><span>{t}</span></label>' for v, t in [("", "Everything"), ("mine", "What I use"), ("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")])
-    mine = '<fieldset class="seg" id="mine-box" hidden><legend>The media servers I use</legend><div class="seg__row">' + "".join(f'<label class="seg__o"><input type="checkbox" name="mine" value="{v}"><span>I use {t}</span></label>' for v, t in [("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")]) + '</div><p class="small muted">Kept in this browser only. Plug-ins that name no media server always show.</p></fieldset>'
+    media = "".join(f'<label><input type="radio" name="media" value="{v}"{" checked" if v == "" else ""}><span>{t}</span></label>' for v, t in [("", "Everything"), ("mine", "What I use"), ("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")])
+    mine = '<fieldset id="mine-box" hidden><legend>The media servers I use</legend><div class="segmented">' + "".join(f'<label><input type="checkbox" name="mine" value="{v}"><span>I use {t}</span></label>' for v, t in [("jellyfin", "Jellyfin"), ("plex", "Plex"), ("emby", "Emby")]) + '</div><p class="small muted">Kept in this browser only. Plug-ins that name no media server always show.</p></fieldset>'
     sbs = "".join(f'<option value="{esc(r["version"])}">Starboard {esc(r["version"])}</option>' for r in sorted(releases, key=lambda r: rl.ver(r["version"]), reverse=True)[:12])
     sorts = '<option value="name">Name, A to Z</option><option value="mem">Memory use, lowest first</option>' + ('<option value="testmem">Memory on the test server, lowest first</option>' if with_test_sort else "") + '<option value="new">Newest first</option>'
     return f'''<div class="store-layout__rail">
     <nav class="catnav" aria-label="Categories"><details id="cat-fold" open><summary>Categories</summary><ul>{"".join(items)}</ul></details></nav>
     <section class="filters js-only" id="filters" aria-labelledby="filters-h" hidden>
       <div class="filters__head"><h2 id="filters-h" tabindex="-1">Filters</h2><button class="btn btn--quiet filters__done" type="button" id="filters-close">Show results</button></div>
-      <fieldset class="seg"><legend>Works with</legend><div class="seg__row">{media}</div></fieldset>
+      <fieldset><legend>Works with</legend><div class="segmented">{media}</div></fieldset>
       {mine}
       <div class="field"><label class="field__label" for="mysb">The Starboard you have</label><select class="select" id="mysb"><option value="">Any, do not mark plug-ins</option>{sbs}</select></div>
       <div class="field"><label class="field__label" for="sort">Sort by</label><select class="select" id="sort">{sorts}</select></div>
@@ -380,7 +380,7 @@ def search_form(pid, hint, scope):
 def results_block(pid, total, heading_id="results-h"):
     return f'''<ul class="active js-only" id="active" aria-label="Active filters" hidden></ul>
     <p class="results-note" id="results-status" role="status" data-total="{total}"></p>
-    <div class="blank" id="none" hidden><p data-s="mt0">Nothing matches that.</p><button class="btn" type="button" id="clear">Clear the search and the filters</button></div>'''
+    <div class="empty" id="none" hidden><p data-s="mt0">Nothing matches that.</p><button class="btn" type="button" id="clear">Clear the search and the filters</button></div>'''
 
 
 def has_test_sort(plugins):
@@ -417,7 +417,7 @@ def category_page(kind, plugins, releases=()):
     return f'''
 <main id="main">
 <section class="banner banner--cat kind-{slug}" aria-labelledby="hero-h"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Categories</a></li><li><span aria-current="page">{esc(kind)}</span></li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Categories</a></li><li><span aria-current="page">{esc(kind)}</span></li></ol></nav>
   <div class="banner__in">
   <div><h1 id="hero-h">{esc(kind)}</h1><p class="banner__sub">{esc(KIND_ABOUT[kind])} {plural(n)}.</p></div>
   <div class="banner__tools">{search_form("cat-list", "Try a name or a word such as backups.", "this category")}</div></div>
@@ -439,7 +439,7 @@ def category_index(plugins):
     return f'''
 <main id="main">
 <section class="banner" aria-labelledby="hero-h"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Categories</span></li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span aria-current="page">Categories</span></li></ol></nav>
   <h1 id="hero-h">Categories</h1><p class="banner__sub">Every plug-in sits in one category. Each category has a page, with a search of its own.</p>
 </div></section>
 <div class="wrap section"><h2 class="visually-hidden">The categories</h2><ul class="cats">{cards}</ul>
@@ -648,7 +648,7 @@ def plugin_page(p, sb, plugins=()):
     body = f'''
 <main id="main"><div id="plugin">
     <header class="phead kind-{KINDS[p["kind"]][0]}"><div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../category/{KINDS[p["kind"]][0]}.html">{esc(p["kind"])}</a></li><li><span aria-current="page">{esc(m["name"])}</span></li></ol></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../category/{KINDS[p["kind"]][0]}.html">{esc(p["kind"])}</a></li><li><span aria-current="page">{esc(m["name"])}</span></li></ol></nav>
       <div class="phead__in">
         {plate(p, 1, 112)}
         <div class="phead__text">
@@ -692,7 +692,7 @@ def plugin_page(p, sb, plugins=()):
             <div class="tabs__panel" role="tabpanel" id="tp-1" aria-labelledby="t-1" tabindex="0"><h3 class="nojs-h">From Starboard</h3><ol class="how"><li>In Starboard, open Settings, then Plug-ins, then Catalogue.</li><li>Under Catalogue sources, paste <code>{esc(CATALOGUE_URL)}</code> and select Add catalogue. You do this once.</li><li>Find {esc(m["name"])} in the Catalogue and select Install. Starboard shows what it asks for, and you choose.</li></ol></div>
             <div class="tabs__panel" role="tabpanel" id="tp-2" aria-labelledby="t-2" tabindex="0"><h3 class="nojs-h">By address</h3><p>Or give Starboard this plug-in's address: in Settings, then Plug-ins, then Catalogue, paste it under Add one from elsewhere.</p><p><code id="manifest">{esc(p["manifest_url"])}</code></p><p class="js-only" hidden><button class="btn" type="button" id="copy-manifest">{icon("copy")}Copy the address</button> <span role="status" id="copy-status" class="muted"></span></p></div></div></section>
         <section id="review" aria-labelledby="review-h"><h2 id="review-h">Who reviewed it</h2><p>Reviewed by <strong>{esc(p["reviewed"]["by"])}</strong> on {esc(nice_date(p["reviewed"]["at"]))}, version {esc(p["reviewed"]["version"])}. Listed on {esc(nice_date(p["listed_at"]))}. Its manifest was last read on {esc(nice_date(p["snapshot_date"]))}. <a href="../what-reviewed-means.html">What Reviewed means</a>.</p></section>
-        <section id="report" aria-labelledby="report-h"><div class="callout"><h2 id="report-h" data-s="m0">Report a problem with this plug-in</h2>{report}<p class="muted">A problem with Stallboard, such as this page? Use the Send feedback button.</p></div></section>
+        <section id="report" aria-labelledby="report-h"><div class="notice"><div class="notice__body"><h2 id="report-h" class="notice__title" data-s="m0">Report a problem with this plug-in</h2>{report}<p>A problem with Stallboard, such as this page? Use the Send feedback button.</p></div></div></section>
       </div></div>
     {more_html}
     <dialog class="dialog" id="install-dialog" aria-labelledby="install-dialog-h">
