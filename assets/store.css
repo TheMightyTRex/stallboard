@@ -290,6 +290,7 @@ a.chip[href] { background: var(--color-surface); color: var(--color-link, var(--
 .prose-page, .prose-page li, .prose-page p, .prose-page td, .prose-page th { overflow-wrap: anywhere; }
 
 /* Categories, tags and pictures (DASH-576) */
+.chiprow .chip { white-space: normal; height: auto; overflow-wrap: anywhere; }
 .chiprow { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
 .chip--link { white-space: normal; height: auto; overflow-wrap: anywhere; text-decoration: none; color: var(--color-text); min-height: var(--control-h); font-weight: 700; display: inline-flex; align-items: center; gap: var(--space-2); }
 .chip--link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
