@@ -7,18 +7,24 @@ on:
   pull_request:
   push:
     branches: [main]
-permissions:
-  contents: read
+
+permissions: {}
+
 jobs:
   copies:
     name: Copies match the design system
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read  # read the repository
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Read the pinned library commit
         id: pin
         run: echo "commit=$(head -1 design-system.pin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: TheMightyTRex/design-system
           ref: ${{ steps.pin.outputs.commit }}
