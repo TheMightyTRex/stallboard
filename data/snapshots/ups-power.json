@@ -1,7 +1,7 @@
 {
  "id": "ups-power",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/ups-power/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "718296634853567dbf853f6b4165f106aa4ffbe77e7a0bbb45e43a539469f17f",
  "starboard_check": "v0.46.3",
  "problems": [],

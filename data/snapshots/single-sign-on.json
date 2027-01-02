@@ -1,7 +1,7 @@
 {
  "id": "single-sign-on",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/single-sign-on/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "ad489acb3ae0a00d152636ebb6e14045e5b4a2920a942fc6d45507698e874483",
  "starboard_check": "v0.46.3",
  "problems": [],

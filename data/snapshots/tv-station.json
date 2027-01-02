@@ -1,7 +1,7 @@
 {
  "id": "tv-station",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/tv-station/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "90c6dbe383ebfea634020a44d5195483779dd4baee8b11913c7266f1df68f8d4",
  "starboard_check": "v0.46.3",
  "problems": [],

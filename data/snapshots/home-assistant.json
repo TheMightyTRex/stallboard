@@ -1,7 +1,7 @@
 {
  "id": "home-assistant",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/home-assistant/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "c59aacc1863812c4133909f360af8315e5381be6d6839b79933a22ad4ff610ab",
  "starboard_check": "v0.46.3",
  "problems": [],

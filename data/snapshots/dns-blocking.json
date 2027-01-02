@@ -1,7 +1,7 @@
 {
  "id": "dns-blocking",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/dns-blocking/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "ee2572d5559a7445daf58d5d3d30c667a059639f3445553a39eb1483873576f0",
  "starboard_check": "v0.46.3",
  "problems": [],

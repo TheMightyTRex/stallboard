@@ -1,7 +1,7 @@
 {
  "id": "disk-forecast",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/disk-forecast/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "9a4119d8b91e9e927894ba0eeaf01a8725879f624d2216e4b734dc216206f0de",
  "starboard_check": "v0.46.3",
  "problems": [],
