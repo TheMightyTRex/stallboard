@@ -1,7 +1,7 @@
 {
  "id": "watch-stats",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/watch-stats/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "255a74c88d61d60e666a25a1903cb08c7a6f26b61f581d6350093bf067bcb708",
  "starboard_check": "v0.46.3",
  "problems": [],

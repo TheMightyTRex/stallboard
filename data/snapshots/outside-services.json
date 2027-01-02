@@ -1,7 +1,7 @@
 {
  "id": "outside-services",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/outside-services/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "51473a50e0d8c5767d50ff2df3a950b851d24405c00e3cffc883477e59c5d2f2",
  "starboard_check": "v0.46.3",
  "problems": [],

@@ -1,7 +1,7 @@
 {
  "id": "uptime-kuma",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/uptime-kuma/starboard-plugin.json",
- "fetched_at": "2026-12-26T15:31Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "d470515527f927f5f1a420461eb02c05e2285f96c7add86e030ef8a93e09de7e",
  "starboard_check": "v0.46.3",
  "problems": [],

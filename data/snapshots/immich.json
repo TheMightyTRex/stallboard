@@ -1,7 +1,7 @@
 {
  "id": "immich",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/immich/starboard-plugin.json",
- "fetched_at": "2026-12-26T10:20Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "54dc2fbafa1d0f833f9d16eae2357be045bbd8ebe5b3922da76f9c17f952d54f",
  "starboard_check": "v0.46.3",
  "problems": [],

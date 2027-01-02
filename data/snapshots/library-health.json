@@ -1,7 +1,7 @@
 {
  "id": "library-health",
  "manifest": "https://raw.githubusercontent.com/TheMightyTRex/starboard-plugins/e44343202449100bc886fa90765c19e3bdef7ed4/library-health/starboard-plugin.json",
- "fetched_at": "2026-12-26T15:31Z",
+ "fetched_at": "2027-01-02T12:15Z",
  "sha256": "a42ccc1e5999bca4cd9df34a7a9dc4dbf52407e8a964ac37476a0272c2cedfbb",
  "starboard_check": "v0.46.3",
  "problems": [],
